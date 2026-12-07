@@ -13,8 +13,10 @@
 #include "drivers/ili9488.h"
 #include "interfaz/inicio.h"
 #include "interfaz/menu.h"
+#include "interfaz/panel_sensores.h"
+#include "interfaz/ajuste_hora.h"
 
-typedef enum { ETAPA_INICIO, ETAPA_MENU, ETAPA_REPOSO } etapa_t;
+typedef enum { ETAPA_INICIO, ETAPA_MENU, ETAPA_PANEL, ETAPA_AJUSTE, ETAPA_REPOSO } etapa_t;
 
 static etapa_t etapa = ETAPA_INICIO;
 static bool    quiere_dormir;      ///< Hay que dormir el display (aún no estaba libre)
@@ -91,6 +93,22 @@ static void ir_a_menu(void){
     iniciar_cursor();
 }
 
+static void ir_a_panel(void){
+    etapa = ETAPA_PANEL;
+    limite_us = T_PANEL_A_INICIO_MS * 1000u;
+    cursor_pedido = false;
+    panel_sensores_actualizar();
+    pantalla_mostrar(&pantalla_panel_sensores);
+}
+
+static void ir_a_ajuste(void){
+    etapa = ETAPA_AJUSTE;
+    limite_us = T_PANEL_A_INICIO_MS * 1000u;
+    cursor_pedido = false;
+    ajuste_hora_abrir();
+    pantalla_mostrar(&pantalla_ajuste_hora);
+}
+
 /** Si la pantalla estaba dormida, este toque solo la despierta. Devuelve true si lo consumió. */
 static bool despertar_si_dormida(void){
     if(etapa != ETAPA_REPOSO){
@@ -119,6 +137,9 @@ void interfaz_girar(int8_t paso){
     if(etapa == ETAPA_MENU){
         menu_girar(paso);
     }
+    else if(etapa == ETAPA_AJUSTE){
+        ajuste_hora_girar(paso);
+    }
 }
 
 void interfaz_pulsar(void){
@@ -126,11 +147,25 @@ void interfaz_pulsar(void){
         return;
     }
     hubo_actividad();
-    if(etapa == ETAPA_INICIO){
-        ir_a_menu();
+    if((etapa == ETAPA_INICIO) || (etapa == ETAPA_PANEL)){
+        ir_a_menu();                       // desde el panel, el pulsador vuelve al menú
     }
-    else if(menu_pulsar() == MENU_SALIR){
-        ir_a_inicio();
+    else if(etapa == ETAPA_AJUSTE){
+        if(ajuste_hora_pulsar()){
+            ir_a_menu();                   // guardó o canceló: de vuelta al menú
+        }
+    }
+    else{
+        menu_res_t res = menu_pulsar();
+        if(res == MENU_SALIR){
+            ir_a_inicio();
+        }
+        else if(res == MENU_PANEL){
+            ir_a_panel();
+        }
+        else if(res == MENU_AJUSTE){
+            ir_a_ajuste();
+        }
     }
 }
 
@@ -138,7 +173,10 @@ void interfaz_datos(void){
     if(etapa == ETAPA_MENU){
         menu_refrescar();
     }
-    else{
+    else if(etapa == ETAPA_PANEL){
+        panel_sensores_actualizar();
+    }
+    else if(etapa == ETAPA_INICIO){
         inicio_actualizar();
     }
 }
@@ -147,7 +185,7 @@ void interfaz_inactivo(void){
     if(time_us_32() - ultima_actividad < limite_us){
         armar_inactividad();               // hubo un toque justo antes de vencer: se vuelve a esperar
     }
-    else if(etapa == ETAPA_MENU){
+    else if((etapa == ETAPA_MENU) || (etapa == ETAPA_PANEL) || (etapa == ETAPA_AJUSTE)){
         ir_a_inicio();
         ultima_actividad = time_us_32();   // la etapa nueva cuenta desde ahora
         armar_inactividad();

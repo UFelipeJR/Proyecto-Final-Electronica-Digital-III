@@ -8,6 +8,7 @@
 #include "datos.h"
 #include "config.h"
 #include "interfaz/figura.h"
+#include "interfaz/estres.h"
 #include "interfaz/fondo.h"
 #include "interfaz/iconos.h"
 
@@ -85,6 +86,12 @@ void inicio_actualizar(void){
     poner(I_MES, b_mes, t);
     snprintf(t, sizeof t, "%3u/100", (unsigned)datos.bateria);
     poner(I_BATERIA, b_bateria, t);
+
+    const uint8_t *sprite = (datos.estres > 0) ? estres_px : figura_px;
+    if(el[I_SPRITE].img != sprite){
+        el[I_SPRITE].img = sprite;
+        pantalla_marcar(&pantalla_inicio, I_SPRITE);
+    }
 
     uint16_t lleno = (uint16_t)((datos.bateria > 100u ? 100u : datos.bateria) * BARRA_W / 100u);
     if(el[I_BAR_LLENA].w != lleno){

@@ -21,7 +21,7 @@ typedef struct {
     uint16_t pulso;      ///< BPM (DATO_ND si no hay)
     uint16_t spo2;       ///< %
     uint16_t temp;       ///< Décimas de grado C (365 = 36.5)
-    uint16_t gsr;        ///< Microsiemens
+    uint16_t gsr;        ///< Décimas de microsiemens (35 = 3.5 uS)
     uint16_t acel;       ///< Aceleración en décimas de g
     uint16_t giro;       ///< Velocidad angular en grados por segundo
     uint16_t volt;       ///< Voltaje de la batería en mV
@@ -29,6 +29,7 @@ typedef struct {
     uint16_t pot;        ///< Potencia en mW
     uint8_t  imu_ok;     ///< 1 si la IMU responde
     uint8_t  rtc_ok;     ///< 1 si el reloj responde
+    int8_t   estres;     ///< -1 no estrés, 0 sin datos suficientes, +1 estrés
 } datos_t;
 
 extern datos_t datos;

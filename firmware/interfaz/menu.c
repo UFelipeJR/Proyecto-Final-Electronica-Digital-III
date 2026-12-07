@@ -10,13 +10,16 @@
 #include "interfaz/figura.h"
 #include "interfaz/fondo.h"
 
-#define N_TABS    5u
+#define N_TABS    6u
+#define TAB_HORA  3u
+#define SUB_AJUSTE 2u        ///< Subsección AJUST de la pestaña HORA
 #define TAB_CONF  4u
+#define TAB_SENS  5u
 
 /* ---------------- Contenido de cada pestaña ---------------- */
 typedef enum {
     C_NINGUNO, C_PULSO, C_SPO2, C_TEMP, C_GSR, C_ACEL, C_GIRO, C_PASOS,
-    C_BATERIA, C_VOLT, C_CORR, C_POT, C_HORA, C_FECHA, C_IMU, C_RTC
+    C_BATERIA, C_VOLT, C_CORR, C_POT, C_HORA, C_FECHA, C_IMU, C_RTC, C_AJUSTE
 } campo_t;
 
 typedef struct {
@@ -28,14 +31,14 @@ typedef struct {
     uint8_t     dec;         ///< Decimales que se muestran
 } item_t;
 
-static const char *const TABS[N_TABS] = { "VITAL", "MOV  ", "PWR  ", "HORA ", "CONF " };
-static const uint8_t     NSUB[N_TABS] = { 4, 3, 4, 3, 4 };
+static const char *const TABS[N_TABS] = { "VITAL", "MOV  ", "PWR  ", "HORA ", "CONF ", "SENS " };
+static const uint8_t     NSUB[N_TABS] = { 4, 3, 4, 3, 4, 1 };
 
 static const item_t ITEMS[N_TABS][4] = {
     { { "PULSO ", "PULSO       ", "BPM", C_PULSO, 1, 0 },
       { "SPO2  ", "SPO2        ", "%  ", C_SPO2, 1, 0 },
       { "TEMP  ", "TEMP        ", "C  ", C_TEMP, 10, 1 },
-      { "GSR   ", "GSR         ", "US ", C_GSR, 1, 0 } },
+      { "GSR   ", "GSR         ", "US ", C_GSR, 10, 1 } },
     { { "ACEL  ", "ACEL        ", "G  ", C_ACEL, 10, 1 },
       { "GIRO  ", "GIRO        ", "DPS", C_GIRO, 1, 0 },
       { "PASOS ", "PASOS       ", "   ", C_PASOS, 1, 0 },
@@ -46,12 +49,16 @@ static const item_t ITEMS[N_TABS][4] = {
       { "POT   ", "POTENCIA    ", "MW ", C_POT, 1, 0 } },
     { { "HORA  ", "HORA        ", "   ", C_HORA, 1, 0 },
       { "FECHA ", "FECHA       ", "   ", C_FECHA, 1, 0 },
-      { "AJUST ", "AJUSTES     ", "   ", C_NINGUNO, 1, 0 },
+      { "AJUST ", "AJUSTES     ", "   ", C_AJUSTE, 1, 0 },
       { "      ", "RTC         ", "   ", C_RTC, 1, 0 } },
     { { "BLE   ", "BLUETOOTH   ", "   ", C_NINGUNO, 1, 0 },
       { "BUZZER", "BUZZER      ", "   ", C_NINGUNO, 1, 0 },
       { "VIBRA ", "VIBRACION   ", "   ", C_NINGUNO, 1, 0 },
       { "SALIR ", "            ", "   ", C_NINGUNO, 1, 0 } },
+    { { "PANEL ", "            ", "   ", C_NINGUNO, 1, 0 },
+      { "      ", "            ", "   ", C_NINGUNO, 1, 0 },
+      { "      ", "            ", "   ", C_NINGUNO, 1, 0 },
+      { "      ", "            ", "   ", C_NINGUNO, 1, 0 } },
 };
 
 /* ---------------- Estado ---------------- */
@@ -94,6 +101,9 @@ static void valor_texto(const item_t *it, char *dst, size_t n){
     else if(it->campo == C_IMU){
         snprintf(dst, n, "%s", datos.imu_ok ? "OK" : "N/D");
     }
+    else if(it->campo == C_AJUSTE){
+        snprintf(dst, n, "PULSA");
+    }
     else if(it->campo == C_RTC){
         snprintf(dst, n, "%s", datos.rtc_ok ? "OK" : "N/D");
     }
@@ -119,6 +129,10 @@ static void textos_lado(uint8_t t, uint8_t k, char *rot, char *val, char *uni){
         snprintf(val, 8, "%-5s", (k < 3) ? (cfg[k] ? "ON" : "OFF") : "");
         snprintf(uni, 8, "   ");
     }
+    else if(t == TAB_SENS){
+        snprintf(val, 8, "SENS ");
+        snprintf(uni, 8, "   ");
+    }
     else{
         valor_texto(it, v, sizeof v);
         snprintf(val, 8, "%-5.5s", v);
@@ -130,7 +144,10 @@ static void textos_lado(uint8_t t, uint8_t k, char *rot, char *val, char *uni){
 static void texto_caja(uint8_t t, uint8_t k, char *dst){
     const item_t *it = &ITEMS[t][k];
     char v[12], u[20];
-    if(t == TAB_CONF){
+    if(t == TAB_SENS){
+        snprintf(dst, 8, "%-6s", "");
+    }
+    else if(t == TAB_CONF){
         snprintf(dst, 8, "%-6s", (k < 3) ? (cfg[k] ? "ON" : "OFF") : "");
     }
     else{
@@ -143,7 +160,7 @@ static void texto_caja(uint8_t t, uint8_t k, char *dst){
 /* ---------------- Elementos (el número es el orden de dibujo) ---------------- */
 typedef enum {
     M_FONDO, M_LINEA,
-    M_TAB0, M_TAB1, M_TAB2, M_TAB3, M_TAB4,
+    M_TAB0, M_TAB1, M_TAB2, M_TAB3, M_TAB4, M_TAB5,
     M_SUB0, M_SUB1, M_SUB2, M_SUB3,
     M_FIG,
     M_LI_ROT, M_LI_VAL, M_LI_UNI, M_LD_ROT, M_LD_VAL, M_LD_UNI,
@@ -168,7 +185,7 @@ static char b_cl[4][14], b_cv[4][10], b_bat[12], b_hora[8], b_cursor[4];
 #define TEXTO(x_, y_, f_, t_)      { .tipo = EL_TEXTO, .x = (x_), .y = (y_), .fuente = &(f_), .texto = (t_) }
 #define IMAGEN(x_, y_, w_, h_, i_) { .tipo = EL_IMG,   .x = (x_), .y = (y_), .w = (w_), .h = (h_), .img = (i_) }
 
-#define TAB_X(i)    (20 + 90 * (i))      // 5 pestañas de 7 caracteres (84 px)
+#define TAB_X(i)    (20 + 72 * (i))      // 6 pestañas de 6 caracteres (72 px)
 #define SUB_X(k)    (30 + 108 * (k))     // 4 subsecciones de 8 caracteres (96 px)
 #define CAJA_X(k)   (24 + 110 * (k))     // 4 cajas, una por dato
 #define IZQ_X       36                   // columna de datos izquierda
@@ -182,6 +199,7 @@ static elemento_t el[N_M] = {
     [M_TAB2]        = TEXTO(TAB_X(2), 20, FUENTE_M_MED_NEG, b_tab[2]),
     [M_TAB3]        = TEXTO(TAB_X(3), 20, FUENTE_M_MED_NEG, b_tab[3]),
     [M_TAB4]        = TEXTO(TAB_X(4), 20, FUENTE_M_MED_NEG, b_tab[4]),
+    [M_TAB5]        = TEXTO(TAB_X(5), 20, FUENTE_M_MED_NEG, b_tab[5]),
     [M_SUB0]        = TEXTO(SUB_X(0), 50, FUENTE_M_OSC_GLO, b_sub[0]),
     [M_SUB1]        = TEXTO(SUB_X(1), 50, FUENTE_M_OSC_GLO, b_sub[1]),
     [M_SUB2]        = TEXTO(SUB_X(2), 50, FUENTE_M_OSC_GLO, b_sub[2]),
@@ -234,11 +252,11 @@ static void poner_fuente(uint8_t id, const fuente_t *f){
     }
 }
 
-/** Pestaña i: apagada, activa navegando (brillo) o activa por dentro (medio); la activa lleva corchetes. */
+/** Pestaña i: apagada, activa navegando (brillo) o activa por dentro (medio); la activa lleva una flecha. */
 static void poner_tab(uint8_t i){
     bool activa = (i == tab);
     char t[10];
-    snprintf(t, sizeof t, "%c%s%c", activa ? '[' : ' ', TABS[i], activa ? ']' : ' ');
+    snprintf(t, sizeof t, "%c%s", activa ? '>' : ' ', TABS[i]);
     poner(M_TAB0 + i, b_tab[i], t);
     poner_fuente(M_TAB0 + i, (activa && !dentro) ? &FUENTE_M_BRI_NEG : &FUENTE_M_MED_NEG);
 }
@@ -270,7 +288,7 @@ static void poner_lados(void){
     poner(M_LI_ROT, b_rot_i, r);
     poner(M_LI_VAL, b_val_i, v);
     poner(M_LI_UNI, b_uni_i, u);
-    if(tab == TAB_CONF){
+    if((tab == TAB_CONF) || (tab == TAB_SENS)){
         poner(M_LD_ROT, b_rot_d, "ACCION");
         poner(M_LD_VAL, b_val_d, "PULSA");
         poner(M_LD_UNI, b_uni_d, "   ");
@@ -303,7 +321,7 @@ static void poner_franja(void){
 }
 
 void menu_refrescar(void){
-    poner_tab(0); poner_tab(1); poner_tab(2); poner_tab(3); poner_tab(4);
+    poner_tab(0); poner_tab(1); poner_tab(2); poner_tab(3); poner_tab(4); poner_tab(5);
     poner_sub(0); poner_sub(1); poner_sub(2); poner_sub(3);
     poner_lados();
     poner_caja(0); poner_caja(1); poner_caja(2); poner_caja(3);
@@ -332,11 +350,18 @@ void menu_girar(int8_t paso){
 }
 
 menu_res_t menu_pulsar(void){
+    if(!dentro && (tab == TAB_SENS)){
+        return MENU_PANEL;               // esta pestaña no tiene "dentro": abre el panel de sensores
+    }
     if(!dentro){
         dentro = true;
     }
     else if(tab != TAB_CONF){
         dentro = false;
+        if((tab == TAB_HORA) && (sub == SUB_AJUSTE)){
+            menu_refrescar();
+            return MENU_AJUSTE;          // AJUST no se queda dentro: abre la pantalla de ajuste de hora
+        }
     }
     else if(sub < 3){
         cfg[sub] = !cfg[sub];            // un interruptor: se cambia y se sigue dentro

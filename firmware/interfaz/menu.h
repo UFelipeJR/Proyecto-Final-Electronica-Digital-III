@@ -1,6 +1,6 @@
 /**
  * \file    menu.h
- * \brief   Menú de modos: 5 pestañas con subsecciones, datos a los lados y cajas inferiores.
+ * \brief   Menú de modos: 6 pestañas con subsecciones, datos a los lados y cajas inferiores.
  * \details Navegar: el giro cambia de pestaña y el pulsador entra. Dentro: el giro cambia de
  *          subsección y el pulsador sale (en CONF cambia el interruptor; SALIR vuelve al inicio).
  */
@@ -13,7 +13,7 @@
 
 extern const pantalla_t pantalla_menu;
 
-typedef enum { MENU_NADA, MENU_SALIR } menu_res_t;
+typedef enum { MENU_NADA, MENU_SALIR, MENU_PANEL, MENU_AJUSTE } menu_res_t;   ///< MENU_PANEL: abrir el panel de sensores; MENU_AJUSTE: ajustar la hora
 
 /** Deja el menú en modo navegar (en la última pestaña) y recalcula todo lo que muestra. */
 void menu_abrir(void);
@@ -21,7 +21,7 @@ void menu_abrir(void);
 /** Un clic del encoder: +1 o -1. */
 void menu_girar(int8_t paso);
 
-/** Pulsación del encoder. Devuelve MENU_SALIR cuando se eligió SALIR en CONF. */
+/** Pulsación del encoder. Devuelve MENU_SALIR cuando se eligió SALIR en CONF y MENU_PANEL al pulsar la pestaña SENS y MENU_AJUSTE al pulsar AJUST dentro de HORA. */
 menu_res_t menu_pulsar(void);
 
 /** Recalcula los textos con los datos actuales y marca solo lo que cambió. */

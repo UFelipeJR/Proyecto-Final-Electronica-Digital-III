@@ -1,0 +1,20 @@
+# Escribe hora_build.h con la hora local del PC (se ejecuta en cada compilación; solo reescribe si cambió el minuto).
+# Uso: cmake -DSALIDA=<ruta/hora_build.h> -P hora_build.cmake
+string(TIMESTAMP T_ANIO "%Y")
+string(TIMESTAMP T_MES  "%m")
+string(TIMESTAMP T_DIA  "%d")
+string(TIMESTAMP T_HORA "%H")
+string(TIMESTAMP T_MIN  "%M")
+# Sin ceros a la izquierda: en C, 08 y 09 no son números válidos
+string(REGEX REPLACE "^0+(.)" "\\1" T_MES  "${T_MES}")
+string(REGEX REPLACE "^0+(.)" "\\1" T_DIA  "${T_DIA}")
+string(REGEX REPLACE "^0+(.)" "\\1" T_HORA "${T_HORA}")
+string(REGEX REPLACE "^0+(.)" "\\1" T_MIN  "${T_MIN}")
+set(NUEVO "#define RTC_BUILD_ANIO ${T_ANIO}u\n#define RTC_BUILD_MES ${T_MES}u\n#define RTC_BUILD_DIA ${T_DIA}u\n#define RTC_BUILD_HORA ${T_HORA}u\n#define RTC_BUILD_MIN ${T_MIN}u\n")
+set(VIEJO "")
+if(EXISTS "${SALIDA}")
+    file(READ "${SALIDA}" VIEJO)
+endif()
+if(NOT "${VIEJO}" STREQUAL "${NUEVO}")
+    file(WRITE "${SALIDA}" "${NUEVO}")
+endif()

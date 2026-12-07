@@ -30,18 +30,35 @@ add_executable(pipboy
                 main.c
                 eventos.c
                 caminata/buffer.c
+                caminata/pasos.c
+                caminata/marcha.c
                 drivers/encoder.c
+                drivers/i2c_irq.c
+                drivers/bmi160.c
+                drivers/ina226.c
+                drivers/max30102.c
+                drivers/mlx90614.c
+                drivers/ds3231.c
+                drivers/gsr.c
+                drivers/actuadores.c
                 drivers/ili9488.c
                 interfaz/fuente.c
                 interfaz/figura.c
+                interfaz/estres.c
                 interfaz/colores.c
                 interfaz/iconos.c
                 interfaz/fondo.c
                 interfaz/pantalla.c
                 interfaz/inicio.c
                 interfaz/menu.c
+                interfaz/panel_sensores.c
+                interfaz/ajuste_hora.c
                 interfaz/interfaz.c
                 datos.c
+                bateria.c
+                fisio.c
+                spo2.c
+                sensores.c
                 )
 
 pico_set_program_name(pipboy "pipboy")
@@ -52,11 +69,22 @@ pico_enable_stdio_usb(pipboy 1)
 
 target_link_libraries(pipboy
         pico_stdlib
+        hardware_i2c
         hardware_spi
+        hardware_pwm
+        hardware_clocks
         hardware_dma
         hardware_irq)
 
-target_include_directories(pipboy PRIVATE ${CMAKE_CURRENT_LIST_DIR})
+target_include_directories(pipboy PRIVATE ${CMAKE_CURRENT_LIST_DIR} ${CMAKE_CURRENT_BINARY_DIR}/gen)
+
+# Hora de compilacion para el RTC: se regenera en cada compilacion (hora_build.h) y solo cambia si pasó un minuto.
+file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/gen)
+execute_process(COMMAND ${CMAKE_COMMAND} -DSALIDA=${CMAKE_CURRENT_BINARY_DIR}/gen/hora_build.h -P ${CMAKE_CURRENT_LIST_DIR}/hora_build.cmake)
+add_custom_target(hora_build ALL
+        COMMAND ${CMAKE_COMMAND} -DSALIDA=${CMAKE_CURRENT_BINARY_DIR}/gen/hora_build.h -P ${CMAKE_CURRENT_LIST_DIR}/hora_build.cmake
+        BYPRODUCTS ${CMAKE_CURRENT_BINARY_DIR}/gen/hora_build.h)
+add_dependencies(pipboy hora_build)
 
 # Los sensores que se sumen despues comparten IO_IRQ_BANK0: el SDK admite 4 handlers por defecto.
 target_compile_definitions(pipboy PRIVATE PICO_MAX_SHARED_IRQ_HANDLERS=8)
