@@ -1,0 +1,38 @@
+/**
+ * \file    menu.h
+ * \brief   Menú de modos: 5 pestañas con subsecciones, datos a los lados y cajas inferiores.
+ * \details Navegar: el giro cambia de pestaña y el pulsador entra. Dentro: el giro cambia de
+ *          subsección y el pulsador sale (en CONF cambia el interruptor; SALIR vuelve al inicio).
+ */
+#ifndef MENU_H
+#define MENU_H
+
+#include <stdint.h>
+#include <stdbool.h>
+#include "interfaz/pantalla.h"
+
+extern const pantalla_t pantalla_menu;
+
+typedef enum { MENU_NADA, MENU_SALIR } menu_res_t;
+
+/** Deja el menú en modo navegar (en la última pestaña) y recalcula todo lo que muestra. */
+void menu_abrir(void);
+
+/** Un clic del encoder: +1 o -1. */
+void menu_girar(int8_t paso);
+
+/** Pulsación del encoder. Devuelve MENU_SALIR cuando se eligió SALIR en CONF. */
+menu_res_t menu_pulsar(void);
+
+/** Recalcula los textos con los datos actuales y marca solo lo que cambió. */
+void menu_refrescar(void);
+
+/** Muestra u oculta el cursor parpadeante junto a las pestañas. */
+void menu_cursor(bool encendido);
+
+/** Interruptores de CONF (por defecto, todos encendidos). */
+bool menu_ble_habilitado(void);
+bool menu_buzzer_habilitado(void);
+bool menu_vibra_habilitado(void);
+
+#endif
