@@ -35,6 +35,7 @@ add_executable(pipboy
                 drivers/encoder.c
                 drivers/i2c_irq.c
                 drivers/bmi160.c
+                drivers/giro.c
                 drivers/ina226.c
                 drivers/max30102.c
                 drivers/mlx90614.c
@@ -58,6 +59,13 @@ add_executable(pipboy
                 bateria.c
                 fisio.c
                 spo2.c
+                movimiento.c
+                senal_ble.c
+                alerta_bat.c
+                bajo_consumo.c
+                trama.c
+                vigilante.c
+                ble_tx.c
                 sensores.c
                 )
 
@@ -74,6 +82,8 @@ target_link_libraries(pipboy
         hardware_pwm
         hardware_clocks
         hardware_dma
+        hardware_watchdog
+        hardware_uart
         hardware_irq)
 
 target_include_directories(pipboy PRIVATE ${CMAKE_CURRENT_LIST_DIR} ${CMAKE_CURRENT_BINARY_DIR}/gen)
@@ -86,7 +96,9 @@ add_custom_target(hora_build ALL
         BYPRODUCTS ${CMAKE_CURRENT_BINARY_DIR}/gen/hora_build.h)
 add_dependencies(pipboy hora_build)
 
-# Los sensores que se sumen despues comparten IO_IRQ_BANK0: el SDK admite 4 handlers por defecto.
-target_compile_definitions(pipboy PRIVATE PICO_MAX_SHARED_IRQ_HANDLERS=8)
+# Los handlers compartidos salen de una sola tabla para todas las IRQ. Ocupan lugar: USB (stdio_usb y TinyUSB, 2) y
+# 7 de GPIO en IO_IRQ_BANK0 (encoder x2, IMU, MAX30102, INA226, DS3231 y STATE del HC-08) = 9. Con 8 el noveno
+# provocaba un panic al arrancar y la pantalla quedaba en negro. Se dejan 12 para tener margen.
+target_compile_definitions(pipboy PRIVATE PICO_MAX_SHARED_IRQ_HANDLERS=12)
 
 pico_add_extra_outputs(pipboy)

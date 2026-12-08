@@ -13,6 +13,9 @@
 /** Se llama con los eventos tomados: ante EV_TICK_1S pide una lectura si no hay otra en curso. */
 void mlx_paso(uint32_t ev);
 
+/** Bajo consumo: deja de consultar el sensor. */
+void mlx_detener(void);
+
 /** true si la ultima lectura fue correcta (el sensor contesto y el CRC no se evalua). */
 bool mlx_conectado(void);
 

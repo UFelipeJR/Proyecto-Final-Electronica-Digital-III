@@ -77,6 +77,10 @@ void gsr_iniciar(void){
     add_repeating_timer_us(-(int64_t)(1000000u / GSR_MUESTRAS_HZ), tick_cb, NULL, &temporizador);
 }
 
+void gsr_detener(void){
+    cancel_repeating_timer(&temporizador);
+}
+
 bool gsr_paso(void){
     uint32_t est = save_and_disable_interrupts();
     uint16_t t = trama;
@@ -120,12 +124,15 @@ bool gsr_paso(void){
 
 /** Conductancia en microsiemens a partir de las cuentas (divisor con resistencia fija a tierra y la piel al riel). */
 float gsr_conductancia_us(uint16_t cuentas){
-    float c = (float)cuentas;
-    return (1000000.0f / (float)GSR_R_FIJA_OHM) * c / (4095.0f - c);
+    float x = GSR_K_REF * (float)cuentas / 4095.0f;     // fracción de la tensión del divisor que cae en la resistencia fija
+    if(x > 0.999f){
+        x = 0.999f;                                     // piel casi en corto: evita dividir entre cero
+    }
+    return (1000000.0f / (float)GSR_R_FIJA_OHM) * x / (1.0f - x);
 }
 
 bool gsr_contacto(uint16_t cuentas){
-    return (cuentas >= GSR_CUENTAS_MIN) && (cuentas <= GSR_CUENTAS_MAX);
+    return (cuentas >= GSR_CUENTAS_MIN) && ((GSR_K_REF * (float)cuentas) <= (float)GSR_CUENTAS_MAX);
 }
 
 bool     gsr_valido(void)       { return valido; }

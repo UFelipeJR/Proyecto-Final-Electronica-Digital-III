@@ -10,6 +10,8 @@
 #include "hardware/dma.h"
 #include "hardware/gpio.h"
 #include "hardware/irq.h"
+#include "hardware/pwm.h"
+#include "hardware/clocks.h"
 #include "pico/time.h"
 
 #define CMD_CASET   0x2Au   ///< Columnas de la ventana
@@ -225,6 +227,42 @@ static void secuencia(const lcd_cmd_t *t, uint8_t n, lcd_estado_t fin){
     lanzar_ini();
 }
 
+/* ---------------- Luz de fondo (PWM) ---------------- */
+#define LUZ_WRAP   999u                  ///< Cuenta máxima: 1000 pasos de brillo
+
+static uint8_t luz_pct = 100u;           ///< Brillo elegido, en porcentaje
+static bool    luz_on  = false;          ///< La luz está encendida (el panel está listo)
+
+/** Pone en el PWM el nivel que corresponde al estado de la luz. */
+static void luz_aplicar(void){
+    uint16_t nivel = luz_on ? (uint16_t)(((uint32_t)luz_pct * (LUZ_WRAP + 1u)) / 100u) : 0u;
+    pwm_set_gpio_level(LCD_BL_PIN, nivel);
+}
+
+/** Deja el PWM de la luz corriendo con la luz apagada. La salida se invierte porque el PNP enciende con nivel bajo. */
+static void luz_iniciar(void){
+    uint slice = pwm_gpio_to_slice_num(LCD_BL_PIN);
+    pwm_config cfg = pwm_get_default_config();
+    pwm_config_set_clkdiv(&cfg, (float)clock_get_hz(clk_sys) / ((float)LCD_BL_PWM_HZ * (float)(LUZ_WRAP + 1u)));
+    pwm_config_set_wrap(&cfg, LUZ_WRAP);
+    pwm_config_set_output_polarity(&cfg, LCD_BL_ENCENDIDA == 0u, false);
+    pwm_init(slice, &cfg, true);
+    luz_on = false;
+    luz_aplicar();
+    gpio_set_function(LCD_BL_PIN, GPIO_FUNC_PWM);
+}
+
+/** Enciende o apaga la luz, conservando el brillo elegido. */
+static void luz_poner(bool encendida){
+    luz_on = encendida;
+    luz_aplicar();
+}
+
+void ili9488_brillo(uint8_t pct){
+    luz_pct = (pct > 100u) ? 100u : ((pct < 5u) ? 5u : pct);
+    luz_aplicar();
+}
+
 /** Pasa a la siguiente fila de la secuencia, o la termina. */
 static void siguiente_ini(void){
     idx_ini++;
@@ -236,7 +274,7 @@ static void siguiente_ini(void){
         fase = F_NADA;
         estado = estado_final;
         if(estado == LCD_LISTO){
-            gpio_put(LCD_BL_PIN, LCD_BL_ENCENDIDA);    // la luz se enciende con el panel ya listo
+            luz_poner(true);                           // la luz se enciende con el panel ya listo
         }
     }
 }
@@ -309,7 +347,7 @@ void ili9488_iniciar(void){
     gpio_init(LCD_CS_PIN);  gpio_set_dir(LCD_CS_PIN,  GPIO_OUT);  gpio_put(LCD_CS_PIN, 1);
     gpio_init(LCD_DC_PIN);  gpio_set_dir(LCD_DC_PIN,  GPIO_OUT);  gpio_put(LCD_DC_PIN, 0);
     gpio_init(LCD_RST_PIN); gpio_set_dir(LCD_RST_PIN, GPIO_OUT);  gpio_put(LCD_RST_PIN, 1);
-    gpio_init(LCD_BL_PIN);  gpio_set_dir(LCD_BL_PIN,  GPIO_OUT);  gpio_put(LCD_BL_PIN, !LCD_BL_ENCENDIDA);
+    luz_iniciar();                                   // PWM de la luz de fondo, apagada
 
     canal_dma = dma_claim_unused_channel(true);
     dma_channel_set_irq0_enabled(canal_dma, true);
@@ -352,7 +390,7 @@ bool ili9488_dormir(void){
     if(estado != LCD_LISTO){
         return false;                            // ocupado: se vuelve a pedir en otra vuelta
     }
-    gpio_put(LCD_BL_PIN, !LCD_BL_ENCENDIDA);     // primero la luz, que es lo que más consume
+    luz_poner(false);                            // primero la luz, que es lo que más consume
     estado = LCD_OCUPADO;
     secuencia(tabla_dormir, N_FILAS(tabla_dormir), LCD_DORMIDO);
     return true;

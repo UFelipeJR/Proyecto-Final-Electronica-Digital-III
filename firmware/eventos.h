@@ -32,7 +32,11 @@ typedef enum {
     EV_MAX_MUESTRA  = 1u << 19,  ///< MAX30102: hay una muestra del lote por procesar
     EV_GSR          = 1u << 20,  ///< Terminó una conversión del ADC del GSR (SPI1)
     EV_TICK_1S      = 1u << 21,  ///< Bajó SQW del DS3231: pasó un segundo exacto
-    EV_ACT_FIN      = 1u << 22   ///< Venció el tiempo de un pulso del motor o del buzzer
+    EV_ACT_FIN      = 1u << 22,  ///< Venció el tiempo de un pulso del motor o del buzzer
+    EV_LED_BLE      = 1u << 23,  ///< Toca alternar los LEDs mientras el Bluetooth está emparejando
+    EV_BLE_STATE    = 1u << 24,  ///< Cambió el pin STATE del HC-08 (conexión o desconexión)
+    EV_ALERTA       = 1u << 25,  ///< Venció un paso de un patrón de aviso (batería, estrés, Bluetooth...)
+    EV_VIGILANTE    = 1u << 26   ///< Toca alimentar el watchdog
 } evento_t;
 
 /** Publica uno o varios eventos. Se puede llamar desde una ISR. */

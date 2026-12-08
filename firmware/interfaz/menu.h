@@ -34,5 +34,7 @@ void menu_cursor(bool encendido);
 bool menu_ble_habilitado(void);
 bool menu_buzzer_habilitado(void);
 bool menu_vibra_habilitado(void);
+/** Brillo de la luz de fondo elegido en CONF, en porcentaje (25, 50, 75 o 100). */
+uint8_t menu_brillo_pct(void);
 
 #endif

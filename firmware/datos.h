@@ -30,6 +30,8 @@ typedef struct {
     uint8_t  imu_ok;     ///< 1 si la IMU responde
     uint8_t  rtc_ok;     ///< 1 si el reloj responde
     int8_t   estres;     ///< -1 no estrés, 0 sin datos suficientes, +1 estrés
+    uint8_t  actividad;  ///< 0 quieto, 1 caminando, 2 moviendo el brazo (mov_estado_t)
+    uint8_t  aviso;      ///< Lo que muestra la pantalla de inicio: 0 nada, 1 movimiento, 2 sensor caído, 3 batería baja
 } datos_t;
 
 extern datos_t datos;

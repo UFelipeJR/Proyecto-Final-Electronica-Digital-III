@@ -29,4 +29,7 @@ void interfaz_cursor(void);
 /** Intenta el dormir o despertar pendiente. Se llama con EV_REPOSO y tras cada aviso del display, que es cuando puede quedar libre. */
 void interfaz_paso(void);
 
+/** Batería agotada: duerme la pantalla y la deja dormida (solo un reinicio la vuelve a encender). */
+void interfaz_bajo_consumo(void);
+
 #endif

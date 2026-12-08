@@ -22,6 +22,7 @@ static etapa_t etapa = ETAPA_INICIO;
 static bool    quiere_dormir;      ///< Hay que dormir el display (aún no estaba libre)
 static bool    quiere_despertar;   ///< Hay que despertar el display (aún no estaba dormido)
 static bool    cursor_on;
+static bool    bajo_consumo;       ///< Batería agotada: la pantalla queda dormida y ningún toque la despierta
 
 /* Compartidos con las alarmas (corren en ISR): el main escribe y la ISR lee, o al revés. */
 static volatile uint32_t ultima_actividad;   ///< time_us_32() del último toque del encoder
@@ -130,7 +131,7 @@ void interfaz_iniciar(void){
 }
 
 void interfaz_girar(int8_t paso){
-    if(despertar_si_dormida()){
+    if(bajo_consumo || despertar_si_dormida()){
         return;
     }
     hubo_actividad();
@@ -143,7 +144,7 @@ void interfaz_girar(int8_t paso){
 }
 
 void interfaz_pulsar(void){
-    if(despertar_si_dormida()){
+    if(bajo_consumo || despertar_si_dormida()){
         return;
     }
     hubo_actividad();
@@ -157,6 +158,7 @@ void interfaz_pulsar(void){
     }
     else{
         menu_res_t res = menu_pulsar();
+        ili9488_brillo(menu_brillo_pct());        // por si se cambió el brillo en CONF
         if(res == MENU_SALIR){
             ir_a_inicio();
         }
@@ -202,6 +204,14 @@ void interfaz_cursor(void){
         cursor_on = !cursor_on;
         menu_cursor(cursor_on);
     }
+}
+
+void interfaz_bajo_consumo(void){
+    bajo_consumo = true;
+    etapa = ETAPA_REPOSO;
+    quiere_despertar = false;
+    quiere_dormir = true;
+    eventos_publicar(EV_REPOSO);
 }
 
 void interfaz_paso(void){

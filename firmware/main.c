@@ -10,6 +10,11 @@
 #include "eventos.h"
 #include "fisio.h"
 #include "spo2.h"
+#include "drivers/giro.h"
+#include "senal_ble.h"
+#include "alerta_bat.h"
+#include "vigilante.h"
+#include "ble_tx.h"
 #include "sensores.h"
 #include "bateria.h"
 #include "caminata/pasos.h"
@@ -38,10 +43,8 @@ int main(void){
     max30102_iniciar();
     ds3231_iniciar();               /* SQW a 1 Hz: marca cada segundo */
     actuadores_iniciar();
-    actuadores_poner(ACT_LEDS, true);   /* los LEDs quedan encendidos por ahora */
-#if MODO_DEPURACION
-    actuadores_pulso(ACT_MOTOR, 400);   /* autoprueba: el motor vibra 0.4 s al encender */
-#endif
+    senal_ble_iniciar();                /* LEDs: titilan mientras empareja, fijos al conectar */
+    ble_tx_iniciar();                   /* UART1 hacia el HC-08 (la trama sale con DMA) */
     gsr_iniciar();
     bateria_init();
     pasos_init();
@@ -50,8 +53,7 @@ int main(void){
     spo2_iniciar();
     ili9488_iniciar();
     interfaz_iniciar();
-
-    printf("Pip-Boy: listo (no compilado/probado por el asistente)\n");
+    vigilante_iniciar();            /* watchdog: lo último, con todo ya iniciado */
 
     while(true){
         if(eventos_atender(EV_LCD_TIMER)){
@@ -72,15 +74,13 @@ int main(void){
                 if(menu_vibra_habilitado()){
                     actuadores_pulso(ACT_MOTOR, VIBRA_GIRO_MS);
                 }
-#if MODO_DEPURACION
-                printf("ENC paso=%d vibra_habilitada=%d motor=%d\n", (int)paso, (int)menu_vibra_habilitado(), (int)actuadores_encendido(ACT_MOTOR));
-#endif
             }
         }
         if(eventos_atender(EV_BOTON_BORDE)){
             if(encoder_boton_procesar(EV_BOTON_BORDE)){
                 sensores_pulso();
                 interfaz_pulsar();
+                senal_ble_actualizar();
                 if(menu_buzzer_habilitado()){
                     actuadores_pulso(ACT_BUZZER, BUZZER_PULSO_MS);
                 }
@@ -90,6 +90,7 @@ int main(void){
             if(encoder_boton_procesar(EV_BOTON_TIMER)){
                 sensores_pulso();
                 interfaz_pulsar();
+                senal_ble_actualizar();
                 if(menu_buzzer_habilitado()){
                     actuadores_pulso(ACT_BUZZER, BUZZER_PULSO_MS);
                 }
@@ -97,6 +98,18 @@ int main(void){
         }
         if(eventos_atender(EV_ACT_FIN)){
             actuadores_fin();
+        }
+        if(eventos_atender(EV_BLE_STATE)){
+            senal_ble_actualizar();
+        }
+        if(eventos_atender(EV_LED_BLE)){
+            senal_ble_paso();
+        }
+        if(eventos_atender(EV_ALERTA)){
+            alerta_bat_paso();
+        }
+        if(eventos_atender(EV_VIGILANTE)){
+            vigilante_paso();
         }
         if(eventos_atender(EV_I2C)){
             i2c_irq_paso();
@@ -134,7 +147,9 @@ int main(void){
         if(eventos_atender(EV_TICK_1S)){
             ds3231_paso(EV_TICK_1S);
             mlx_paso(EV_TICK_1S);
+            giro_paso(EV_TICK_1S);
             sensores_segundo();
+            ble_tx_paso();
         }
         if(eventos_atender(EV_DATOS)){
             interfaz_datos();

@@ -7,7 +7,7 @@
 #include "drivers/ili9488.h"
 #include "eventos.h"
 
-#define TEXTO_MAX  24u   ///< Caracteres que caben en la copia que se pasa al driver
+#define TEXTO_MAX  40u   ///< Caracteres que caben en la copia que se pasa al driver (480 px / 12 px de la fuente mediana)
 
 static const pantalla_t *actual;
 static uint64_t sucios;                 ///< Bit i = el elemento i está por redibujar

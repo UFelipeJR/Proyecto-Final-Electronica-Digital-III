@@ -38,4 +38,7 @@ bool sensores_fila(uint8_t fila, char *dst, size_t n);
 /** Resumen del modelo de estrés: clase, pulsos en 30 s, rango y media de EDA y puntaje z. */
 void sensores_estres_texto(char *dst, size_t n);
 
+/** Arma la trama de telemetría con los datos de este momento. Devuelve su largo (0 si no cupo). */
+size_t sensores_trama(char *dst, size_t n);
+
 #endif

@@ -170,6 +170,16 @@ void max30102_paso(uint32_t ev) {
     }
 }
 
+static void fin_apagado(void *ctx, i2c_resultado_t r) {
+    (void)ctx;
+    (void)r;
+}
+
+void max30102_apagar(void) {
+    estado = MAX_APAGADO;                       /* ya no atiende INT ni entrega muestras */
+    pedir_escritura(REG_MODE_CONFIG, 0x80, fin_apagado);    /* SHDN: los LEDs y el ADC se apagan */
+}
+
 bool max30102_muestra(uint32_t *red, uint32_t *ir) {
     if (!procesando) return false;
 

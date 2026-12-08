@@ -12,6 +12,7 @@
 
 static uint8_t  lec[3];                 ///< LSB, MSB, PEC
 static bool     ocupado;
+static bool     detenido;      ///< Bajo consumo: ya no se consulta
 static bool     conectado;
 static int32_t  obj_cc, amb_cc;
 static uint32_t errores;
@@ -62,12 +63,16 @@ static void fin_amb(void *ctx, i2c_resultado_t r){
 }
 
 void mlx_paso(uint32_t ev){
-    if((ev & EV_TICK_1S) && !ocupado){
+    if((ev & EV_TICK_1S) && !ocupado && !detenido){
         ocupado = true;
         if(!pedir(REG_TOBJ1, fin_obj)){
             fallar();
         }
     }
+}
+
+void mlx_detener(void){
+    detenido = true;
 }
 
 bool     mlx_conectado(void)  { return conectado; }

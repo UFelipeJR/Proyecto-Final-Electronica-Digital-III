@@ -20,6 +20,9 @@ void gsr_iniciar(void);
  */
 bool gsr_paso(void);
 
+/** Deja de pedir muestras (el ADC y el módulo quedan sin uso). Una conversión en curso termina sola. */
+void gsr_detener(void);
+
 /** Conductancia de la piel en microsiemens (conversión provisional, sin calibrar; ver config.h). */
 float gsr_conductancia_us(uint16_t cuentas);
 

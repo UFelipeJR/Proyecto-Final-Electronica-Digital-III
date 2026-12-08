@@ -185,6 +185,10 @@ static void clasificar(void){
     estres = (stress_predict(c_pulsos, c_rango, c_media) > 0) ? ESTRES_SI : ESTRES_NO;
 }
 
+void fisio_descartar_segmento(void){
+    actual.valido = false;
+}
+
 bool fisio_segundo(void){
     segundos++;
     if(segundos < ESTRES_SEG_S){

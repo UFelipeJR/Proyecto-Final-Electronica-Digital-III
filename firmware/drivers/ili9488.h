@@ -33,6 +33,9 @@ lcd_estado_t ili9488_estado(void);
  * Apaga la luz de fondo y pone el panel en reposo (DISPOFF + SLPIN). No bloquea:
  * el driver pasa a LCD_DORMIDO cuando termina. Devuelve false si estaba ocupado.
  */
+/** Cambia el brillo de la luz de fondo (5 a 100 %). Vale en el acto si la luz está encendida; si no, queda para cuando se encienda. */
+void ili9488_brillo(uint8_t pct);
+
 bool ili9488_dormir(void);
 
 /**

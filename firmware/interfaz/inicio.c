@@ -25,10 +25,11 @@ typedef enum {
     I_CAJA_DIA, I_DIA_SEM, I_ANIO, I_ANIO_BARRA,
     I_DIA, I_MES, I_SPRITE,
     I_CAJA_PWR, I_ICO_RAYO, I_PWR, I_BAR_LLENA, I_BAR_VACIA, I_BATERIA,
+    I_AVISO,
     N_I
 } id_inicio_t;
 
-static char b_pasos[8], b_hora[8], b_dia_sem[8], b_anio[4], b_dia[4], b_mes[4], b_bateria[12];
+static char b_pasos[8], b_hora[8], b_dia_sem[8], b_anio[4], b_dia[4], b_mes[4], b_bateria[12], b_aviso[12];
 
 #define RECT(x_, y_, w_, h_, c_)   { .tipo = EL_RECT,  .x = (x_), .y = (y_), .w = (w_), .h = (h_), .color = (c_) }
 #define TEXTO(x_, y_, f_, t_)      { .tipo = EL_TEXTO, .x = (x_), .y = (y_), .fuente = &(f_), .texto = (t_) }
@@ -56,6 +57,7 @@ static elemento_t el[N_I] = {
     [I_BAR_LLENA]  = RECT(BARRA_X, BARRA_Y, 0, BARRA_H, COL_BRI),
     [I_BAR_VACIA]  = RECT(BARRA_X, BARRA_Y, BARRA_W, BARRA_H, COL_CAJ),
     [I_BATERIA]    = TEXTO(362, 276, FUENTE_M_BRI_NEG, b_bateria),
+    [I_AVISO]      = TEXTO(160, 8, FUENTE_M_BRI_NEG, b_aviso),
 };
 
 const pantalla_t pantalla_inicio = { el, N_I };
@@ -86,6 +88,8 @@ void inicio_actualizar(void){
     poner(I_MES, b_mes, t);
     snprintf(t, sizeof t, "%3u/100", (unsigned)datos.bateria);
     poner(I_BATERIA, b_bateria, t);
+    static const char *const AVISOS[4] = { "          ", "MOVIMIENTO", "SENSOR  ? ", "BAT BAJA  " };
+    poner(I_AVISO, b_aviso, AVISOS[datos.aviso & 3u]);
 
     const uint8_t *sprite = (datos.estres > 0) ? estres_px : figura_px;
     if(el[I_SPRITE].img != sprite){

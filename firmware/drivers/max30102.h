@@ -28,6 +28,9 @@ void max30102_paso(uint32_t ev);
    Devuelve true si entrego una muestra (18 bits cada canal). */
 bool max30102_muestra(uint32_t *red, uint32_t *ir);
 
+/* Pone el sensor en modo de apagado (SHDN) y deja de atenderlo. Solo se vuelve a iniciar reiniciando el equipo. */
+void max30102_apagar(void);
+
 max_estado_t max30102_estado(void);
 uint8_t      max30102_part_id(void);
 uint32_t     max30102_lotes(void);          /* lotes leidos del FIFO */

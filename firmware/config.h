@@ -27,6 +27,7 @@
 #define LCD_ALTO           320u
 #define LCD_BL_PIN         22u         ///< Luz de fondo (PNP en el lado alto)
 #define LCD_BL_ENCENDIDA   0u          ///< Nivel del pin que enciende la luz: 0
+#define LCD_BL_PWM_HZ      1000u       ///< Frecuencia del PWM de la luz de fondo (regulación de brillo)
 #define LCD_MADCTL         0x28u       ///< Orientación: 0x28 horizontal; 0xE8 = girada 180 grados
 
 /* ---------------- Interfaz ---------------- */
@@ -106,6 +107,17 @@
 #define SPO2_B              25.0f
 #define SPO2_SUAVIZADO      0.3f    ///< Peso de cada ventana nueva en el valor mostrado
 
+/* ---------------- HC-08 (BLE) ---------------- */
+#define BLE_STATE_PIN       26u         ///< STATE: alto = conectado (etapa 1: solo se usa este pin)
+#define BLE_STATE_MASK      (1u << BLE_STATE_PIN)
+#define BLE_TX_PIN          8u          ///< TX de la Pico -> RX del HC-08 (UART1, etapa 2)
+#define BLE_RX_PIN          9u          ///< RX de la Pico <- TX del HC-08 (UART1, etapa 2)
+#define BLE_UART            uart1       ///< UART del HC-08
+#define BLE_BAUD            9600u       ///< Velocidad de fábrica del HC-08
+#define VIGILANTE_MS        1000u       ///< Cada cuánto el main alimenta el watchdog
+#define WDT_MS              8000u       ///< Si pasan estos ms sin alimentarlo, el equipo se reinicia
+#define LED_BLE_PARPADEO_MS 300u        ///< Medio periodo del titileo de los LEDs mientras empareja
+
 /* ---------------- GSR: CJMCU-6701 (ADC MCP3201) en SPI1 ---------------- */
 #define GSR_SPI             spi1
 #define GSR_CS_PIN          13u
@@ -117,6 +129,10 @@
 /* Conversión PROVISIONAL a conductancia (sin calibrar): divisor entre el riel del electrodo y una resistencia fija
  * a tierra, como en el GSR Click de MikroE (100 kohm, electrodo a 3.3 V). Calibrar con resistencias conocidas. */
 #define GSR_R_FIJA_OHM      100000u
+/** Relación entre la referencia del ADC y la tensión que alimenta el divisor de la piel (referencia / tensión del divisor).
+ * 1.0 = son la misma (supuesto inicial). El GSR Click original usa una referencia propia (MCP1541) distinta de los 3.3 V del divisor.
+ * Se mide con los electrodos en corto: K = 4095 / cuentas. Con el módulo en corto y K = 1 deben salir ~4095 cuentas. */
+#define GSR_K_REF           1.0f
 #define GSR_CUENTAS_MIN     20u     ///< Por debajo: sin contacto (piel casi aislada)
 #define GSR_CUENTAS_MAX     4050u   ///< Por encima: saturado
 #define GSR_DECIMACION      15u     ///< 60 Hz / 15 = 4 Hz, la frecuencia con la que se entrenó el modelo
@@ -132,6 +148,27 @@
 #define VIBRA_GIRO_MS       150u    ///< Duración del pulso del vibrador en cada clic del encoder (un minimotor tarda en arrancar; con menos casi no se siente)
 #define BUZZER_PULSO_MS     80u     ///< Duración del pitido en cada pulsación
 
+/* ---------------- Avisos de batería baja (alerta_bat.c) ---------------- */
+#define BAT_AVISO_BAJA_PCT     15u     ///< Hasta este % se avisa "baja": doble pitido y vibración
+#define BAT_AVISO_CRITICA_PCT  5u      ///< Hasta este % se avisa "crítica": triple pitido y destellos, sin motor
+#define ALERTA_PITIDO_MS       120u    ///< Duración de cada pitido de los patrones
+#define ALERTA_PAUSA_MS        100u    ///< Pausa entre pitidos
+#define ALERTA_LARGO_MS        1000u   ///< Pitido largo al agotarse (el motor vibra durante la primera parte)
+#define ALERTA_VIBRA_LARGA_MS  600u    ///< Vibración larga al agotarse
+#define ALERTA_CORTO_MS        80u     ///< Pitido corto (Bluetooth conectado)
+#define ALERTA_MEDIO_MS        300u    ///< Pitido largo (Bluetooth desconectado, sensor caído)
+#define ALERTA_VIBRA_QUIETO_MS 200u    ///< Vibración de "quédate quieto"
+#define ALERTA_SENSOR_S        3u      ///< Segundos seguidos sin responder para avisar que un sensor se cayó (el BMI160 se reconfigura solo y tarda menos)
+#define ALERTA_ESTRES_ESPERA_S 300u    ///< Descanso entre dos avisos de estrés
+#define ALERTA_QUIETO_ESPERA_S 10u     ///< Descanso entre dos avisos de "quédate quieto"
+#define BAT_SALIDA_PCT         30u     ///< En bajo consumo: con este % o más (pilas cargadas o cambiadas) el equipo se reinicia. Es alto a propósito: la tensión de las NiMH rebota al quitar la carga
+
+/* ---------------- Movimiento del brazo (giroscopio + acelerómetro, una lectura por segundo) ---------------- */
+#define MOV_GIRO_DPS         80.0f   ///< Velocidad angular desde la que se considera movimiento fuerte del brazo (sin caminar), en °/s
+#define MOV_GIRO_CAMINA_DPS  250.0f  ///< Lo mismo al caminar: el balanceo normal del brazo no debe contar
+#define MOV_ACEL_DIN_G       0.40f   ///< Aceleración dinámica (distancia a 1 g) desde la que se considera movimiento fuerte, en g
+#define MOV_ESPERA_S         3u      ///< Segundos que se mantiene "movimiento" después de la última lectura brusca
+
 /* ---------------- Marcha y pasos ---------------- */
 #define MARCHA_PASOS_CONFIRMA     4u
 #define MARCHA_INTERVALO_MAX_MS   2000u
@@ -146,8 +183,5 @@
 #define ESTRES_SEG_S          15u    ///< Desplazamiento de la ventana (la ventana es de 2 segmentos = 30 s)
 #define ESTRES_EDA_MIN_N      48u    ///< Muestras de EDA mínimas por segmento (de 60 esperadas a 4 Hz)
 #define ESTRES_PPG_ASENTAR    300u   ///< Muestras (3 s a 100 sps) que se descartan tras apoyar el dedo
-
-/* ---------------- Depuración ---------------- */
-#define MODO_DEPURACION       1u     ///< 1 = muestra por USB las características del modelo de estrés
 
 #endif

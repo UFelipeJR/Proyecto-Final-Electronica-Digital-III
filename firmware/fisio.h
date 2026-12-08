@@ -22,6 +22,9 @@ void fisio_iniciar(void);
 /** Una muestra del infrarrojo del MAX30102 (100 muestras por segundo). */
 void fisio_ppg(uint32_t ir);
 
+/** El brazo se movió con fuerza: el segmento de 15 s en curso no sirve para clasificar el estrés. */
+void fisio_descartar_segmento(void);
+
 /** Una muestra de EDA a 4 Hz: conductancia en uS y si hay contacto con la piel. */
 void fisio_eda(float conductancia_us, bool contacto);
 

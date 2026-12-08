@@ -9,7 +9,7 @@
 #include "sensores.h"
 #include "interfaz/fondo.h"
 
-#define N_FILAS    9u
+#define N_FILAS    10u
 #define X_NOMBRE   20u
 #define X_ESTADO   140u
 #define X_VALOR    210u
@@ -19,9 +19,9 @@
 /* ---------------- Elementos (el número es el orden de dibujo) ---------------- */
 typedef enum {
     P_FONDO, P_TITULO, P_AYUDA,
-    P_N0, P_N1, P_N2, P_N3, P_N4, P_N5, P_N6, P_N7, P_N8,
-    P_E0, P_E1, P_E2, P_E3, P_E4, P_E5, P_E6, P_E7, P_E8,
-    P_V0, P_V1, P_V2, P_V3, P_V4, P_V5, P_V6, P_V7, P_V8,
+    P_N0, P_N1, P_N2, P_N3, P_N4, P_N5, P_N6, P_N7, P_N8, P_N9,
+    P_E0, P_E1, P_E2, P_E3, P_E4, P_E5, P_E6, P_E7, P_E8, P_E9,
+    P_V0, P_V1, P_V2, P_V3, P_V4, P_V5, P_V6, P_V7, P_V8, P_V9,
     P_PIE,
     N_P
 } id_panel_t;
@@ -51,7 +51,8 @@ static elemento_t el[N_P] = {
     FILA(6, "ENCODER  "),
     FILA(7, "ACTUAD.  "),
     FILA(8, "PPG      "),
-    [P_PIE]    = TEXTO(20, 284, FUENTE_M_BRI_NEG, b_pie),
+    FILA(9, "BLUETOOTH"),
+    [P_PIE]    = TEXTO(20, 296, FUENTE_M_BRI_NEG, b_pie),
 };
 
 const pantalla_t pantalla_panel_sensores = { el, N_P };
@@ -86,7 +87,7 @@ static void fila(uint8_t i){
 
 void panel_sensores_actualizar(void){
     char t[48], r[40];
-    fila(0); fila(1); fila(2); fila(3); fila(4); fila(5); fila(6); fila(7); fila(8);
+    fila(0); fila(1); fila(2); fila(3); fila(4); fila(5); fila(6); fila(7); fila(8); fila(9);
     sensores_estres_texto(r, sizeof r);
     snprintf(t, sizeof t, "%-34.34s", r);
     poner(P_PIE, b_pie, t);
