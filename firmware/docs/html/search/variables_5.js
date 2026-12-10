@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['fallos_0',['fallos',['../gsr_8c.html#a12f3272ab025a4d605a573a31e0b7c41',1,'gsr.c']]],
+  ['fase_1',['fase',['../ili9488_8c.html#a94b85bd9fa157694c2ff308dfb38ec87',1,'ili9488.c']]],
+  ['fifo_5fraw_2',['fifo_raw',['../max30102_8c.html#a167bb6e2086fa660a1333a5f50182459',1,'max30102.c']]],
+  ['figura_5fchica_5fpx_3',['figura_chica_px',['../figura_8c.html#ab9dab674c9e9f611dad98895c2740f72',1,'figura_chica_px:&#160;figura.c'],['../figura_8h.html#ab9dab674c9e9f611dad98895c2740f72',1,'figura_chica_px:&#160;figura.c']]],
+  ['figura_5fimg_4',['figura_img',['../figura__2bpp_8c.html#afc5962c76cc9c86378cb3d2301e26754',1,'figura_2bpp.c']]],
+  ['figura_5fpx_5',['figura_px',['../figura_8c.html#ae359b69eecf9fa8fe59dd974394e53ea',1,'figura_px:&#160;figura.c'],['../figura_8h.html#ae359b69eecf9fa8fe59dd974394e53ea',1,'figura_px:&#160;figura.c']]],
+  ['fil_6',['fil',['../ili9488_8c.html#a6fff879d449ed9d347fd3f72232fac64',1,'ili9488.c']]],
+  ['filtrada_7',['filtrada',['../pasos_8c.html#ae4e4a3515ee53b9459e972e2a01375ce',1,'pasos.c']]],
+  ['filtrado_8',['filtrado',['../gsr_8c.html#a67743654480e3e9140b81bee4b878148',1,'gsr.c']]],
+  ['fin_9',['fin',['../structi2c__trans__t.html#a1cb0fdf2e60d4209109825872587d1a5',1,'i2c_trans_t']]],
+  ['fin_5fms_10',['fin_ms',['../marcha_8c.html#afbd3bf54d6faaa5de7b062795b04d069',1,'marcha.c']]],
+  ['fin_5fus_11',['fin_us',['../actuadores_8c.html#a09f892de072cd706ce2a718f5a805823',1,'actuadores.c']]],
+  ['fondo_5fpx_12',['fondo_px',['../fondo_8c.html#aad4228e8ecf54b714a0506c838e7bf2c',1,'fondo_px:&#160;fondo.c'],['../fondo_8h.html#aad4228e8ecf54b714a0506c838e7bf2c',1,'fondo_px:&#160;fondo.c']]],
+  ['fuente_13',['fuente',['../structelemento__t.html#afebc47f82f613296298ccbe589cd9cce',1,'elemento_t']]],
+  ['fuente_5fg_5fbri_5fglo_14',['FUENTE_G_BRI_GLO',['../fuente_8c.html#ab751e2462e0a4c1e784d9805ede38eb0',1,'FUENTE_G_BRI_GLO:&#160;fuente.c'],['../fuente_8h.html#ab751e2462e0a4c1e784d9805ede38eb0',1,'FUENTE_G_BRI_GLO:&#160;fuente.c']]],
+  ['fuente_5fm_5fbri_5fcaj_15',['FUENTE_M_BRI_CAJ',['../fuente_8c.html#ae9c94d692579b8cb8a8a2e0681fda1ca',1,'FUENTE_M_BRI_CAJ:&#160;fuente.c'],['../fuente_8h.html#ae9c94d692579b8cb8a8a2e0681fda1ca',1,'FUENTE_M_BRI_CAJ:&#160;fuente.c']]],
+  ['fuente_5fm_5fbri_5fglo_16',['FUENTE_M_BRI_GLO',['../fuente_8c.html#a70a07e2458e22c801a384e37ab2a1bd2',1,'FUENTE_M_BRI_GLO:&#160;fuente.c'],['../fuente_8h.html#a70a07e2458e22c801a384e37ab2a1bd2',1,'FUENTE_M_BRI_GLO:&#160;fuente.c']]],
+  ['fuente_5fm_5fbri_5fneg_17',['FUENTE_M_BRI_NEG',['../fuente_8c.html#a1d6958f7db1e298dfd0beb2a6ffb53a5',1,'FUENTE_M_BRI_NEG:&#160;fuente.c'],['../fuente_8h.html#a1d6958f7db1e298dfd0beb2a6ffb53a5',1,'FUENTE_M_BRI_NEG:&#160;fuente.c']]],
+  ['fuente_5fm_5fmed_5fglo_18',['FUENTE_M_MED_GLO',['../fuente_8c.html#a5cdea6ddd930096dcd8d20e51f58c5d3',1,'FUENTE_M_MED_GLO:&#160;fuente.c'],['../fuente_8h.html#a5cdea6ddd930096dcd8d20e51f58c5d3',1,'FUENTE_M_MED_GLO:&#160;fuente.c']]],
+  ['fuente_5fm_5fmed_5fneg_19',['FUENTE_M_MED_NEG',['../fuente_8c.html#af135b540c03683f526f115560d69b537',1,'FUENTE_M_MED_NEG:&#160;fuente.c'],['../fuente_8h.html#af135b540c03683f526f115560d69b537',1,'FUENTE_M_MED_NEG:&#160;fuente.c']]],
+  ['fuente_5fm_5fneg_5fbri_20',['FUENTE_M_NEG_BRI',['../fuente_8c.html#aa1595f7675f47150a3658abd724be2d9',1,'FUENTE_M_NEG_BRI:&#160;fuente.c'],['../fuente_8h.html#aa1595f7675f47150a3658abd724be2d9',1,'FUENTE_M_NEG_BRI:&#160;fuente.c']]],
+  ['fuente_5fm_5fosc_5fglo_21',['FUENTE_M_OSC_GLO',['../fuente_8c.html#a8ffc9ffe3f073e9b8ff11807873c60ac',1,'FUENTE_M_OSC_GLO:&#160;fuente.c'],['../fuente_8h.html#a8ffc9ffe3f073e9b8ff11807873c60ac',1,'FUENTE_M_OSC_GLO:&#160;fuente.c']]],
+  ['fuente_5fp_5fmed_5fcaj_22',['FUENTE_P_MED_CAJ',['../fuente_8c.html#a92fdab05c9ddb538121c1a6bed8bfa7c',1,'FUENTE_P_MED_CAJ:&#160;fuente.c'],['../fuente_8h.html#a92fdab05c9ddb538121c1a6bed8bfa7c',1,'FUENTE_P_MED_CAJ:&#160;fuente.c']]],
+  ['fuente_5fxl_5fbri_5fglo_23',['FUENTE_XL_BRI_GLO',['../fuente_8c.html#ac35f54b266111f243826bdaf27d933c7',1,'FUENTE_XL_BRI_GLO:&#160;fuente.c'],['../fuente_8h.html#ac35f54b266111f243826bdaf27d933c7',1,'FUENTE_XL_BRI_GLO:&#160;fuente.c']]]
+];

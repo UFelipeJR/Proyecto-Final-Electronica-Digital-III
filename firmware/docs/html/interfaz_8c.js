@@ -1,0 +1,38 @@
+var interfaz_8c =
+[
+    [ "etapa_t", "interfaz_8c.html#a622e5e676e5caa89652885a7060f753f", [
+      [ "ETAPA_INICIO", "interfaz_8c.html#a622e5e676e5caa89652885a7060f753fa1b04307b57d6818617202c6525d02df0", null ],
+      [ "ETAPA_MENU", "interfaz_8c.html#a622e5e676e5caa89652885a7060f753fa94333cf9f3d5bd720e87dcbe7dfda724", null ],
+      [ "ETAPA_PANEL", "interfaz_8c.html#a622e5e676e5caa89652885a7060f753fa1dc736487237a9968c84deb47a64e787", null ],
+      [ "ETAPA_AJUSTE", "interfaz_8c.html#a622e5e676e5caa89652885a7060f753fa7fbe376f27ed09a96b24853062cc096f", null ],
+      [ "ETAPA_REPOSO", "interfaz_8c.html#a622e5e676e5caa89652885a7060f753fadef3d1972b4082a4582617f1a2a26a40", null ]
+    ] ],
+    [ "armar_inactividad", "interfaz_8c.html#a25385416894f0e6eb122acf7ac24890f", null ],
+    [ "cursor_cb", "interfaz_8c.html#af821dcfb2d51145f112f577c6591f0f3", null ],
+    [ "despertar_si_dormida", "interfaz_8c.html#a4c01b46f489af1bf9dbe114ca8ad86b5", null ],
+    [ "hubo_actividad", "interfaz_8c.html#a0503cfae6a7159084dc38767b96c5e85", null ],
+    [ "inactividad_cb", "interfaz_8c.html#ab18b1f00c834ea4c92a09665b7aa8ac0", null ],
+    [ "iniciar_cursor", "interfaz_8c.html#a7dc45f4c744388ac5a6578e47a293636", null ],
+    [ "interfaz_bajo_consumo", "interfaz_8c.html#af3edf6cb0d939f061bec2824266665c3", null ],
+    [ "interfaz_cursor", "interfaz_8c.html#afefcbfa18c74faaa5025f92c189e0a06", null ],
+    [ "interfaz_datos", "interfaz_8c.html#a8807b2266a29ccb9764e170b55b474c6", null ],
+    [ "interfaz_girar", "interfaz_8c.html#a3041f50978277bc092e111901e9a3575", null ],
+    [ "interfaz_inactivo", "interfaz_8c.html#a216d857679de95737f5d6388dde18eb9", null ],
+    [ "interfaz_iniciar", "interfaz_8c.html#a6901ecf8caaeba15dc0fb025ae21ac25", null ],
+    [ "interfaz_paso", "interfaz_8c.html#a88f4e8ec53f5576fb6d24287032fe3a9", null ],
+    [ "interfaz_pulsar", "interfaz_8c.html#a04d3957fa39f004d9b7f076763dbba9d", null ],
+    [ "ir_a_ajuste", "interfaz_8c.html#a6d54a82c5c0c080b99bea0916b1c0670", null ],
+    [ "ir_a_inicio", "interfaz_8c.html#ac8673c1980570810d0647d3d916c829b", null ],
+    [ "ir_a_menu", "interfaz_8c.html#a3981ab929de784bed942615668ca258d", null ],
+    [ "ir_a_panel", "interfaz_8c.html#ad22ba4936815d8272b14cac671993032", null ],
+    [ "bajo_consumo", "interfaz_8c.html#a8a692194734c6f4c7b952be9fc5b46a8", null ],
+    [ "cursor_on", "interfaz_8c.html#a3218d5b4fbb9d3c6ee6077309d50ed98", null ],
+    [ "cursor_pedido", "interfaz_8c.html#a7abb2b08e02189132cc5adc0e4f78d92", null ],
+    [ "cursor_viva", "interfaz_8c.html#a517ab124a6f5c4bd1f5b8c44fb5f1283", null ],
+    [ "etapa", "interfaz_8c.html#a80f4e5b2476d776859c82507e6e7ba37", null ],
+    [ "inactividad_viva", "interfaz_8c.html#af224bb4b8b59be9db634792d8ca9f07e", null ],
+    [ "limite_us", "interfaz_8c.html#aba9824339b40e65a4a93dd7da5b15eb5", null ],
+    [ "quiere_despertar", "interfaz_8c.html#ac523e3cd4a5c39208617e71d5629fac9", null ],
+    [ "quiere_dormir", "interfaz_8c.html#adbb7417e7c79766518d1aa5e0e35317b", null ],
+    [ "ultima_actividad", "interfaz_8c.html#af89e92d809ebc18304625d07c62b0bde", null ]
+];

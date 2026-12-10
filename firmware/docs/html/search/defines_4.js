@@ -1,0 +1,19 @@
+var searchData=
+[
+  ['enc_5fclk_5fpin_0',['ENC_CLK_PIN',['../config_8h.html#acb653753b9800367e789d901ff2425ea',1,'config.h']]],
+  ['enc_5fdt_5fpin_1',['ENC_DT_PIN',['../config_8h.html#a825026e0f239c3d21fb0d385da890f5a',1,'config.h']]],
+  ['enc_5fmask_5frot_2',['ENC_MASK_ROT',['../config_8h.html#a331009fcd5a5d5034a0c8ebb33aa4234',1,'config.h']]],
+  ['enc_5fmask_5fsw_3',['ENC_MASK_SW',['../config_8h.html#ac6d393bf9c4c8df30ae4ed3d27f27b4b',1,'config.h']]],
+  ['enc_5frebote_5fms_4',['ENC_REBOTE_MS',['../config_8h.html#a7df1f2ffb475de09534c8ce46472a5b8',1,'config.h']]],
+  ['enc_5fsentido_5',['ENC_SENTIDO',['../config_8h.html#a5dc840c661921545d26dd97d016f2e4f',1,'config.h']]],
+  ['enc_5fsw_5fpin_6',['ENC_SW_PIN',['../config_8h.html#a1d0d3c099399f11227865f5c0cc2345e',1,'config.h']]],
+  ['enc_5ftransiciones_5fpor_5fclic_7',['ENC_TRANSICIONES_POR_CLIC',['../config_8h.html#af69c39ac1cd0cbc5c6778b0767e7e811',1,'config.h']]],
+  ['estres_5feda_5fmin_5fn_8',['ESTRES_EDA_MIN_N',['../config_8h.html#aa7b392384582f7f1fd23097186841d69',1,'config.h']]],
+  ['estres_5fimg_5falto_9',['ESTRES_IMG_ALTO',['../estres_8h.html#aedb23f586b41e3f1e5f8afff4c52c5ae',1,'estres.h']]],
+  ['estres_5fimg_5fancho_10',['ESTRES_IMG_ANCHO',['../estres_8h.html#a8b6087a93316db3ffa0dc93667324c4d',1,'estres.h']]],
+  ['estres_5fnada_11',['ESTRES_NADA',['../fisio_8h.html#a16b99352284c1063177e4b25e90b4d1a',1,'fisio.h']]],
+  ['estres_5fno_12',['ESTRES_NO',['../fisio_8h.html#a17d35e12debb0277e375f1817808e127',1,'fisio.h']]],
+  ['estres_5fppg_5fasentar_13',['ESTRES_PPG_ASENTAR',['../config_8h.html#ad598af6ec2d176e6f3d56fefdcd56b8d',1,'config.h']]],
+  ['estres_5fseg_5fs_14',['ESTRES_SEG_S',['../config_8h.html#a3ca7815cb09bfc30a808f12ddecaa076',1,'config.h']]],
+  ['estres_5fsi_15',['ESTRES_SI',['../fisio_8h.html#acb637904bc92bbbed4f854c73f62f052',1,'fisio.h']]]
+];

@@ -1,0 +1,20 @@
+var searchData=
+[
+  ['val_0',['val',['../structimu__cfg__t.html#a07f8415c61fea62a8b569c3832c8c5f1',1,'imu_cfg_t::val'],['../structgiro__cfg__t.html#a316b365dc89b2bb557bcc4c0965c0857',1,'giro_cfg_t::val'],['../structcfg__t.html#a7e5896867402da74b23cf27fddbac529',1,'cfg_t::val']]],
+  ['valida_1',['valida',['../ina226_8c.html#a9041f6ec61559803c54ea83f276a8c59',1,'ina226.c']]],
+  ['valido_2',['valido',['../structsegmento__t.html#ad550030542e78c45450e4b97f928b7c7',1,'segmento_t::valido'],['../giro_8c.html#ab0251e31918261d58525a3175823d9c7',1,'valido:&#160;giro.c'],['../gsr_8c.html#ab0251e31918261d58525a3175823d9c7',1,'valido:&#160;gsr.c']]],
+  ['valor_5ftexto_3',['valor_texto',['../menu_8c.html#a26bf0d3780ffbf3775056b92d837ef94',1,'menu.c']]],
+  ['vencido_4',['vencido',['../structbus__t.html#a6bda5ba7ef5604f49b5714f53d0310a4',1,'bus_t::vencido'],['../actuadores_8c.html#afee1119d244ff9e3c06f98389c213fc0',1,'vencido:&#160;actuadores.c']]],
+  ['ventana_5',['VENTANA',['../gsr_8c.html#adb7048207df8be65b0ffdad51960cfe4',1,'gsr.c']]],
+  ['ventana_6',['ventana',['../gsr_8c.html#adbf7463fb392b33575e256566f1dd327',1,'gsr.c']]],
+  ['ventana_5fcerrar_7',['ventana_cerrar',['../spo2_8c.html#a12fd43f878e728a578a1a3bc9b4781bb',1,'spo2.c']]],
+  ['verificada_8',['verificada',['../ds3231_8c.html#a5aab647c0765417965613dc96ca2424f',1,'ds3231.c']]],
+  ['vibra_5fgiro_5fms_9',['VIBRA_GIRO_MS',['../config_8h.html#a4148ae46b53e97aeee8504d6a923df7f',1,'config.h']]],
+  ['vigilante_2ec_10',['vigilante.c',['../vigilante_8c.html',1,'']]],
+  ['vigilante_2eh_11',['vigilante.h',['../vigilante_8h.html',1,'']]],
+  ['vigilante_5fcb_12',['vigilante_cb',['../vigilante_8c.html#a2e273c4fcfb65c8c941e67065b2425ba',1,'vigilante.c']]],
+  ['vigilante_5finiciar_13',['vigilante_iniciar',['../vigilante_8c.html#ab3aa7105f05bdc2eaed5d65fcf2c8604',1,'vigilante_iniciar(void):&#160;vigilante.c'],['../vigilante_8h.html#ab3aa7105f05bdc2eaed5d65fcf2c8604',1,'vigilante_iniciar(void):&#160;vigilante.c']]],
+  ['vigilante_5fms_14',['VIGILANTE_MS',['../config_8h.html#a919167ea84a9f5e2dcdce2f53f227e3c',1,'config.h']]],
+  ['vigilante_5fpaso_15',['vigilante_paso',['../vigilante_8c.html#a0bb9795042729c624562e3927eeab1bd',1,'vigilante_paso(void):&#160;vigilante.c'],['../vigilante_8h.html#a0bb9795042729c624562e3927eeab1bd',1,'vigilante_paso(void):&#160;vigilante.c']]],
+  ['volt_16',['volt',['../structdatos__t.html#acbf0938d6d57f2b313d3fcbcab44fe88',1,'datos_t']]]
+];

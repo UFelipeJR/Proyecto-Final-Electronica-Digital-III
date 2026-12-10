@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['a_5fbcd_0',['a_bcd',['../ds3231_8c.html#a3308065eee7db6238525da70f2de1ab9',1,'ds3231.c']]],
+  ['acel_5fdinamica_5fg_1',['acel_dinamica_g',['../movimiento_8c.html#a8348397c4628bcca0bd3579167445083',1,'movimiento.c']]],
+  ['actuadores_5falternar_2',['actuadores_alternar',['../actuadores_8c.html#aaa1a47860253162348cae5125ce8362e',1,'actuadores_alternar(actuador_t a):&#160;actuadores.c'],['../actuadores_8h.html#aaa1a47860253162348cae5125ce8362e',1,'actuadores_alternar(actuador_t a):&#160;actuadores.c']]],
+  ['actuadores_5fencendido_3',['actuadores_encendido',['../actuadores_8c.html#a5fdf67a39a8bf7cca2e4265dde128c0e',1,'actuadores_encendido(actuador_t a):&#160;actuadores.c'],['../actuadores_8h.html#a5fdf67a39a8bf7cca2e4265dde128c0e',1,'actuadores_encendido(actuador_t a):&#160;actuadores.c']]],
+  ['actuadores_5ffin_4',['actuadores_fin',['../actuadores_8c.html#a91eb2ffff94e87adce6eb1381e73992c',1,'actuadores_fin(void):&#160;actuadores.c'],['../actuadores_8h.html#a91eb2ffff94e87adce6eb1381e73992c',1,'actuadores_fin(void):&#160;actuadores.c']]],
+  ['actuadores_5finiciar_5',['actuadores_iniciar',['../actuadores_8c.html#a6d90343b64dd20ab20fb33dbef5935ef',1,'actuadores_iniciar(void):&#160;actuadores.c'],['../actuadores_8h.html#a6d90343b64dd20ab20fb33dbef5935ef',1,'actuadores_iniciar(void):&#160;actuadores.c']]],
+  ['actuadores_5fponer_6',['actuadores_poner',['../actuadores_8c.html#ad4c30ed0460c2e1191069e5bec69c792',1,'actuadores_poner(actuador_t a, bool encendido):&#160;actuadores.c'],['../actuadores_8h.html#ad4c30ed0460c2e1191069e5bec69c792',1,'actuadores_poner(actuador_t a, bool encendido):&#160;actuadores.c']]],
+  ['actuadores_5fpulso_7',['actuadores_pulso',['../actuadores_8c.html#ae50f21b47be46c6c629e9742d0e89076',1,'actuadores_pulso(actuador_t a, uint32_t ms):&#160;actuadores.c'],['../actuadores_8h.html#ae50f21b47be46c6c629e9742d0e89076',1,'actuadores_pulso(actuador_t a, uint32_t ms):&#160;actuadores.c']]],
+  ['ajuste_5fhora_5fabrir_8',['ajuste_hora_abrir',['../ajuste__hora_8c.html#addd30042a7d5473747c74fdb09845fc8',1,'ajuste_hora_abrir(void):&#160;ajuste_hora.c'],['../ajuste__hora_8h.html#addd30042a7d5473747c74fdb09845fc8',1,'ajuste_hora_abrir(void):&#160;ajuste_hora.c']]],
+  ['ajuste_5fhora_5fgirar_9',['ajuste_hora_girar',['../ajuste__hora_8c.html#a77f960a0c0f211bc7b938d6b3eeb4c36',1,'ajuste_hora_girar(int8_t d):&#160;ajuste_hora.c'],['../ajuste__hora_8h.html#aa8d86d35a9efe867cce1a3ca51ab4369',1,'ajuste_hora_girar(int8_t paso):&#160;ajuste_hora.c']]],
+  ['ajuste_5fhora_5fpulsar_10',['ajuste_hora_pulsar',['../ajuste__hora_8c.html#a35a2334b6d07d923dedb24543b5b41e3',1,'ajuste_hora_pulsar(void):&#160;ajuste_hora.c'],['../ajuste__hora_8h.html#a35a2334b6d07d923dedb24543b5b41e3',1,'ajuste_hora_pulsar(void):&#160;ajuste_hora.c']]],
+  ['alarma_5fcb_11',['alarma_cb',['../bmi160_8c.html#a6511fd54a37598ff42120a1d1001cf7c',1,'alarma_cb(uint num):&#160;bmi160.c'],['../ili9488_8c.html#aa06b950930184999ba5d0dcd4545dea6',1,'alarma_cb(alarm_id_t id, void *user_data):&#160;ili9488.c']]],
+  ['alarma_5fspi_5fcb_12',['alarma_spi_cb',['../ili9488_8c.html#a92b3b2c2d5954661400408cd46740293',1,'ili9488.c']]],
+  ['alert_5firq_13',['alert_irq',['../ina226_8c.html#a319a6b251832d6e1f50a795e738fc071',1,'ina226.c']]],
+  ['alerta_5fbat_5factiva_14',['alerta_bat_activa',['../alerta__bat_8c.html#ab37b3a6aca4f09549990818d7b513b13',1,'alerta_bat_activa(void):&#160;alerta_bat.c'],['../alerta__bat_8h.html#ab37b3a6aca4f09549990818d7b513b13',1,'alerta_bat_activa(void):&#160;alerta_bat.c']]],
+  ['alerta_5fbat_5fnivel_15',['alerta_bat_nivel',['../alerta__bat_8c.html#a595f8457c43a59a5b36c4fce3d700708',1,'alerta_bat_nivel(void):&#160;alerta_bat.c'],['../alerta__bat_8h.html#a595f8457c43a59a5b36c4fce3d700708',1,'alerta_bat_nivel(void):&#160;alerta_bat.c']]],
+  ['alerta_5fbat_5fpaso_16',['alerta_bat_paso',['../alerta__bat_8c.html#aecc6c3964e19bf6af34211d0a9b9e0a0',1,'alerta_bat_paso(void):&#160;alerta_bat.c'],['../alerta__bat_8h.html#aecc6c3964e19bf6af34211d0a9b9e0a0',1,'alerta_bat_paso(void):&#160;alerta_bat.c']]],
+  ['alerta_5fbat_5frevisar_17',['alerta_bat_revisar',['../alerta__bat_8c.html#ab52b7ffe458447c0c6426efa797618f0',1,'alerta_bat_revisar(void):&#160;alerta_bat.c'],['../alerta__bat_8h.html#ab52b7ffe458447c0c6426efa797618f0',1,'alerta_bat_revisar(void):&#160;alerta_bat.c']]],
+  ['alerta_5flanzar_18',['alerta_lanzar',['../alerta__bat_8c.html#a05a3187e5b4c4d6f702ec5c26de9311d',1,'alerta_lanzar(alerta_t a):&#160;alerta_bat.c'],['../alerta__bat_8h.html#a05a3187e5b4c4d6f702ec5c26de9311d',1,'alerta_lanzar(alerta_t a):&#160;alerta_bat.c']]],
+  ['aplicar_19',['aplicar',['../alerta__bat_8c.html#abb5f53a193cb36bf5e9d88eb131bb139',1,'alerta_bat.c']]],
+  ['armar_5finactividad_20',['armar_inactividad',['../interfaz_8c.html#a25385416894f0e6eb122acf7ac24890f',1,'interfaz.c']]],
+  ['armar_5fvigilancia_21',['armar_vigilancia',['../bmi160_8c.html#aab4d2d7aa4697858c54e3b904013afc6',1,'bmi160.c']]],
+  ['arrancar_22',['arrancar',['../alerta__bat_8c.html#abb70256dd3db2f6ebf97668eb92dae97',1,'alerta_bat.c']]]
+];

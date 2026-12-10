@@ -1,0 +1,25 @@
+var structdatos__t =
+[
+    [ "acel", "structdatos__t.html#af50ee386e1ea59600958c45a1d9c3549", null ],
+    [ "actividad", "structdatos__t.html#a6a4cf716c6be4b0759a4deb96d184e29", null ],
+    [ "anio", "structdatos__t.html#ab51e11d341a4378adbc6cdbefec271e5", null ],
+    [ "aviso", "structdatos__t.html#a88d70b4127aa869d2e63d60b3d625dd4", null ],
+    [ "bateria", "structdatos__t.html#aad73eeceb9694447c889ab0d5812d742", null ],
+    [ "corr", "structdatos__t.html#a6127ba5b1204f4ed1f1c56c8b3f5cff8", null ],
+    [ "dia", "structdatos__t.html#ae0e17fdc5df87d07efa556885fbeeeaa", null ],
+    [ "dia_sem", "structdatos__t.html#a89f01211f98d6590724b1d0399cb5a60", null ],
+    [ "estres", "structdatos__t.html#ae0b6a1e6368424d7e6ab653726218dc2", null ],
+    [ "giro", "structdatos__t.html#a8e94095fc3c482b5d533bb58c5948def", null ],
+    [ "gsr", "structdatos__t.html#a782e35f53b38a0d1a90b603434aef61b", null ],
+    [ "hora", "structdatos__t.html#a4cdfc1c3259852fd86ca3e2b63269f0a", null ],
+    [ "imu_ok", "structdatos__t.html#a4fe0637c58e558a27c1c80aa4b23f008", null ],
+    [ "mes", "structdatos__t.html#a4d0324c0cb949f72b992aaa36b9e2aa6", null ],
+    [ "minuto", "structdatos__t.html#a7586b123f45da99dc58565566c130d79", null ],
+    [ "pasos", "structdatos__t.html#a2e0f40bff7a37b323e2f6c334a07c0d0", null ],
+    [ "pot", "structdatos__t.html#a25de597a1b416ec00e9e94d80abbfcc2", null ],
+    [ "pulso", "structdatos__t.html#aa9934197c35d972cf8ddb1ad6f181ccc", null ],
+    [ "rtc_ok", "structdatos__t.html#a3ed6cb9d32ef062a1e442325c09ea689", null ],
+    [ "spo2", "structdatos__t.html#aecb803473472347f9de81dfd5d2e8fe4", null ],
+    [ "temp", "structdatos__t.html#a2faac4167d4a98bb1945975c6b22bba9", null ],
+    [ "volt", "structdatos__t.html#acbf0938d6d57f2b313d3fcbcab44fe88", null ]
+];

@@ -1,0 +1,35 @@
+var eventos_8h =
+[
+    [ "evento_t", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914", [
+      [ "EV_ENCODER_GIRO", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914a708e9909e6f1e958f12f491852d5d009", null ],
+      [ "EV_BOTON_BORDE", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914a4096508376281b0d070cd62f45b716ad", null ],
+      [ "EV_BOTON_TIMER", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914a789764a4257a38f92f1a091ab0457512", null ],
+      [ "EV_PANTALLA_FIN", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914a0951b5e9a1b1732e95cafbf8c18d4971", null ],
+      [ "EV_LCD_TIMER", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914aa98975577702d3cede79c15c3ebe577f", null ],
+      [ "EV_DATOS", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914aba4730944f6a4303d0328d77b9343fee", null ],
+      [ "EV_INACTIVO", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914a4c02c60ede93ac8e2fcc0b93a88bb7a7", null ],
+      [ "EV_CURSOR", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914acd5c7a0b75b982339e17e468a362f58a", null ],
+      [ "EV_PANTALLA", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914a727e51accd33ab4b7b8a6cd7e8b05f1d", null ],
+      [ "EV_REPOSO", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914ab033719dba9a5c8e6bde703bbef57bcc", null ],
+      [ "EV_I2C", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914aefecfddae5b9a63a70b488ca00b2f653", null ],
+      [ "EV_BATERIA", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914a26e6b69fc9d80c42ef8212a93b3da3cc", null ],
+      [ "EV_BAT_LISTA", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914a8ae31ae3a972208c853378a768d8ec6d", null ],
+      [ "EV_IMU_DATOS", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914af6b5ff577db6fd07107459d7d77dd021", null ],
+      [ "EV_IMU_TIMER", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914a9460a55f3ae196785e6e8f199c90e4cf", null ],
+      [ "EV_IMU_LOTE", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914a81f13cbc67200c885b4dabf778c3b08f", null ],
+      [ "EV_PASOS", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914abfdad49f869ae6dd96b5ac4ee9b98dc9", null ],
+      [ "EV_MAX_INT", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914afe955f4d92ae9b9c290df5b930cf7e9d", null ],
+      [ "EV_MAX_TIMER", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914a2fa01838a60b4e4430eea92130526634", null ],
+      [ "EV_MAX_MUESTRA", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914ac87d9bb7c62c69c16405ee6690d6d514", null ],
+      [ "EV_GSR", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914a30aec93a8955c4e88328a11ad21403fb", null ],
+      [ "EV_TICK_1S", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914a38456ffd467e61551e8b619b545ab1ab", null ],
+      [ "EV_ACT_FIN", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914a97b1230ce0e522307b692b8486540714", null ],
+      [ "EV_LED_BLE", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914a92ca7c6a90c32c0f43e4fe91e70816b5", null ],
+      [ "EV_BLE_STATE", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914ab9694963bede918a72cbc97c91b182a9", null ],
+      [ "EV_ALERTA", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914af9ab7525435e1a6eac91ce80dd5e14a1", null ],
+      [ "EV_VIGILANTE", "eventos_8h.html#a1f1fde62c955c2fe4b5ea8e0dda57914a3e97a61e9d53d3c1d0dd5f19bc1059cf", null ]
+    ] ],
+    [ "eventos_atender", "eventos_8h.html#a863400c7c3b864324dd712c8bff21479", null ],
+    [ "eventos_esperar", "eventos_8h.html#aba6f5e9eb470a5fc8c1bfcbd6dda1f6c", null ],
+    [ "eventos_publicar", "eventos_8h.html#a9630a0ccab04eb97df1da6d08de38f3d", null ]
+];

@@ -1,0 +1,19 @@
+var searchData=
+[
+  ['lec_0',['lec',['../structi2c__trans__t.html#ad48029b8f6e7b7b382259f636ede682c',1,'i2c_trans_t::lec'],['../ds3231_8c.html#afa57d1e2a38ad40533285fc63ce54b53',1,'lec:&#160;ds3231.c'],['../mlx90614_8c.html#ac3acf87320cc7e66f791e7707e2c7e45',1,'lec:&#160;mlx90614.c']]],
+  ['lec_5ff_1',['lec_f',['../ina226_8c.html#a8311f11c1646314dd1cec22224bbc0d8',1,'ina226.c']]],
+  ['lec_5fi_2',['lec_i',['../ina226_8c.html#a0a67aae18edea47c245439feb8a56432',1,'ina226.c']]],
+  ['lec_5fv_3',['lec_v',['../ina226_8c.html#a08c95fadaca414fe1f134902b3c6c895',1,'ina226.c']]],
+  ['lecturas_4',['lecturas',['../ina226_8c.html#a5ae19378c1c8a5b1eb9c617523057679',1,'ina226.c']]],
+  ['leds_5',['leds',['../structpaso__t.html#a924d0a5a33e610d06d5f4cce739f0433',1,'paso_t']]],
+  ['len_5ffifo_6',['len_fifo',['../bmi160_8c.html#abe51dcd88026c00864aae4ae626df06c',1,'bmi160.c']]],
+  ['leyendo_7',['leyendo',['../bmi160_8c.html#a6a628b8e00042952573c00b7c990e1b6',1,'leyendo:&#160;bmi160.c'],['../giro_8c.html#a6a628b8e00042952573c00b7c990e1b6',1,'leyendo:&#160;giro.c'],['../max30102_8c.html#a6a628b8e00042952573c00b7c990e1b6',1,'leyendo:&#160;max30102.c']]],
+  ['limite_5fus_8',['limite_us',['../interfaz_8c.html#aba9824339b40e65a4a93dd7da5b15eb5',1,'interfaz.c']]],
+  ['lote_9',['lote',['../pasos_8c.html#a2b20f5784c1f31cdbb80ad46bc8dee0a',1,'pasos.c']]],
+  ['lote_5factual_10',['lote_actual',['../bmi160_8c.html#ab955a9d1cdf5a192374b5b755b64836f',1,'bmi160.c']]],
+  ['lotes_11',['lotes',['../max30102_8c.html#aa0453542137f0915a2a64ff4ad462425',1,'max30102.c']]],
+  ['lp1_12',['lp1',['../fisio_8c.html#a200f62597ae40d37fc4c4e6d617cefd4',1,'fisio.c']]],
+  ['lp2_13',['lp2',['../fisio_8c.html#ac9af0a36011bdda56459e8bbbb7c717a',1,'fisio.c']]],
+  ['luz_5fon_14',['luz_on',['../ili9488_8c.html#a0d9538c25e9869551e1361adfdcf4581',1,'ili9488.c']]],
+  ['luz_5fpct_15',['luz_pct',['../ili9488_8c.html#ac7bbf25fd81c700dd9dcee95fbc4856d',1,'ili9488.c']]]
+];

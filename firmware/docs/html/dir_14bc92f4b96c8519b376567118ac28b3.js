@@ -1,0 +1,25 @@
+var dir_14bc92f4b96c8519b376567118ac28b3 =
+[
+    [ "actuadores.c", "actuadores_8c.html", "actuadores_8c" ],
+    [ "actuadores.h", "actuadores_8h.html", "actuadores_8h" ],
+    [ "bmi160.c", "bmi160_8c.html", "bmi160_8c" ],
+    [ "bmi160.h", "bmi160_8h.html", "bmi160_8h" ],
+    [ "ds3231.c", "ds3231_8c.html", "ds3231_8c" ],
+    [ "ds3231.h", "ds3231_8h.html", "ds3231_8h" ],
+    [ "encoder.c", "encoder_8c.html", "encoder_8c" ],
+    [ "encoder.h", "encoder_8h.html", "encoder_8h" ],
+    [ "giro.c", "giro_8c.html", "giro_8c" ],
+    [ "giro.h", "giro_8h.html", "giro_8h" ],
+    [ "gsr.c", "gsr_8c.html", "gsr_8c" ],
+    [ "gsr.h", "gsr_8h.html", "gsr_8h" ],
+    [ "i2c_irq.c", "i2c__irq_8c.html", "i2c__irq_8c" ],
+    [ "i2c_irq.h", "i2c__irq_8h.html", "i2c__irq_8h" ],
+    [ "ili9488.c", "ili9488_8c.html", "ili9488_8c" ],
+    [ "ili9488.h", "ili9488_8h.html", "ili9488_8h" ],
+    [ "ina226.c", "ina226_8c.html", "ina226_8c" ],
+    [ "ina226.h", "ina226_8h.html", "ina226_8h" ],
+    [ "max30102.c", "max30102_8c.html", "max30102_8c" ],
+    [ "max30102.h", "max30102_8h.html", "max30102_8h" ],
+    [ "mlx90614.c", "mlx90614_8c.html", "mlx90614_8c" ],
+    [ "mlx90614.h", "mlx90614_8h.html", "mlx90614_8h" ]
+];

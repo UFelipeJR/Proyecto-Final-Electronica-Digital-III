@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['eda_5fok_0',['eda_ok',['../fisio_8c.html#a64298a1373cf43119c7c487db8e8de2f',1,'fisio.c']]],
+  ['eda_5fult_1',['eda_ult',['../fisio_8c.html#af08e7705040a4a2dc3d0faa549abe719',1,'fisio.c']]],
+  ['el_2',['el',['../structpantalla__t.html#ae9c4c8e54434ce564a2d65a33424394b',1,'pantalla_t::el'],['../ajuste__hora_8c.html#a80073c307d67b696327528b46ff044f3',1,'el:&#160;ajuste_hora.c'],['../inicio_8c.html#aaa7e531f3e46ddad538c155e4b349df5',1,'el:&#160;inicio.c'],['../menu_8c.html#a6e45d9b92bb39e294b9265954e079b72',1,'el:&#160;menu.c'],['../panel__sensores_8c.html#af08394afe50fba673b050b3af43542e7',1,'el:&#160;panel_sensores.c']]],
+  ['en_5fcurso_3',['en_curso',['../gsr_8c.html#a1e0bdc623330698db267b56a29dcd28d',1,'gsr.c']]],
+  ['en_5fventana_4',['en_ventana',['../spo2_8c.html#ad23af75e019b83ec2958dfc61e8945f2',1,'spo2.c']]],
+  ['energia_5',['energia',['../structcanal__t.html#add864f2abe5708871381c5088701ce37',1,'canal_t']]],
+  ['errores_6',['errores',['../ds3231_8c.html#ae4c4fb277e7cdd9ce504c6f6f4f5329b',1,'errores:&#160;ds3231.c'],['../giro_8c.html#ae4c4fb277e7cdd9ce504c6f6f4f5329b',1,'errores:&#160;giro.c'],['../max30102_8c.html#ae4c4fb277e7cdd9ce504c6f6f4f5329b',1,'errores:&#160;max30102.c'],['../mlx90614_8c.html#ae4c4fb277e7cdd9ce504c6f6f4f5329b',1,'errores:&#160;mlx90614.c']]],
+  ['esc_7',['esc',['../structi2c__trans__t.html#a94b3727986ef2ea3d41cefa7f59dc38b',1,'i2c_trans_t']]],
+  ['espera_8',['espera',['../movimiento_8c.html#a110bfbf375707ca77ac47d0a3686176c',1,'movimiento.c']]],
+  ['espera_5festres_5fs_9',['espera_estres_s',['../sensores_8c.html#ad933df63373fe2cbfc5d48cf6cd5f792',1,'sensores.c']]],
+  ['espera_5fms_10',['espera_ms',['../structlcd__cmd__t.html#af4b6d55da4c845f24bade4a60e6bfb46',1,'lcd_cmd_t']]],
+  ['espera_5fquieto_5fs_11',['espera_quieto_s',['../sensores_8c.html#a7c0d6e4d2a92c5c49e67cdd0707caedb',1,'sensores.c']]],
+  ['estado_12',['estado',['../structbus__t.html#a311b0da96886c13bed22f5e18961e312',1,'bus_t::estado'],['../actuadores_8c.html#aa206f0f83c4e89136c1d3acf6ce00759',1,'estado:&#160;actuadores.c'],['../bmi160_8c.html#a52e8dc28f9a78decda8ac406e9fea96d',1,'estado:&#160;bmi160.c'],['../giro_8c.html#a199e9e01199265be7c00e59dbd04e860',1,'estado:&#160;giro.c'],['../ili9488_8c.html#a0440fcdc284e25c11d2b5091f333230b',1,'estado:&#160;ili9488.c'],['../ina226_8c.html#aaa0b11cc772ba2603db783723f5a9498',1,'estado:&#160;ina226.c'],['../max30102_8c.html#a01ee195bce573f5382aa7ee52f9a4cc8',1,'estado:&#160;max30102.c'],['../movimiento_8c.html#aef578133db15dbbaef443e874587b101',1,'estado:&#160;movimiento.c'],['../senal__ble_8c.html#a159f68e3d443d18303594f6e221758f1',1,'estado:&#160;senal_ble.c']]],
+  ['estado_5fant_13',['estado_ant',['../encoder_8c.html#aa1dab6bb4bfe507eefac510ac5501165',1,'encoder.c']]],
+  ['estado_5fboton_14',['estado_boton',['../encoder_8c.html#a92e572e0d9d3fc41cc84da425af219b9',1,'encoder.c']]],
+  ['estado_5fdet_15',['estado_det',['../pasos_8c.html#a5d850dcb33626f0d43fa97642806e865',1,'pasos.c']]],
+  ['estado_5ffinal_16',['estado_final',['../ili9488_8c.html#a797243adcf1c4fc14b0bab83449ff593',1,'ili9488.c']]],
+  ['estado_5fraw_17',['estado_raw',['../max30102_8c.html#a271fa5d4b722dcb24ddeded3161c358c',1,'max30102.c']]],
+  ['estres_18',['estres',['../structdatos__t.html#ae0b6a1e6368424d7e6ab653726218dc2',1,'datos_t::estres'],['../fisio_8c.html#a8bed36e518ffcb0475a42f8da163bddc',1,'estres:&#160;fisio.c']]],
+  ['estres_5fantes_19',['estres_antes',['../sensores_8c.html#a3146085728299d88230cd0c9b6d8f499',1,'sensores.c']]],
+  ['estres_5fpx_20',['estres_px',['../estres_8c.html#a5cfec2c3731921247543984fdf1a2993',1,'estres_px:&#160;estres.c'],['../estres_8h.html#aa7571e9031af3c3b6946a3cd79a7931c',1,'estres_px:&#160;estres.c']]],
+  ['etapa_21',['etapa',['../interfaz_8c.html#a80f4e5b2476d776859c82507e6e7ba37',1,'interfaz.c']]],
+  ['etiqueta_22',['etiqueta',['../structitem__t.html#a07c6b28beb688dc1ef215bae42da99ee',1,'item_t']]]
+];

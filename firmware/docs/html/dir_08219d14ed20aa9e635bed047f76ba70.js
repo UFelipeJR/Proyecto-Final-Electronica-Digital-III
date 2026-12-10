@@ -1,0 +1,27 @@
+var dir_08219d14ed20aa9e635bed047f76ba70 =
+[
+    [ "ajuste_hora.c", "ajuste__hora_8c.html", "ajuste__hora_8c" ],
+    [ "ajuste_hora.h", "ajuste__hora_8h.html", "ajuste__hora_8h" ],
+    [ "colores.c", "colores_8c.html", "colores_8c" ],
+    [ "colores.h", "colores_8h.html", "colores_8h" ],
+    [ "estres.c", "estres_8c.html", "estres_8c" ],
+    [ "estres.h", "estres_8h.html", "estres_8h" ],
+    [ "figura.c", "figura_8c.html", "figura_8c" ],
+    [ "figura.h", "figura_8h.html", "figura_8h" ],
+    [ "fondo.c", "fondo_8c.html", "fondo_8c" ],
+    [ "fondo.h", "fondo_8h.html", "fondo_8h" ],
+    [ "fuente.c", "fuente_8c.html", "fuente_8c" ],
+    [ "fuente.h", "fuente_8h.html", "fuente_8h" ],
+    [ "iconos.c", "iconos_8c.html", "iconos_8c" ],
+    [ "iconos.h", "iconos_8h.html", "iconos_8h" ],
+    [ "inicio.c", "inicio_8c.html", "inicio_8c" ],
+    [ "inicio.h", "inicio_8h.html", "inicio_8h" ],
+    [ "interfaz.c", "interfaz_8c.html", "interfaz_8c" ],
+    [ "interfaz.h", "interfaz_8h.html", "interfaz_8h" ],
+    [ "menu.c", "menu_8c.html", "menu_8c" ],
+    [ "menu.h", "menu_8h.html", "menu_8h" ],
+    [ "panel_sensores.c", "panel__sensores_8c.html", "panel__sensores_8c" ],
+    [ "panel_sensores.h", "panel__sensores_8h.html", "panel__sensores_8h" ],
+    [ "pantalla.c", "pantalla_8c.html", "pantalla_8c" ],
+    [ "pantalla.h", "pantalla_8h.html", "pantalla_8h" ]
+];

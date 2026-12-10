@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['c_5facel_0',['C_ACEL',['../menu_8c.html#a19855a903a12d4a0c8bd6ebdf7c14610a6c7243d7c1a75664911668fbcefb4b86',1,'menu.c']]],
+  ['c_5fajuste_1',['C_AJUSTE',['../menu_8c.html#a19855a903a12d4a0c8bd6ebdf7c14610a1e3f15a14523ff54a91bd74bf8726807',1,'menu.c']]],
+  ['c_5fbateria_2',['C_BATERIA',['../menu_8c.html#a19855a903a12d4a0c8bd6ebdf7c14610a565893f0419b2cdc6d2c3082312604e0',1,'menu.c']]],
+  ['c_5fcorr_3',['C_CORR',['../menu_8c.html#a19855a903a12d4a0c8bd6ebdf7c14610ae40f7449bf225db03c42e08cb0f35e58',1,'menu.c']]],
+  ['c_5ffecha_4',['C_FECHA',['../menu_8c.html#a19855a903a12d4a0c8bd6ebdf7c14610a5170a0d28150078329d3772b10ee4c72',1,'menu.c']]],
+  ['c_5fgiro_5',['C_GIRO',['../menu_8c.html#a19855a903a12d4a0c8bd6ebdf7c14610afb604b9a4426183de6220718fa7654a3',1,'menu.c']]],
+  ['c_5fgsr_6',['C_GSR',['../menu_8c.html#a19855a903a12d4a0c8bd6ebdf7c14610a98f3bb584a73987b0fbea8ad999bc41c',1,'menu.c']]],
+  ['c_5fhora_7',['C_HORA',['../menu_8c.html#a19855a903a12d4a0c8bd6ebdf7c14610a88cc0019b3ca3053447d3819bd0ae3b1',1,'menu.c']]],
+  ['c_5fimu_8',['C_IMU',['../menu_8c.html#a19855a903a12d4a0c8bd6ebdf7c14610a6e7ee2e62ad20cd8c5cbe567e7c5d8ee',1,'menu.c']]],
+  ['c_5fninguno_9',['C_NINGUNO',['../menu_8c.html#a19855a903a12d4a0c8bd6ebdf7c14610a973931ceef47cd3906ed1462d84ed478',1,'menu.c']]],
+  ['c_5fpasos_10',['C_PASOS',['../menu_8c.html#a19855a903a12d4a0c8bd6ebdf7c14610a8c1a439b43fb138fa39955f771c31008',1,'menu.c']]],
+  ['c_5fpot_11',['C_POT',['../menu_8c.html#a19855a903a12d4a0c8bd6ebdf7c14610ab424994347fb133622d788dd752c64ec',1,'menu.c']]],
+  ['c_5fpulso_12',['C_PULSO',['../menu_8c.html#a19855a903a12d4a0c8bd6ebdf7c14610a7962646fd1ba08e2945e603e5d306ce6',1,'menu.c']]],
+  ['c_5frtc_13',['C_RTC',['../menu_8c.html#a19855a903a12d4a0c8bd6ebdf7c14610a5b09f8c0b9682d1073c6a8743ddf5dc0',1,'menu.c']]],
+  ['c_5fspo2_14',['C_SPO2',['../menu_8c.html#a19855a903a12d4a0c8bd6ebdf7c14610af96fb76d0a3e25948ade45fa783f1faf',1,'menu.c']]],
+  ['c_5ftemp_15',['C_TEMP',['../menu_8c.html#a19855a903a12d4a0c8bd6ebdf7c14610a84a785feb5b7f7f92d6cbc7c173be65b',1,'menu.c']]],
+  ['c_5fvolt_16',['C_VOLT',['../menu_8c.html#a19855a903a12d4a0c8bd6ebdf7c14610ac834172a123df6ec98b0f39c50908318',1,'menu.c']]],
+  ['col_5fbri_17',['COL_BRI',['../colores_8h.html#a0a8ef1b5e1941b7257e545cc33405ff1a22c1c4a359d14a0bde1dcb9cc087a417',1,'colores.h']]],
+  ['col_5fcaj_18',['COL_CAJ',['../colores_8h.html#a0a8ef1b5e1941b7257e545cc33405ff1a6fdfdf6a6028659ee17474d30a25b117',1,'colores.h']]],
+  ['col_5fglo_19',['COL_GLO',['../colores_8h.html#a0a8ef1b5e1941b7257e545cc33405ff1ac1385aedba4449d19fbbae8c1130991f',1,'colores.h']]],
+  ['col_5fmed_20',['COL_MED',['../colores_8h.html#a0a8ef1b5e1941b7257e545cc33405ff1a6ff29108e4ccef2766c8520a82c7519a',1,'colores.h']]],
+  ['col_5fneg_21',['COL_NEG',['../colores_8h.html#a0a8ef1b5e1941b7257e545cc33405ff1af158cf498b4bf6c1904682b376b824c2',1,'colores.h']]],
+  ['col_5fosc_22',['COL_OSC',['../colores_8h.html#a0a8ef1b5e1941b7257e545cc33405ff1aad3b49a83d1f6f96dbe873ed302c5888',1,'colores.h']]]
+];

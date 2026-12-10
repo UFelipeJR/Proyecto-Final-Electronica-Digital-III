@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['rect_0',['RECT',['../inicio_8c.html#a31b4a55544beaa6caf4e40303707c1de',1,'RECT:&#160;inicio.c'],['../menu_8c.html#a31b4a55544beaa6caf4e40303707c1de',1,'RECT:&#160;menu.c'],['../panel__sensores_8c.html#a31b4a55544beaa6caf4e40303707c1de',1,'RECT:&#160;panel_sensores.c']]],
+  ['reg_5fbus_1',['REG_BUS',['../ina226_8c.html#a3c6791d5ef9470869b46f6dcdbf43cc8',1,'ina226.c']]],
+  ['reg_5fcmd_2',['REG_CMD',['../bmi160_8c.html#ad6a0997e6265194d31ac5bcccf77e1b3',1,'REG_CMD:&#160;bmi160.c'],['../giro_8c.html#ad6a0997e6265194d31ac5bcccf77e1b3',1,'REG_CMD:&#160;giro.c']]],
+  ['reg_5fconfig_3',['REG_CONFIG',['../ina226_8c.html#a679325263fb326462f7410d3292171be',1,'ina226.c']]],
+  ['reg_5fcontrol_4',['REG_CONTROL',['../ds3231_8c.html#a795320fb5aae950b22d29686eb75020a',1,'ds3231.c']]],
+  ['reg_5ffifo_5fdata_5',['REG_FIFO_DATA',['../bmi160_8c.html#a05bf6ede83fa400eac4dd65788d996fd',1,'REG_FIFO_DATA:&#160;bmi160.c'],['../max30102_8c.html#a05bf6ede83fa400eac4dd65788d996fd',1,'REG_FIFO_DATA:&#160;max30102.c']]],
+  ['reg_5ffifo_5flength_6',['REG_FIFO_LENGTH',['../bmi160_8c.html#aa813d69a85aae3c548053f218e93ba8f',1,'bmi160.c']]],
+  ['reg_5fgyr_5fdata_7',['REG_GYR_DATA',['../giro_8c.html#a2b55978e9a978c98494edc2da1bb4d99',1,'giro.c']]],
+  ['reg_5fint_5fstatus_5f1_8',['REG_INT_STATUS_1',['../max30102_8c.html#aa928ae7eff62f8805c1ba499fd1557f9',1,'max30102.c']]],
+  ['reg_5fmask_9',['REG_MASK',['../ina226_8c.html#aa6a4859af8e250ed21bc057b7540a461',1,'ina226.c']]],
+  ['reg_5fmode_5fconfig_10',['REG_MODE_CONFIG',['../max30102_8c.html#accdea52b28f1bd3f4cd63d05ab12887f',1,'max30102.c']]],
+  ['reg_5fpart_5fid_11',['REG_PART_ID',['../max30102_8c.html#a46083d1b6d3e1d5f89b0f1598dc6d163',1,'max30102.c']]],
+  ['reg_5fpmu_5fstatus_12',['REG_PMU_STATUS',['../bmi160_8c.html#ada0fbdbaf06903ebd50d83431802d335',1,'REG_PMU_STATUS:&#160;bmi160.c'],['../giro_8c.html#ada0fbdbaf06903ebd50d83431802d335',1,'REG_PMU_STATUS:&#160;giro.c']]],
+  ['reg_5fshunt_13',['REG_SHUNT',['../ina226_8c.html#ae8cffd12858693a1d52ea3f98ac9884e',1,'ina226.c']]],
+  ['reg_5ftamb_14',['REG_TAMB',['../mlx90614_8c.html#a3268a01d3f05041755b3abfd00767496',1,'mlx90614.c']]],
+  ['reg_5ftobj1_15',['REG_TOBJ1',['../mlx90614_8c.html#accd22d3d795f717839e49a4c91d8cb4b',1,'mlx90614.c']]],
+  ['reset_5fespera_5fms_16',['RESET_ESPERA_MS',['../max30102_8c.html#af13a2e21f96def6b5fbc0f961e144ea3',1,'max30102.c']]],
+  ['rtc_5faddr_17',['RTC_ADDR',['../ds3231_8h.html#a6ee8e8390002b24c20c7a1c64bc2c7ac',1,'ds3231.h']]],
+  ['rtc_5fbuild_5fanio_18',['RTC_BUILD_ANIO',['../config_8h.html#a7e72c2c658c4df85f2fee08da0574adb',1,'config.h']]],
+  ['rtc_5fbuild_5fdia_19',['RTC_BUILD_DIA',['../config_8h.html#ac865d9b4c91b606a5e808128851100ae',1,'config.h']]],
+  ['rtc_5fbuild_5fhora_20',['RTC_BUILD_HORA',['../config_8h.html#a7442feb3a2ea9ce1ce19b9e215a72658',1,'config.h']]],
+  ['rtc_5fbuild_5fmes_21',['RTC_BUILD_MES',['../config_8h.html#a914f92f26c83b637d5c6800cf83f4a17',1,'config.h']]],
+  ['rtc_5fbuild_5fmin_22',['RTC_BUILD_MIN',['../config_8h.html#af7f3074554e8c7d9217ecaf135d8bbd5',1,'config.h']]],
+  ['rtc_5fsqw_5fmask_23',['RTC_SQW_MASK',['../config_8h.html#ae4929da4c19fa993d729e547451e67f1',1,'config.h']]],
+  ['rtc_5fsqw_5fpin_24',['RTC_SQW_PIN',['../config_8h.html#a204bd7624d8ed5cc23c1cbd0d9f545a5',1,'config.h']]]
+];
