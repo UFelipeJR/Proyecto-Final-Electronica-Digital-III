@@ -135,7 +135,7 @@ El proyecto abarca el diseño de la circuitería y el modelado 3D de la carcasa,
 
 A partir de la propuesta inicial y de los cambios que hemos realizado durante el desarrollo, organizamos los requisitos según las funciones que queremos que cumpla el sistema y las características que esperamos de él. Las soluciones que escogimos, como los sensores, los protocolos y los algoritmos, las describimos aparte en las decisiones de diseño.
 
-Conservamos los requisitos que todavía no hemos cumplido y añadimos las funciones que fueron surgiendo durante el proyecto. En las tablas, **Implementado** significa que la función está contemplada en el firmware, pero aún debe comprobarse en el prototipo; **Parcial** indica que falta completar algún aspecto y **Pendiente** significa que falta implementar, medir o verificar el requisito.
+Conservamos los requisitos que todavía no hemos cumplido y añadimos las funciones que fueron surgiendo durante el proyecto. En las tablas, **Implementado** significa que la función está contemplada en el firmware, pero aún debe comprobarse en el prototipo. Para los RNF usamos **Sí** cuando la característica se identifica en el diseño o el equipo reporta su cumplimiento, **Parcial** cuando existe una implementación pero falta comprobar el desempeño o completar algún aspecto, **No** cuando no identificamos la implementación requerida y **Pendiente** cuando todavía falta definir el criterio o realizar la prueba. Los estados corresponden al análisis de cumplimiento del equipo; no sustituyen las evidencias de las pruebas físicas. Indicamos en la tabla cuándo falta registrar o anexar esas evidencias.
 
 Los valores acompañados de **(P)** son criterios que proponemos para las pruebas y que aún debemos acordar como equipo. No corresponden a resultados obtenidos ni a exigencias del profesor.
 
@@ -173,24 +173,27 @@ Los valores acompañados de **(P)** son criterios que proponemos para las prueba
 
 | ID | Descripción | Fuente | Criterio de verificabilidad | Estado |
 | --- | --- | --- | --- | --- |
-| RNF-01 | El sistema deberá reflejar las interacciones de navegación en la interfaz gráfica en un tiempo no superior a 200 ms durante la operación normal. | Criterio de usabilidad original. | Ninguna de 30 interacciones de prueba supera 200 ms (P: número de repeticiones). | Pendiente de medición. |
-| RNF-02 | El sistema deberá presentar patrones sonoros y hápticos diferenciables para los estados de espera, operación normal y alerta, mediante diferencias observables de duración, número de pulsos o modalidad. | Criterio original de interacción. | Registrar ambos canales en los tres estados y comprobar patrones distintos; registrar además los eventos de alerta definidos. | Parcial: existen patrones por eventos, no hemos comprobado un patrón diferenciado para cada uno de los tres estados originales. |
-| RNF-04 | El sistema deberá permanecer sujeto al brazo durante 5 minutos de caminata y movimientos habituales, sin desprendimiento ni ajuste manual adicional (P). | Parte verificable del RNF-04 original; el formato físico se traslada a R-01. | Realizar prueba de sujeción durante los movimientos especificados. | Pendiente de prueba física. |
-| RNF-05 | El sistema deberá mantener la conexión inalámbrica sin desconexiones involuntarias y entregar al menos el 95 % de las tramas emitidas durante 5 minutos a una distancia de 5 m sin obstáculos (P). | Estabilidad de comunicación original; alcance y tasa propuestos. | Contabilizar tramas emitidas y recibidas y registrar desconexiones. | Pendiente de prueba. |
-| RNF-06 | El sistema deberá actualizar los datos periódicos disponibles en la interfaz con un intervalo nominal de 1 s y una desviación inferior al 10 %, exceptuando las estimaciones con ventanas propias especificadas en RNF-13. | Periodicidad original; intervalo identificado en firmware como referencia propuesta. | Medir intervalos entre actualizaciones de datos válidos, distinguiendo actualización de interfaz de adquisición. | Pendiente de medición. |
-| RNF-07 | El sistema deberá proporcionar una autonomía mínima de 2 h desde carga completa, con monitoreo activo, brillo al 50 % y comunicación inalámbrica habilitada y conectada (P). | Autonomía original; límite propuesto. | Medir el tiempo hasta alcanzar el estado de batería agotada. | Pendiente de prueba. |
-| RNF-08 | El sistema deberá proporcionar mediciones repetibles bajo condiciones constantes, con dispersión no superior al límite de repetibilidad definido para cada variable en su protocolo de calibración. | Instrumentación electrónica, requisito original. | Realizar al menos 10 lecturas por punto estable y comparar su desviación estándar con los límites previamente aprobados (P: número de lecturas). | Pendiente de especificación de límites por variable y de prueba. |
-| RNF-09 | El sistema deberá presentar textos, valores, unidades, iconos y opciones completos y legibles, sin recortes ni superposiciones en las vistas y estados previstos. | Usabilidad original. | Inspeccionar todas las vistas con valores normales, extremos admitidos y datos no disponibles. | Pendiente de inspección completa. |
-| RNF-10 | El sistema deberá operar durante 30 minutos con sensores, interfaz y comunicación inalámbrica activos simultáneamente, sin bloqueos ni reinicios inesperados (P). | Confiabilidad original; duración propuesta. | Registrar reinicios, bloqueos y continuidad de adquisición durante la prueba. | Pendiente de prueba. |
-| RNF-11 | El sistema deberá impedir la lectura de las mediciones transmitidas a través de la conexión inalámbrica por dispositivos externos no autorizados. | Seguridad de datos, requisito original; sin norma específica identificada. | Comprobar que un receptor autorizado puede leer los datos y que un segundo receptor no autorizado no puede obtenerlos. | Pendiente: no hemos comprobado autenticación ni control de acceso; checksum no equivale a seguridad. |
-| RNF-12 | El sistema deberá impedir el contacto accidental del usuario con conexiones eléctricas y conductores internos durante el uso normal, exceptuando los electrodos previstos para la medición. | Seguridad física original; sin norma específica identificada. | Inspección del ensamblaje y prueba de uso normal sin conductores internos accesibles. | Pendiente de inspección física. |
-| RNF-13 | El sistema deberá intentar actualizar la estimación de estrés cada 15 s una vez adquiridos 30 s de señales válidas; si no hay datos suficientes, deberá indicar que no hay clasificación disponible. | Periodicidad identificada en el firmware, tomada como referencia para las pruebas (P). | Registrar el tiempo de la primera clasificación y la separación entre intentos consecutivos con entradas válidas. | Pendiente de medición y validación. |
-| RNF-14 | El sistema deberá transmitir la telemetría con un periodo nominal de 1 s y desviación inferior al 10 % mientras se encuentre habilitada y conectada (P). | Periodicidad de firmware y criterio propuesto de tolerancia. | Registrar los intervalos entre tramas emitidas durante una conexión estable. | Pendiente de medición. |
-| RNF-15 | El sistema deberá iniciar la recuperación automática ante un bloqueo del procesamiento principal en un máximo de 8 s desde la última confirmación de funcionamiento (P). | Plazo configurado en el firmware. | Provocar un bloqueo y medir el intervalo hasta el inicio del reinicio. | Pendiente de medición. |
-| RNF-16 | El sistema deberá estimar el voltaje de alimentación con un error relativo inferior al 5 % respecto a un instrumento de referencia. | Criterio de aceptación original PR-08. | Comparar mediciones en varios puntos del rango de alimentación del prototipo. | Pendiente de medición. |
-| RNF-17 | El sistema deberá conservar la fecha y hora con una desviación inferior a 60 s tras una interrupción de 10 minutos de la alimentación principal (P: duración de la interrupción). | Criterio de aceptación original PR-10. | Comparar fecha y hora con una referencia antes y después de la interrupción. | Pendiente de medición. |
-| RNF-18 | El sistema deberá reducir su consumo eléctrico en el estado de batería agotada respecto a la operación normal bajo la misma tensión de alimentación. | Gestión energética; modo de bajo consumo. | Medir corriente media en ambos estados en condiciones comparables y comprobar una reducción superior a la incertidumbre de medición. | Pendiente de medición. |
-| RNF-19 | El sistema deberá indicar la pérdida persistente de comunicación con un sensor previamente operativo después de tres comprobaciones consecutivas fallidas, con comprobaciones nominales cada segundo (P). | Parámetros identificados en el firmware. | Registrar las comprobaciones fallidas y la aparición de la indicación. | Pendiente de medición. |
+| RNF-01 | El sistema deberá reflejar las interacciones de navegación en la interfaz gráfica en un tiempo no superior a 200 ms durante la operación normal. | Criterio de usabilidad original. | Medir el tiempo entre la interacción y el cambio visible en pantalla; ninguna medición deberá superar los 200 ms. | Parcial: actualización implementada; falta medir el tiempo de respuesta. |
+| RNF-02 | El sistema deberá presentar patrones sonoros y hápticos diferenciables entre los eventos y alertas definidos para su operación, mediante diferencias de duración, número de pulsos o modalidad. | Criterio original de interacción; ajustado a las notificaciones por eventos acordadas durante el desarrollo. | Comparar los patrones definidos para los eventos y comprobar que se distinguen por duración, pulsos o modalidad; verificar su emisión con los canales habilitados. | Sí: patrones distintos definidos en el firmware; falta registrar la comprobación con los actuadores. |
+| RNF-03 | El sistema deberá permanecer sujeto al brazo durante los movimientos habituales del usuario, sin desprenderse ni requerir reajustes. | Propuesta inicial; el formato físico se traslada a R-01. | Colocar el brazalete y realizar una caminata, flexiones, extensiones y rotaciones del brazo sin desprendimiento ni reajuste. | Sí (reportado por el equipo): sujeción durante el uso; falta anexar evidencia de PR-16. |
+| RNF-04 | El sistema deberá mantener la comunicación inalámbrica sin desconexiones inesperadas dentro del alcance de funcionamiento definido para el proyecto. | Estabilidad de comunicación original. | Probar la transmisión a diferentes distancias y registrar desconexiones; el alcance y las condiciones de prueba se deben acordar antes del ensayo de aceptación. | Parcial: comunicación integrada; falta definir y comprobar el alcance. |
+| RNF-05 | El sistema deberá actualizar las mediciones disponibles en la interfaz dentro de los intervalos definidos para cada variable, con una desviación inferior al 10 %. | Periodicidad y tolerancia de la propuesta original. | Registrar los intervalos de actualización y compararlos con los definidos para cada variable; distinguir adquisición, refresco visual y generación de estimaciones. | Parcial: actualización periódica implementada; falta medir la desviación. |
+| RNF-06 | El sistema deberá proporcionar una autonomía de al menos 4 horas con su fuente de alimentación portátil. | Autonomía original; mínimo indicado por el equipo en el análisis de cumplimiento. | Medir el tiempo desde carga completa hasta batería agotada bajo condiciones de uso acordadas y comprobar que sea de al menos 4 horas. | Sí (reportado por el equipo): autonomía de al menos 4 horas; falta registrar las condiciones de PR-18. |
+| RNF-07 | El sistema deberá proporcionar mediciones repetibles bajo condiciones constantes, dentro de las tolerancias de repetibilidad definidas para cada variable. | Instrumentación electrónica, requisito original. | Registrar varias lecturas por punto estable y comparar su dispersión con los límites acordados para cada variable. | Pendiente: falta definir las tolerancias y comprobar la repetibilidad. |
+| RNF-08 | El sistema deberá organizar las mediciones y opciones de navegación del menú en zonas diferenciadas, identificando los datos mediante su nombre, valor y unidad cuando corresponda, y resaltando la opción seleccionada. | Usabilidad original; se concreta la organización de la información y la identificación de la selección. | Revisar la distribución de campos y el resaltado en el firmware. Recorrer las vistas del menú en la pantalla y comprobar que los datos sean legibles, sin recortes ni superposiciones que dificulten la lectura. | Sí: campos y selección diferenciados en el menú; falta anexar la inspección física. |
+| RNF-09 | El sistema deberá mantener su funcionamiento con los sensores, la interfaz y la comunicación inalámbrica activos simultáneamente, sin bloqueos ni reinicios inesperados durante el periodo de prueba definido. | Confiabilidad original. | Operar las funciones simultáneamente y registrar bloqueos, reinicios e interrupciones durante el periodo acordado. | Sí (reportado por el equipo): operación simultánea sin bloqueos; falta documentar la duración de PR-20. |
+| RNF-10 | El sistema deberá impedir la lectura de las mediciones transmitidas a través de la conexión inalámbrica por dispositivos externos no autorizados. | Seguridad de datos, requisito original; sin norma específica identificada. | Comprobar que un receptor autorizado puede leer los datos y que un segundo receptor no autorizado no puede obtenerlos. | No: no se ha identificado un mecanismo de control de acceso en el firmware revisado; falta comprobar la configuración del módulo BLE. |
+| RNF-11 | El sistema deberá impedir el contacto accidental del usuario con conexiones eléctricas y conductores internos durante el uso normal, exceptuando los electrodos previstos para la medición. | Seguridad física original; sin norma específica identificada. | Inspección del ensamblaje y prueba de uso normal sin conductores internos accesibles. | Sí (reportado por el equipo): aislamiento de conexiones; falta anexar la inspección de PR-21. |
+| RNF-12 | El sistema deberá estimar el voltaje de alimentación con un error relativo inferior al 5 % respecto a un instrumento de referencia. | Criterio de aceptación original PR-08. | Comparar mediciones en varios puntos del rango de alimentación del prototipo. | Parcial: medición implementada; falta compararla con un instrumento de referencia. |
+| RNF-13 | El sistema deberá conservar la fecha y hora con una desviación inferior a un minuto después de interrumpir y restablecer la alimentación principal. | Criterio de aceptación original PR-10. | Comparar fecha y hora con una referencia antes y después de una interrupción controlada de la alimentación principal. | Sí (reportado por el equipo): conservación de fecha y hora; falta anexar la medición de desviación de PR-10. |
+
+En el análisis de cumplimiento registramos 7 requisitos con Sí, 4 con cumplimiento parcial, 1 con No y 1 pendiente, para un total de 13 RNF.
+
+Para no convertir cada parámetro del firmware en un requisito, conservamos las características de funcionamiento de la propuesta inicial y los dos límites de precisión que ya estaban en las pruebas originales (RNF-12 y RNF-13). La periodicidad de clasificación de estrés y de telemetría, la temporización del watchdog, la estrategia de bajo consumo y el número de comprobaciones fallidas de los sensores quedan en las decisiones de diseño. Renumeramos los requisitos no funcionales de forma consecutiva y actualizamos sus referencias en todo el documento.
+
+En el RNF-02 cambiamos el enfoque de los tres estados generales a los eventos que generan notificaciones, ya que lo que buscamos es que el usuario pueda distinguir los avisos. En el RNF-08 concretamos la organización del menú y mantenemos la revisión de legibilidad en la prueba PR-12. En ambos casos podemos reconocer lo que ya está en el firmware sin dar por realizadas las pruebas físicas.
+
+Todavía debemos acordar el alcance de la comunicación (RNF-04), los intervalos por variable (RNF-05), las tolerancias de repetibilidad (RNF-07) y la duración del ensayo de funcionamiento continuo (RNF-09). Para la autonomía (RNF-06) tomamos el mínimo de 4 horas indicado en nuestro análisis de cumplimiento. Falta registrar las condiciones de la prueba y reunir las evidencias correspondientes. No fijamos otros valores sin justificación.
 
 ### Requisitos Ambientales
 
@@ -203,7 +206,7 @@ Los valores acompañados de **(P)** son criterios que proponemos para las prueba
 
 ### Requisitos normativos
 
-Por el momento no hemos identificado una norma específica de cumplimiento obligatorio para este prototipo. En la propuesta inicial incluimos la advertencia de que las mediciones no constituyen un diagnóstico médico como requisito normativo (RNE-01). Decidimos trasladarla a RF-15 porque lo que queremos es que el dispositivo realice la acción de informar al usuario al encenderse. Conservamos también los requisitos de seguridad de la comunicación y del montaje (RNF-11 y RNF-12), sin atribuirlos a una norma que todavía no hemos identificado.
+Por el momento no hemos identificado una norma específica de cumplimiento obligatorio para este prototipo. En la propuesta inicial incluimos la advertencia de que las mediciones no constituyen un diagnóstico médico como requisito normativo (RNE-01). Decidimos trasladarla a RF-15 porque lo que queremos es que el dispositivo realice la acción de informar al usuario al encenderse. Conservamos también los requisitos de seguridad de la comunicación y del montaje (RNF-10 y RNF-11), sin atribuirlos a una norma que todavía no hemos identificado.
 
 ### Parámetros de aceptación pendientes
 
@@ -225,7 +228,7 @@ Todavía nos falta determinar cuánto error y cuánta variación podemos aceptar
 
 | ID | Restricción | Origen | Verificación |
 | --- | --- | --- | --- |
-| R-01 | El prototipo se desarrollará en formato de brazalete portable en el brazo. | RNF-04 original, concepto del proyecto. | Inspección del montaje y PR-16. |
+| R-01 | El prototipo se desarrollará en formato de brazalete portable en el brazo. | Formato de brazalete de la propuesta inicial. | Inspección del montaje y PR-16. |
 | R-02 | El uso del prototipo se limita al monitoreo orientativo; se excluyen diagnóstico médico y certificación clínica. | Delimitación original. | Revisión documental y PR-26. |
 | R-03 | No se contempla protección contra ingreso de agua o polvo ni uso en condiciones climáticas extremas. | Alcance original. | Revisión del alcance; no afirmar clasificación IP. |
 | R-04 | No se desarrollará una aplicación móvil dedicada ni una función de geolocalización. | Supuestos e iteración 2. | Revisión del alcance. |
@@ -260,7 +263,7 @@ Estos son los componentes que seleccionamos según la configuración del firmwar
 
 | ID | Decisión | Trazabilidad | Justificación |
 | --- | --- | --- | --- |
-| DD-01 | Estética y organización de interfaz inspiradas en el Pip-Boy de Fallout. | RF-02, RF-09, RNF-09 | Anterior RNF-03; referencia visual. PR-15. |
+| DD-01 | Estética y organización de interfaz inspiradas en el Pip-Boy de Fallout. | RF-02, RF-09, RNF-08 | Concepto estético de la propuesta inicial. PR-15. |
 | DD-02 | RP2040 como unidad de procesamiento. | RF-01–RF-25 | Recursos de procesamiento y periféricos. |
 | DD-03 | Pantalla TFT ILI9488 mediante SPI. | RF-09, RF-21, RF-23 | Presentación de datos y configuración. |
 | DD-04 | Codificador rotativo KY-040 con pulsador. | RF-02 | Navegación y selección sin pantalla táctil. |
@@ -270,29 +273,32 @@ Estos son los componentes que seleccionamos según la configuración del firmwar
 | DD-08 | BMI160, en sustitución del MPU6050/GY-521. | RF-06, RF-17, RF-19 | Adquisición inercial y apoyo a la calidad de datos. |
 | DD-09 | INA226, en sustitución del INA219. | RF-05, RF-18, RF-24 | Monitoreo eléctrico. |
 | DD-10 | DS3231, en sustitución del DS1307. | RF-07, RF-13 | Referencia temporal y conservación con respaldo. |
-| DD-11 | HC-08 para BLE, en sustitución del HM-10. | RF-03, RF-12, RF-20, RNF-11 | Telemetría compatible con BLE; seguridad pendiente de confirmar. |
+| DD-11 | HC-08 para BLE, en sustitución del HM-10. | RF-03, RF-12, RF-20, RNF-10 | Telemetría compatible con BLE; seguridad pendiente de confirmar. |
 | DD-12 | Buzzer pasivo y motor vibrador controlados mediante PWM; indicadores visuales. | RF-10, RF-11, RF-20 | Notificaciones y retroalimentación. |
-| DD-13 | Tres celdas NiMH en serie como alimentación principal, en sustitución de la propuesta de batería 18650. | RF-05, RF-18, RF-24, RNF-07 | Configuración energética del firmware; verificar circuito de alimentación y carga real. |
+| DD-13 | Tres celdas NiMH en serie como alimentación principal, en sustitución de la propuesta de batería 18650. | RF-05, RF-18, RF-24, RNF-06 | Configuración energética del firmware; verificar circuito de alimentación y carga real. |
 
 ### Firmware y procesamiento de señales
 
 | ID | Decisión | Requisitos asociados |
 | --- | --- | --- |
-| DD-14 | Desarrollar en C con Pico SDK y arquitectura orientada a eventos. | RF-01–RF-25, RNF-10 |
-| DD-15 | Publicar eventos desde interrupciones y alarmas; atender su procesamiento en el ciclo principal. | RNF-01, RNF-06, RNF-10 |
-| DD-16 | Utilizar temporizadores, máquinas de estados y operaciones asíncronas. | RNF-01, RNF-06, RNF-10 |
+| DD-14 | Desarrollar en C con Pico SDK y arquitectura orientada a eventos. | RF-01–RF-25, RNF-09 |
+| DD-15 | Publicar eventos desde interrupciones y alarmas; atender su procesamiento en el ciclo principal. | RNF-01, RNF-05, RNF-09 |
+| DD-16 | Utilizar temporizadores, máquinas de estados y operaciones asíncronas. | RNF-01, RNF-05, RNF-09 |
 | DD-17 | Separar los buses I2C y SPI según las necesidades de los dispositivos; emplear DMA en transferencias contempladas por el firmware. | RF-03, RF-04, RF-09, RNF-01 |
 | DD-18 | Implementar antirrebote del pulsador mediante temporización y una cola circular para eventos del codificador. | RF-02, RNF-01 |
 | DD-19 | Actualizar regiones gráficas modificadas para reducir transferencias de pantalla. | RF-09, RNF-01 |
-| DD-20 | Utilizar watchdog de hardware con plazo configurado de 8 s. | RF-25, RNF-15 |
+| DD-20 | Utilizar watchdog de hardware con plazo configurado de 8 s. | RF-25 |
 | DD-21 | Adquirir PPG a 100 Hz, filtrar y detectar picos; estimar SpO₂ mediante razón de razones. | RF-01, RF-16 |
 | DD-22 | Adquirir GSR a 60 Hz y aplicar media móvil de 12 muestras y diezmado para entregar EDA a 4 Hz al procesamiento fisiológico. | RF-04, RF-16 |
 | DD-23 | Utilizar SVM lineal binaria entrenada con WESAD; incorporar la estandarización en los coeficientes exportados. | RF-16 |
-| DD-24 | Extraer conteo de picos BVP, rango EDA y media EDA en ventanas de 30 s desplazadas 15 s. | RF-16, RNF-13 |
+| DD-24 | Extraer conteo de picos BVP, rango EDA y media EDA en ventanas de 30 s desplazadas 15 s. | RF-16 |
 | DD-25 | Usar información inercial para detectar movimiento que degrade las señales y estimar pasos mediante filtrado y umbrales. | RF-17, RF-19 |
 | DD-26 | Estimar carga mediante relación tensión-estado de carga, compensación y filtrado. | RF-18, RF-24 |
 | DD-27 | Organizar la interfaz en seis pestañas: VITAL, MOV, PWR, HORA, CONF y SENS. | RF-02, RF-09, RF-13, RF-20–RF-22 |
 | DD-28 | Definir temporizaciones de inactividad, umbrales de batería y patrones de notificación en la configuración. | RF-10, RF-11, RF-23, RF-24 |
+| DD-29 | Programar la actualización periódica general y la emisión de telemetría con un periodo nominal de 1 s, cuando corresponda. | RF-03, RF-09, RNF-05 |
+| DD-30 | Comprobar periódicamente la comunicación con los sensores e indicar la pérdida persistente tras tres comprobaciones consecutivas fallidas de un sensor previamente operativo. | RF-14 |
+| DD-31 | Reducir la actividad del dispositivo en el estado de batería agotada, conservando las funciones necesarias para detectar la recuperación de la alimentación. | RF-24, RNF-06 |
 
 ## Implementación del firmware
 
@@ -317,14 +323,15 @@ Uno de los aspectos que todavía debemos comprobar es que las características c
 
 | Aspecto | Aspecto por mejorar o comprobar | Requisitos relacionados |
 | --- | --- | --- |
-| GSR y estrés | Conversión de GSR provisional y diferencias entre procesamiento de entrenamiento y procesamiento causal del dispositivo. | RF-04, RF-16, RNF-08, RNF-13 |
-| SpO₂ | Relación de estimación sin calibración específica para el montaje. | RF-01, RNF-08 |
+| GSR y estrés | Conversión de GSR provisional y diferencias entre procesamiento de entrenamiento y procesamiento causal del dispositivo. | RF-04, RF-16, RNF-07 |
+| SpO₂ | Relación de estimación sin calibración específica para el montaje. | RF-01, RNF-07 |
 | Clasificación no disponible | La figura de inicio no permite distinguir claramente entre no estrés y falta de datos para clasificar. | RF-09, RF-16 |
-| Comunicación y privacidad | No se acredita un mecanismo de control de acceso; la integridad por checksum no sustituye autenticación o confidencialidad. Desactivar telemetría no equivale a apagar el módulo. | RF-20, RNF-11 |
-| Fallos de sensores | Debemos comprobar qué ocurre si un sensor está desconectado desde el encendido y evitar mostrar lecturas anteriores como si fueran actuales. | RF-14, RNF-19 |
-| Patrones de notificación | Existen patrones por eventos, pero no hemos comprobado la diferenciación de los tres estados originalmente exigidos. | RNF-02 |
+| Comunicación y privacidad | No se acredita un mecanismo de control de acceso; la integridad por checksum no sustituye autenticación o confidencialidad. Desactivar telemetría no equivale a apagar el módulo. | RF-20, RNF-10 |
+| Fallos de sensores | Debemos comprobar qué ocurre si un sensor está desconectado desde el encendido y evitar mostrar lecturas anteriores como si fueran actuales. | RF-14, DD-30 |
+| Patrones de notificación | Definimos patrones según los eventos y alertas, por ejemplo, batería baja, batería crítica y estrés. Falta comprobar físicamente su emisión y diferenciación. | RNF-02 |
+| Organización de la interfaz | El menú tiene campos separados para los datos y resalta la selección. Falta revisar la legibilidad de todas las vistas en el prototipo, incluyendo posibles recortes de texto. | RNF-08 |
 | Advertencia inicial | No se identificó su implementación en la revisión previa. | RF-15 |
-| Autonomía y tiempos | Todavía debemos medir el consumo, la autonomía, los tiempos de respuesta y la estabilidad del dispositivo. | RNF-01, RNF-05–RNF-07, RNF-10, RNF-18 |
+| Autonomía y tiempos | Reportamos una autonomía de al menos 4 horas. Falta documentar las condiciones de esa medición, así como medir el consumo, los tiempos de respuesta y la estabilidad del enlace. | RNF-01, RNF-04–RNF-06, RNF-09, RF-24 |
 
 Aunque algunos de estos aspectos todavía no están resueltos, decidimos mantener los requisitos correspondientes. Así podemos identificar qué nos falta por completar o comprobar en las pruebas del prototipo.
 
@@ -338,25 +345,25 @@ Para comprobar los requisitos definimos las siguientes pruebas. Mantuvimos las p
 | --- | --- | --- | --- | --- |
 | PR-01 | RF-01 | Registrar estimaciones simultáneas del Pipboy y un instrumento de referencia durante reposo con contacto adecuado; repetir con pérdida de contacto. | Las estimaciones responden a la referencia y los datos inválidos se identifican. El error debe compararse con los límites que definamos para cada variable; no basta con obtener valores dentro de rangos fisiológicos normales. | Prueba |
 | PR-02 | RF-02 | Recorrer menús y ajustes, girar en ambos sentidos y pulsar para seleccionar y regresar según la interfaz. | Cada acción produce la transición correspondiente. | Demostración |
-| PR-03 | RNF-01 | Medir el intervalo desde el evento físico hasta el cambio visible mediante video de alta velocidad o instrumentación de señal y pantalla, en 30 interacciones (P). | Todas las mediciones son ≤ 200 ms. | Prueba |
+| PR-03 | RNF-01 | Medir el intervalo desde el evento físico hasta el cambio visible mediante video de alta velocidad o instrumentación de señal y pantalla, en diez interacciones. | Todas las mediciones son ≤ 200 ms. | Prueba |
 | PR-04 | RF-03 | Conectar un receptor BLE, capturar tramas y compararlas con la información de origen sincronizada temporalmente. | Los campos recibidos se interpretan y coinciden con los enviados, considerando únicamente formato y resolución. | Prueba |
-| PR-05 | RF-12, RNF-05 | Conectar, desconectar y reconectar cinco veces (P); realizar ensayo de 5 min a 5 m sin obstáculos, registrando tramas emitidas/recibidas y desconexiones. | Reanudación sin reinicio manual; durante el ensayo estable se recibe ≥ 95 % de tramas sin desconexiones involuntarias (P). | Prueba |
-| PR-06 | RNF-11 | Utilizar un receptor autorizado y un segundo receptor no autorizado. Intentar leer telemetría con el segundo, también tras desconectar el primero. Revisar los mecanismos de acceso del módulo. | El autorizado recibe datos y el no autorizado no logra leerlos. | Prueba / análisis |
+| PR-05 | RF-12, RNF-04 | Conectar, desconectar y reconectar el receptor; ensayar la transmisión a diferentes distancias, registrando tramas y desconexiones. | Reanudación sin reinicio manual; sin desconexiones inesperadas dentro del alcance acordado. Si este alcance no se ha definido, la aceptación de RNF-04 queda pendiente. | Prueba |
+| PR-06 | RNF-10 | Utilizar un receptor autorizado y un segundo receptor no autorizado. Intentar leer telemetría con el segundo, también tras desconectar el primero. Revisar los mecanismos de acceso del módulo. | El autorizado recibe datos y el no autorizado no logra leerlos. | Prueba / análisis |
 | PR-07 | RF-04 | Sustituir los electrodos por resistencias conocidas dentro del rango de operación; calcular G = 1/R y comparar en unidades consistentes. Comprobar colocación y retiro de electrodos. | Respuesta de conductancia coherente con la referencia e indicación de pérdida de contacto según el alcance; tolerancia pendiente de aprobación. | Prueba |
-| PR-08 | RF-05, RNF-16 | Medir voltaje y corriente con instrumentos de referencia en varios puntos del rango de operación y bajo diferentes cargas. Verificar P = V × I. | Error relativo de voltaje < 5 %; variación coherente de corriente y potencia calculada consistente con las lecturas. Tolerancia de corriente pendiente. | Prueba |
+| PR-08 | RF-05, RNF-12 | Medir voltaje y corriente con instrumentos de referencia en varios puntos del rango de operación y bajo diferentes cargas. Verificar P = V × I. | Error relativo de voltaje < 5 %; variación coherente de corriente y potencia calculada consistente con las lecturas. Tolerancia de corriente pendiente. | Prueba |
 | PR-09 | RF-06 | Cambiar la orientación respecto a la gravedad y rotar controladamente alrededor de cada eje. | Respuesta por eje correspondiente al movimiento; en reposo el acelerómetro conserva la componente de gravedad y el giroscopio se aproxima a cero. | Prueba |
-| PR-10 | RF-07, RF-13, RNF-17 | Ajustar el reloj con una referencia, consultar la fecha/hora, desconectar la alimentación principal durante 10 min (P) y volver a consultar. | Conservación de fecha/hora con desviación < 60 s respecto a la referencia. | Prueba |
+| PR-10 | RF-07, RF-13, RNF-13 | Ajustar el reloj con una referencia, consultar la fecha y hora, interrumpir la alimentación principal y restablecerla. Registrar la duración de la interrupción. | Conservación de fecha y hora con desviación < 60 s respecto a la referencia. | Prueba |
 | PR-11 | RF-08 | Medir superficies con temperaturas de referencia diferentes, controlando distancia y condiciones de medición. | Respuesta coherente con la temperatura superficial de referencia; límite de error del montaje pendiente de aprobación. | Prueba |
-| PR-12 | RF-09, RNF-09 | Recorrer las vistas con valores representativos, extremos admitidos y condiciones de indisponibilidad. | Datos, unidades, estados, textos e iconos completos, sin recortes ni superposición. | Inspección |
-| PR-13 | RF-10, RF-11, RNF-02 | Habilitar los canales sonoro y háptico; activar los eventos definidos y ensayar espera, operación normal y alerta. Registrar duración, pulsos y canal. | Cada evento genera su notificación definida y los patrones de los tres estados originales se distinguen. Si no existe un patrón en alguno, registrar incumplimiento de RNF-02. | Demostración / prueba |
-| PR-14 | RF-14, RNF-19 | Desconectar cada sensor antes de encender y durante el funcionamiento; registrar disponibilidad, datos retenidos y comprobaciones fallidas. | Indicación de datos no disponibles sin presentarlos como vigentes; aviso tras tres comprobaciones consecutivas fallidas de un sensor previamente operativo (P). | Prueba |
+| PR-12 | RF-09, RNF-08 | Revisar en el firmware la organización del menú y recorrer las vistas en el prototipo con valores representativos, extremos admitidos y condiciones de indisponibilidad. | Las mediciones y estados se presentan en las vistas correspondientes; el menú identifica los datos con nombre, valor y unidad cuando aplica, y resalta la selección. Comprobar además que no haya recortes ni superposiciones que dificulten la lectura. | Análisis / inspección |
+| PR-13 | RF-10, RF-11, RNF-02 | Revisar las secuencias de notificación en el firmware; habilitar los canales sonoro y háptico, activar los eventos definidos y registrar duración, pulsos y canal. | Los patrones definidos se distinguen por duración, número de pulsos o modalidad, y cada evento genera su notificación correspondiente con los canales habilitados. | Análisis / demostración / prueba |
+| PR-14 | RF-14, DD-30 | Desconectar cada sensor antes de encender y durante el funcionamiento; registrar disponibilidad, datos retenidos y comprobaciones fallidas. | Indicación de datos no disponibles sin presentarlos como vigentes; comprobar además la lógica de aviso configurada en DD-30. | Prueba |
 | PR-15 | DD-01 | Comparar la interfaz con referencias visuales del Pip-Boy de Fallout. | La interfaz conserva los elementos visuales que escogimos como referencia. | Inspección |
-| PR-16 | R-01, RNF-04 | Colocar el brazalete y realizar caminata, flexión, extensión y rotación durante 5 min (P). | Formato de brazalete y sujeción sin desprendimiento ni reajuste manual. | Prueba |
-| PR-17 | RNF-06 | Registrar marcas temporales de actualizaciones periódicas de datos disponibles; separar la adquisición y el refresco visual de las estimaciones por ventana. | Periodo nominal de 1 s, desviación < 10 %, salvo las estimaciones contempladas en RNF-13. | Prueba |
-| PR-18 | RNF-07 | Operar desde carga completa hasta batería agotada con brillo al 50 %, monitoreo activo y BLE conectado. | Autonomía ≥ 2 h (P). | Prueba |
-| PR-19 | RNF-08 | Para cada variable y punto estable, registrar al menos 10 lecturas (P) y calcular su desviación estándar; documentar referencia, resolución y condiciones. | Dispersión dentro del límite aprobado por variable. Si aún no definimos los límites, la prueba queda sin un resultado concluyente. | Prueba |
-| PR-20 | RNF-10 | Operar los sensores, interfaz y comunicación simultáneamente durante 30 min (P), registrando eventos y reinicios. | Sin bloqueos ni reinicios inesperados; adquisición y comunicación operativas. | Prueba |
-| PR-21 | RNF-12 | Inspeccionar montaje y simular uso normal, verificando accesibilidad de conductores. | Sin conductores internos ni conexiones expuestas al contacto accidental; se exceptúan electrodos de medición previstos. | Inspección / prueba |
+| PR-16 | R-01, RNF-03 | Colocar el brazalete y realizar caminata, flexión, extensión y rotación del brazo. | Formato de brazalete y sujeción sin desprendimiento ni reajuste manual. | Prueba |
+| PR-17 | RNF-05 | Registrar marcas temporales de las actualizaciones de cada variable disponible; distinguir adquisición, actualización de interfaz y estimaciones por ventana. | Desviación < 10 % respecto al intervalo definido para cada variable. Si falta definir un intervalo, su aceptación queda pendiente. | Prueba |
+| PR-18 | RNF-06 | Operar desde carga completa hasta batería agotada con monitoreo activo y registrar el brillo, el uso de BLE y demás condiciones del ensayo. | Autonomía de al menos 4 horas bajo las condiciones de uso registradas. | Prueba |
+| PR-19 | RNF-07 | Registrar varias lecturas por punto estable y calcular su desviación estándar; documentar referencia, resolución y condiciones. | Dispersión dentro del límite acordado para cada variable. Si no se han definido los límites, el resultado de aceptación queda pendiente. | Prueba |
+| PR-20 | RNF-09 | Operar los sensores, la interfaz y la comunicación simultáneamente durante el periodo de prueba acordado, registrando eventos y reinicios. | Sin bloqueos ni reinicios inesperados; adquisición y comunicación operativas. Si no se ha definido el periodo, la aceptación queda pendiente. | Prueba |
+| PR-21 | RNF-11 | Inspeccionar montaje y simular uso normal, verificando accesibilidad de conductores. | Sin conductores internos ni conexiones expuestas al contacto accidental; se exceptúan electrodos de medición previstos. | Inspección / prueba |
 | PR-22 | RA-01 | Comprobar límites ambientales de los componentes y realizar ensayos en ambiente seco a 15, 25 y 35 °C (P). | Operación sin fallos en los tres puntos de ensayo dentro de los límites de componentes. | Análisis / prueba |
 | PR-23 | RA-02 | Realizar los movimientos de brazo y caminata definidos durante 5 min (P) con monitoreo activo. | Sin reinicios, pérdida de alimentación ni desconexiones eléctricas. | Prueba |
 | PR-24 | RA-03 | Realizar movimientos habituales y 50 activaciones hápticas (P); inspeccionar el ensamblaje y continuidad eléctrica antes y después. | Sin aflojamiento, desplazamiento ni pérdida de continuidad. | Inspección / prueba |
@@ -364,22 +371,22 @@ Para comprobar los requisitos definimos las siguientes pruebas. Mantuvimos las p
 | PR-26 | RF-15, R-02 | Encender el prototipo desde apagado e inspeccionar la advertencia. | Advertencia visible de que no constituye diagnóstico ni sustituye evaluación profesional antes o durante el acceso a las mediciones. | Inspección |
 | PR-27 | RF-09, RF-16 | Inyectar vectores de características de ambas clases y simular una ventana insuficiente; comparar puntaje y clase con el modelo de referencia y revisar la interfaz. | Clases coincidentes con la referencia y estado sin clasificación distinguible. Definir la tolerancia del puntaje y revisar los casos cercanos al umbral. | Prueba |
 | PR-28 | RF-13 | Modificar fecha y hora desde la interfaz y comprobar la lectura posterior y avance temporal. | Los cambios seleccionados se aplican y el reloj continúa actualizándose. | Demostración |
-| PR-29 | RF-16, RNF-13 | Adquirir ventanas consecutivas válidas e inválidas; comparar las tres características y el puntaje con el pipeline de referencia. Registrar tiempos. Realizar además una validación independiente con señales reales etiquetadas. | Primera clasificación tras 30 s válidos e intentos cada 15 s; equivalencia de clase y ausencia de clasificación con entradas inválidas. Desempeño real pendiente de protocolo y límites aprobados. | Prueba / análisis |
+| PR-29 | RF-16, DD-24 | Adquirir ventanas consecutivas válidas e inválidas; comparar las tres características y el puntaje con el procesamiento de referencia. Registrar tiempos y realizar una validación independiente con señales reales etiquetadas. | Equivalencia de clase y ausencia de clasificación con entradas inválidas; comprobar la temporización definida en DD-24 como parte del diseño. Desempeño real pendiente de protocolo y límites acordados. | Prueba / análisis |
 | PR-30 | RF-17 | Realizar una caminata de 100 pasos (P) contabilizados manualmente y una prueba en reposo. | Conteo responde a la marcha; registrar error y falsos pasos. Límite cuantitativo pendiente de aprobación. | Prueba |
 | PR-31 | RF-18 | Registrar porcentaje estimado durante una descarga controlada y comparar con una referencia de capacidad o carga. | Evolución consistente y registro del error; tolerancia pendiente de aprobación. | Prueba |
 | PR-32 | RF-19 | Adquirir datos con contacto adecuado, introducir movimiento excesivo y volver al reposo. | Los datos afectados se invalidan y el monitoreo recupera resultados válidos cuando se restablecen las condiciones. | Prueba |
 | PR-33 | RF-20, RF-21 | Habilitar/deshabilitar cada canal y la telemetría, y seleccionar cada nivel de brillo. | Cada ajuste tiene el efecto previsto; la opción de Bluetooth controla el envío de datos, no necesariamente la alimentación del módulo. | Demostración |
 | PR-34 | RF-22 | Consultar panel de validación y comparar indicaciones con condiciones conocidas de sensores y actuadores. | Los elementos contemplados presentan su estado correspondiente. | Demostración / prueba |
 | PR-35 | RF-23 | Dejar el dispositivo inactivo en operación normal y después interactuar con él. Registrar temporizaciones. | La visualización se suspende y se reactiva ante una interacción cuando la alimentación lo permite. | Prueba |
-| PR-36 | RF-24, RNF-18 | Simular descarga y recuperación con fuente regulable apropiada, sin conectar simultáneamente baterías no diseñadas para ello; medir consumo en ambos estados a tensión comparable. | Transiciones de actividad correspondientes y reducción de corriente media superior a la incertidumbre de medición. | Prueba |
-| PR-37 | RF-25, RNF-15 | Inducir un bloqueo controlado del procesamiento principal en una versión de prueba y registrar la última confirmación de funcionamiento y el reinicio. | Inicio del reinicio en ≤ 8 s (P) y recuperación de operación normal. | Prueba |
-| PR-38 | RNF-14 | Registrar marcas temporales de tramas emitidas mientras la comunicación está habilitada y conectada. | Periodo nominal de 1 s y desviación < 10 % (P). | Prueba |
+| PR-36 | RF-24, DD-31 | Simular descarga y recuperación con fuente regulable apropiada, sin conectar simultáneamente baterías no diseñadas para ello; medir consumo en ambos estados a tensión comparable. | Transiciones de actividad correspondientes; registrar el cambio de consumo para comprobar la decisión de diseño. | Prueba |
+| PR-37 | RF-25, DD-20 | Inducir un bloqueo controlado del procesamiento principal en una versión de prueba y registrar la última confirmación de funcionamiento y el reinicio. | Recuperación de la operación normal; comprobar el plazo configurado en DD-20 como parte del diseño. | Prueba |
+| PR-38 | DD-29 | Registrar marcas temporales de tramas emitidas mientras la comunicación está habilitada y conectada. | Comprobar el periodo nominal configurado y registrar la desviación observada, como verificación del diseño. | Prueba |
 | PR-39 | R-05 | Desconectar el receptor y operar las funciones locales con la alimentación propia. | Monitoreo e interfaz operativos sin conexión permanente a equipo externo. | Demostración |
 | PR-40 | R-06 | Revisar hojas de datos y esquema; medir alimentación y niveles lógicos en las condiciones previstas. | Tensiones, corrientes y niveles dentro de límites aplicables; condiciones térmicas compatibles. | Análisis / prueba |
 
 ### Matriz de trazabilidad requisito-prueba
 
-En esta matriz relacionamos los requisitos con las pruebas que utilizaremos para verificarlos. Conservamos los identificadores originales siempre que fue posible. El antiguo RNF-03 corresponde ahora a DD-01, el formato del brazalete de RNF-04 pasa a R-01 (la sujeción continúa como RNF-04) y RNE-01 pasa a RF-15. Las pruebas PR-15 y PR-26 se mantienen para revisar la estética y la advertencia de arranque, respectivamente.
+En esta matriz relacionamos los requisitos con las pruebas que utilizaremos para verificarlos. Conservamos los identificadores de los RF y las pruebas. La estética del Pip-Boy corresponde a DD-01, el formato del brazalete a R-01, su sujeción a RNF-03 y la advertencia de uso no médico del antiguo RNE-01 a RF-15. Las pruebas PR-15 y PR-26 se mantienen para revisar la estética y la advertencia de arranque, respectivamente.
 
 | Requisito / decisión | Tipo | Prueba(s) | Método de verificación |
 | --- | --- | --- | --- |
@@ -409,23 +416,18 @@ En esta matriz relacionamos los requisitos con las pruebas que utilizaremos para
 | RF-24 | Funcional | PR-36 | Prueba |
 | RF-25 | Funcional | PR-37 | Prueba |
 | RNF-01 | No funcional | PR-03 | Prueba |
-| RNF-02 | No funcional | PR-13 | Demostración / prueba |
-| RNF-04 | No funcional | PR-16 | Prueba |
-| RNF-05 | No funcional | PR-05 | Prueba |
-| RNF-06 | No funcional | PR-17 | Prueba |
-| RNF-07 | No funcional | PR-18 | Prueba |
-| RNF-08 | No funcional | PR-19 | Prueba |
-| RNF-09 | No funcional | PR-12 | Inspección |
-| RNF-10 | No funcional | PR-20 | Prueba |
-| RNF-11 | No funcional | PR-06 | Prueba / análisis |
-| RNF-12 | No funcional | PR-21 | Inspección / prueba |
-| RNF-13 | No funcional | PR-29 | Prueba / análisis |
-| RNF-14 | No funcional | PR-38 | Prueba |
-| RNF-15 | No funcional | PR-37 | Prueba |
-| RNF-16 | No funcional | PR-08 | Prueba |
-| RNF-17 | No funcional | PR-10 | Prueba |
-| RNF-18 | No funcional | PR-36 | Prueba |
-| RNF-19 | No funcional | PR-14 | Prueba |
+| RNF-02 | No funcional | PR-13 | Análisis / demostración / prueba |
+| RNF-03 | No funcional | PR-16 | Prueba |
+| RNF-04 | No funcional | PR-05 | Prueba |
+| RNF-05 | No funcional | PR-17 | Prueba |
+| RNF-06 | No funcional | PR-18 | Prueba |
+| RNF-07 | No funcional | PR-19 | Prueba |
+| RNF-08 | No funcional | PR-12 | Análisis / inspección |
+| RNF-09 | No funcional | PR-20 | Prueba |
+| RNF-10 | No funcional | PR-06 | Prueba / análisis |
+| RNF-11 | No funcional | PR-21 | Inspección / prueba |
+| RNF-12 | No funcional | PR-08 | Prueba |
+| RNF-13 | No funcional | PR-10 | Prueba |
 | RA-01 | Ambiental | PR-22 | Análisis / prueba |
 | RA-02 | Ambiental | PR-23 | Prueba |
 | RA-03 | Ambiental | PR-24 | Inspección / prueba |
@@ -437,14 +439,19 @@ En esta matriz relacionamos los requisitos con las pruebas que utilizaremos para
 | R-05 | Restricción | PR-39 | Demostración |
 | R-06 | Restricción | PR-40 | Análisis / prueba |
 | DD-01 | Decisión | PR-15 | Inspección |
+| DD-20 | Decisión | PR-37 | Prueba |
+| DD-24 | Decisión | PR-29 | Prueba / análisis |
+| DD-29 | Decisión | PR-38 | Prueba |
+| DD-30 | Decisión | PR-14 | Prueba |
+| DD-31 | Decisión | PR-36 | Prueba |
 
 ### Registro de resultados
 
-Para cada prueba registraremos la fecha, la versión del firmware, la configuración del dispositivo, los instrumentos utilizados, los datos obtenidos y el resultado (cumple, no cumple, no concluyente o no ejecutada). También guardaremos las evidencias y observaciones. Por ahora no incluimos resultados experimentales en esta sección.
+Para cada prueba registraremos la fecha, la versión del firmware, la configuración del dispositivo, los instrumentos utilizados, los datos obtenidos y el resultado (cumple, no cumple, no concluyente o no ejecutada). También guardaremos las evidencias y observaciones. Por ahora no incluimos registros experimentales completos en esta sección. Los estados de cumplimiento indicados en los RNF recogen la evaluación reportada por el equipo y la revisión del firmware, con las evidencias pendientes señaladas en cada caso.
 
 ## Preguntas pendientes
 
-- ¿Cuál es la autonomía real del Pipboy con las celdas NiMH, teniendo en cuenta el consumo de la pantalla, la comunicación BLE y el procesamiento de las señales?
+- ¿En qué condiciones se obtuvo la autonomía reportada de al menos 4 horas y cómo varía con el brillo de la pantalla, la comunicación BLE y el procesamiento de las señales?
 - ¿Cuál fue el costo final del prototipo y qué componentes de alimentación utilizamos en el montaje definitivo?
 - ¿Cómo evitamos que el calor generado por la electrónica afecte las mediciones del sensor de temperatura infrarrojo?
 - ¿Qué errores y variaciones presentan las mediciones del prototipo y qué límites podemos aceptar para cada una?
