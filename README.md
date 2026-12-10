@@ -1,8 +1,7 @@
 # Pipboy
 
-**Proyecto:** Segunda iteración — Electrónica Digital III  
-**Integrantes:** Felipe Jiménez Ramírez, Jose Manuel Arias Toro, Sergio Andrés Alarcón López y Leonel José Pimienta Rodríguez  
-
+**Proyecto:** Segunda iteración y actualización del proyecto — Electrónica Digital III  
+**Integrantes:** Felipe Jiménez Ramírez, Jose Manuel Arias Toro, Sergio Andrés Alarcón López y Leonel José Pimienta Rodríguez
 
 ## Nombre del proyecto
 
@@ -10,23 +9,19 @@ Pipboy
 
 ## Descripción
 
-El proyecto consiste en el desarrollo de un tipo de brazalete inteligente, inspirado en los smartwatches convencionales, pero en un formato mucho menos compacto. Como equipo se planteó implementar un sistema capaz de monitorear variables de salud en el cuerpo humano, con pantalla TFT donde el usuario pueda interactuar por medio de un menú con todas las funcionalidades que se quieren implementar utilizando un codificador rotativo. Entre estas funcionalidades se incluye la lectura del ritmo cardíaco junto con el nivel de oxígeno en la sangre, un sensor de corriente y voltaje para estimar la corriente consumida por el sistema junto el voltaje de la fuente de alimentación, una IMU para obtener información inercial, un sensor para obtener la respuesta galvánica de la piel y poder determinar si el portador se encuentra bajo estrés o algún otro estado, un módulo RTC para guardar la hora, un módulo bluetooth BLE para comunicar el dispositivo mediante comunicación inalámbrica y un sensor de temperatura inflarrojo para la medición sin contacto. Adicional a esto se integrará un buzzer y un motor de vibración háptica.
+El proyecto consiste en el desarrollo de un brazalete inteligente inspirado en el Pip-Boy de Fallout y en algunas de las funciones que encontramos en los smartwatches convencionales. Como equipo nos planteamos construir un dispositivo que permita monitorear diferentes variables relacionadas con el estado de salud del usuario y consultarlas en una pantalla TFT. Para interactuar con el dispositivo decidimos utilizar un codificador rotativo con pulsador, con el que podemos navegar por los menús y seleccionar las opciones disponibles.
 
-Durante esta segunda iteración de la idea hemos realizado algunos cambios , buscando dejar más claro alcance y el propósito del dispositivo, simplificar la implementación y concentrarnos en las funciones más importantes para este proyecto.
+Entre las funcionalidades del proyecto se encuentran la estimación del ritmo cardíaco y la saturación de oxígeno en la sangre (SpO₂), la medición de la temperatura superficial y la respuesta galvánica de la piel. A partir de las señales fisiológicas buscamos determinar si el usuario se encuentra bajo estrés. También incorporamos la lectura de aceleración y velocidad angular, el conteo de pasos, la medición de voltaje, corriente y potencia, la estimación del porcentaje de batería y la consulta de la fecha y hora.
 
-1.  **Selección de la pantalla TFT:** Inicialmente contemplábamos utilizar una pantalla TFT u OLED. Finalmente, decidimos utilizar una pantalla TFT, ya que nos permite desarrollar la interfaz gráfica a color que queremos implementar y fue la pantalla más grande que encontramos accesible en internet.
+Adicionalmente, el dispositivo cuenta con comunicación inalámbrica Bluetooth BLE para consultar las mediciones desde otro dispositivo compatible, un buzzer y un motor de vibración para las notificaciones. A medida que avanzamos en el desarrollo del firmware también incorporamos opciones para configurar el brillo, la transmisión de datos y las notificaciones, así como una vista para consultar el estado de los sensores y actuadores.
 
-2.  **Selección del codificador rotativo:** En la propuesta inicial considerábamos utilizar una perilla o, si era posible, implementar una pantalla táctil. Decidimos utilizar un codificador rotativo KY-040 porque permite navegar por los menús y seleccionar opciones mediante su pulsador. Además, nos permite simplificar la interacción con el dispositivo.
+Nuestro propósito es que el dispositivo sirva como una herramienta de monitoreo orientativo. Las mediciones y estimaciones no deben interpretarse como un diagnóstico médico ni como un sustituto de una valoración profesional.
 
-3.  **Eliminación del módulo GPS:** Inicialmente queríamos incorporar un GPS para obtener información sobre la ubicación del usuario. Sin embargo, decidimos retirar esta funcionalidad para concentrarnos en el monitoreo de variables fisiológicas y reducir la cantidad de componentes que debemos integrar. Con esto también buscamos disminuir el consumo energético, la complejidad y los costos.
+## Viabilidad económica
 
-4.  **Incorporación del módulo Bluetooth BLE:** Agregamos un módulo Bluetooth para permitir que el dispositivo transmita de forma inalámbrica la información obtenida por los sensores. Consideramos que esta funcionalidad complementa la visualización de los datos en la pantalla, ya que permite consultarlos desde otro dispositivo compatible y se contrasta con la retroalimentación realizada por el docente.
+### Presupuesto de la segunda iteración
 
-5.  **Incorporación del sensor de temperatura infrarrojo:** Decidimos agregar el sensor MLX90614 para incluir la medición de temperatura superficial sin contacto. Con esto ampliamos las variables que podemos medir y aprovechamos esto para complementar las mediciones fisiológicas.
-
-6.  **Definición del sistema de vibración háptica:** Desde la idea inicial contemplábamos utilizar un motor de vibración. En esta iteración definimos su función como un sistema de notificaciones hápticas, de manera que pueda complementar los sonidos emitidos por el buzzer permitiendo que el usuario reciba notificaciones mediante vibraciones.
-
-## Viabilidad Económica
+Este es el presupuesto que realizamos cuando planteamos la segunda iteración del proyecto. Lo conservamos como referencia, ya que durante el desarrollo cambiamos varios componentes y todavía nos falta actualizar los costos con los precios de compra del montaje final. Los valores están expresados en pesos colombianos (COP).
 
 ### Presupuesto de Componentes Electrónicos
 
@@ -77,10 +72,6 @@ Durante esta segunda iteración de la idea hemos realizado algunos cambios , bus
 | Transporte y envíos | Gastos estimados asociados a la adquisición de componentes y materiales. | 15.000 |
 | **Subtotal** |  | **58.000** |
 
-### Análisis de Viabilidad Económica
-
-El proyecto cuenta con cuatro integrantes y, de acuerdo con el presupuesto realizado, se estima un costo total de $487.740 COP. Si dividimos este valor de manera equitativa, cada integrante tendría que aportar aproximadamente $120000 COP. Consideramos que contamos con los recursos necesarios para cubrir estos gastos, por lo que el proyecto es económicamente viable. Sin embargo, creemos que el presupuesto está un poco sobredimensionado, ya que algunos precios son estimados y podrían encontrarse alternativas más económicas. Por esta razón, buscaremos comparar precios entre diferentes proveedores y aprovechar los componentes y materiales que ya tenemos disponibles, sin afectar las funcionalidades que queremos implementar. Además, uno de los integrantes cuenta con una impresora 3D, lo que nos permitirá fabricar la carcasa del dispositivo sin tener que pagar por un servicio de impresión externo. En general, contamos con el presupuesto para desarrollar el proyecto tal como lo planteamos inicialmente, pero buscaremos reducir los gastos siempre que sea posible, manteniendo las funcionalidades y los requisitos.
-
 ### Presupuesto General
 
 | **Categoría** | **Costo ($)** |
@@ -92,153 +83,305 @@ El proyecto cuenta con cuatro integrantes y, de acuerdo con el presupuesto reali
 | Reserva para imprevistos (10%) | 44.340 |
 | **Costo total estimado** | **487.740** |
 
-## Interpretación y Delimitación
+### Análisis de viabilidad económica
 
-El sistema consiste en una alternativa para el monitoreo de algunos parámetros relacionados con el estado de salud del usuario. El dispositivo cuenta con diferentes sensores encargados de adquirir información fisiológica, una interfaz visual para presentar los datos obtenidos y una perilla mediante la cual el usuario puede interactuar con el sistema y seleccionar las diferentes opciones disponibles. El sistema procesa la información obtenida por los sensores y presenta al usuario indicadores relacionados con los parámetros monitoreados. Su propósito es proporcionar información de carácter preventivo y orientativo, por lo que los resultados no deben interpretarse como un diagnóstico médico ni como un sustituto de la valoración realizada por un profesional de la salud. El dispositivo está concebido para ser utilizado por una persona durante condiciones normales de operación. Debido a sus características de construcción, no es resistente al agua y no se recomienda su utilización bajo condiciones climáticas extremas que puedan afectar el funcionamiento de sus componentes electrónicos o sensores. La temática visual y funcional del dispositivo está basada en el Pip-Boy de la franquicia Fallout, utilizando esta referencia como concepto de diseño e interacción. Sin embargo, el sistema desarrollado tiene como finalidad específica el monitoreo de parámetros fisiológicos definidos para el proyecto.
+El proyecto cuenta con cuatro integrantes y, de acuerdo con el presupuesto inicial, estimamos un costo total de $487.740 COP, incluyendo una reserva del 10 % para imprevistos. Si dividimos este valor de manera equitativa, cada integrante tendría que aportar $121.935 COP. Consideramos que este presupuesto era viable para nosotros y buscamos reducir los gastos comparando precios entre proveedores y aprovechando los componentes y materiales que ya teníamos disponibles. Además, uno de los integrantes cuenta con una impresora 3D, lo que nos permite fabricar la carcasa sin contratar un servicio de impresión externo.
+
+Debido a los cambios que realizamos durante el desarrollo, todavía debemos actualizar el presupuesto con los precios de los nuevos componentes, el ADC, las celdas NiMH y los demás materiales que utilizamos. Por esta razón, el valor anterior corresponde al estimado inicial y no al costo final del Pipboy.
+
+## Interpretación y delimitación
+
+Con el Pipboy buscamos que el usuario pueda consultar diferentes parámetros fisiológicos y conocer el estado del dispositivo sin tener que conectarlo permanentemente a un computador o celular. El brazalete está pensado para utilizarse en condiciones normales, principalmente en interiores. Debido a la forma en que está construido, no contemplamos que sea resistente al agua o al polvo ni que pueda utilizarse en condiciones climáticas extremas.
 
 ### Alcance
 
-El proyecto abarca el diseño (circuitería, modelado 3D de la carcasa), construcción y programación de un prototipo funcional de brazalete inteligente inspirado en el Pip-Boy. El sistema será capaz de adquirir, procesar y visualizar de forma local e inalámbrica (vía BLE) variables fisiológicas (ritmo cardíaco, SpO2, temperatura superficial, respuesta galvánica de la piel) y datos inerciales. El alcance no incluye el diseño de sistemas resistentes al agua o polvo, el uso del dispositivo bajo condiciones climáticas extremas y cualquier uso en el ámbito médico formal.
+El proyecto abarca el diseño de la circuitería y el modelado 3D de la carcasa, la construcción del prototipo y el desarrollo del firmware. Buscamos adquirir y procesar las señales de los sensores, presentar las mediciones localmente y transmitir los datos de forma inalámbrica. No hace parte del alcance desarrollar una aplicación móvil propia, incorporar geolocalización ni certificar el dispositivo para uso médico.
 
 ### Actores
 
-- Portador: La persona que lleva el pipboy en su brazo, la que interactúa con el codificador rotativo a la que se miden las mediciones fisiológicas.
-
-- Observador: Persona externa o el mismo usuario que consulta las mediciones de forma remota.
+- **Portador:** persona que lleva el Pipboy en su brazo, interactúa con el dispositivo y de quien se obtienen las mediciones fisiológicas.
+- **Observador:** el mismo portador u otra persona autorizada que consulta los datos desde un dispositivo externo compatible.
 
 ### Entradas
 
-- Físicas: Giros (horario y antihorario) y pulsaciones provenientes del codificador rotativo (KY-040).
-
-- Fisiológicas:
-
-  - Absorción de luz infrarroja/roja en el dedo (ritmo cardíaco y SpO2).
-
-  - Radiación infrarroja emitida por la piel (temperatura superficial vía MLX90614).
-
-  - Conductividad eléctrica de la piel (sensor GSR).
-
-  - Aceleración lineal y velocidad angular (IMU GY-521).
-
-- Eléctricas: Energía suministrada por la batería de litio 18650, gestionada por el módulo TP4056 y el convertidor elevador.
+- **Físicas:** giros en ambos sentidos y pulsaciones del codificador rotativo KY-040.
+- **Fisiológicas:** señales ópticas obtenidas con el MAX30102, radiación infrarroja captada por el MLX90614 y respuesta galvánica de la piel obtenida con el circuito GSR.
+- **Inerciales:** aceleración y velocidad angular en los tres ejes del dispositivo, obtenidas con el BMI160.
+- **Eléctricas:** energía suministrada por las tres celdas NiMH y mediciones de voltaje y corriente del sistema.
+- **Otras entradas:** ajustes de fecha, hora y configuración, estado de la comunicación inalámbrica y disponibilidad de los sensores.
 
 ### Salidas
 
-- Visuales: Interfaz gráfica a color (menús, indicadores, valores de los sensores, advertencias) renderizada en la pantalla TFT.
+- **Visuales:** menús, mediciones, estimaciones, estados y advertencias presentados en la pantalla TFT.
+- **Inalámbricas:** paquetes de telemetría transmitidos por Bluetooth BLE mediante el HC-08.
+- **Sonoras:** tonos de notificación y alerta generados por el buzzer pasivo.
+- **Hápticas:** patrones de vibración generados por el motor.
 
-- Inalámbricas: Paquetes de datos con la telemetría de los sensores transmitidos mediante el módulo Bluetooth BLE (HM-10) hacia un celular.
+### Modos de operación
 
-- Sonoras: Tonos de notificación y alarmas emitidos por el buzzer activo.
-
-- Hápticas: Patrones de vibración generados por el motor vibrador.
-
-### Modos de Operación
-
-- El sistema reduce el consumo energético, la pantalla puede atenuarse o mostrar únicamente la fecha/hora (RTC DS1307), y la lectura de sensores no críticos se suspende.
-
-- Modo de Operación Normal (Monitoreo): El microcontrolador RP2040 adquiere datos de todos los sensores de forma continua, actualiza la pantalla TFT y transmite la telemetría por Bluetooth.
-
-- Modo de Alerta: Se activa cuando el sistema detecta que un sensor se ha desconectado, que las lecturas no están disponibles, o si se programan umbrales específicos. En este modo se activan patrones sonoros y hápticos distintivos.
+- **Modo de operación normal (monitoreo):** se adquieren y procesan las señales de los sensores, se actualiza la interfaz y se transmiten los datos cuando la comunicación está habilitada y existe una conexión.
+- **Modo de espera por inactividad:** cuando el usuario deja de interactuar con el dispositivo durante un tiempo, se suspende la visualización. Al volver a interactuar con él se reactiva la pantalla, siempre que haya energía suficiente. Esto no significa que se suspendan todas las mediciones.
+- **Condición de alerta:** cuando ocurre alguno de los eventos definidos, se generan las notificaciones correspondientes. Las alertas pueden ocurrir mientras el dispositivo sigue funcionando normalmente.
+- **Modo de batería agotada:** se reduce la actividad del sistema y se conserva la supervisión de la alimentación para poder recuperar el funcionamiento cuando se restablezcan las condiciones necesarias.
 
 ### Supuestos
 
-- El usuario utilizará el brazalete en un entorno interior o bajo condiciones ambientales estables y secas.
+- El usuario utilizará el brazalete en un ambiente interior o bajo condiciones ambientales estables y secas.
+- Para recibir los datos por Bluetooth suponemos que se dispone de un celular compatible con una aplicación genérica BLE. El monitoreo local no requiere que el celular esté conectado.
+- Para las mediciones de pulso y GSR es necesario mantener un contacto adecuado con los sensores. En el caso de la temperatura superficial se debe mantener una distancia adecuada, ya que la medición se realiza sin contacto.
+- Sabemos que los movimientos del usuario y la calibración del montaje pueden afectar las mediciones, por lo que debemos tenerlos en cuenta al evaluar los resultados.
 
-- Se asume que el usuario portador cuenta con un dispositivo móvil compatible (smartphone) con una aplicación genérica de escaneo BLE para la recepción de los datos, ya que el desarrollo de una app móvil a medida no hace parte del alcance.
+## Especificaciones de requisitos
 
-- Las mediciones del sensor GSR y de temperatura requieren que la carcasa mantenga el contacto físico adecuado y cercanía con la piel del usuario sin generar incomodidad.
+A partir de la propuesta inicial y de los cambios que hemos realizado durante el desarrollo, organizamos los requisitos según las funciones que queremos que cumpla el sistema y las características que esperamos de él. Las soluciones que escogimos, como los sensores, los protocolos y los algoritmos, las describimos aparte en las decisiones de diseño.
 
-### Preguntas Pendientes
+Conservamos los requisitos que todavía no hemos cumplido y añadimos las funciones que fueron surgiendo durante el proyecto. En las tablas, **Implementado** significa que la función está contemplada en el firmware, pero aún debe comprobarse en el prototipo; **Parcial** indica que falta completar algún aspecto y **Pendiente** significa que falta implementar, medir o verificar el requisito.
 
-- ¿Cuál será la autonomía real del prototipo alimentado alimentado con la batería 18650 considerando el consumo de la pantalla TFT iluminada, el módulo BLE transmitiendo y el procesamiento continuo del microcontrolador?
-
-- ¿Qué estrategias de diseño mecánico (en el modelado y la impresión 3D de la carcasa) se implementarán para aislar el calor generado por el convertidor de voltaje y la electrónica, evitando que altere las lecturas del sensor de temperatura infrarrojo (MLX90614)?
-
-- ¿Cómo se gestionará por software el filtrado de ruido en las lecturas del sensor GSR y el acelerómetro provocado por los movimientos naturales del brazo del usuario?
-
-## Especificaciones de Requisitos
+Los valores acompañados de **(P)** son criterios que proponemos para las pruebas y que aún debemos acordar como equipo. No corresponden a resultados obtenidos ni a exigencias del profesor.
 
 ### Requisitos Funcionales
 
-| **ID** | **Descripción** | **Fuente** | **Criterio de Verificabilidad** |
-| --- | --- | --- | --- |
-| RF-01 | El sistema deberá medir el ritmo cardíaco y la saturación de oxígeno del usuario de forma continua. | Propuesta original del equipo. | Comparación de las lecturas obtenidas con rangos fisiológicos de referencia encontrados en fuentes confiables de internet. |
-| RF-02 | El sistema deberá permitir la navegación por un menú en la pantalla utilizando el codificador rotativo. | Decisión de diseño (Iteración 2) para simplificar hardware. | Verificación visual del cambio de opciones al girar el codificador y de la selección al presionarlo. |
-| RF-03 | El sistema deberá transmitir la información del cuerpo medida de forma inalámbrica mediante el módulo Bluetooth BLE. | Retroalimentación del profesor (Iteración 1). | Verificación de la recepción de los datos transmitidos mediante una aplicación Bluetooth BLE instalada en un celular. |
-| RF-04 | El sistema deberá registrar la respuesta galvánica de la piel (GSR) del usuario para obtener información sobre su actividad electrodérmica. | Propuesta original del equipo. | Verificación de los cambios en las lecturas al colocar y retirar los dedos del sensor GSR. |
-| RF-05 | El sistema deberá medir el voltaje de la fuente de alimentación y estimar la corriente consumida por el circuito. | Propuesta original del equipo. | Comparación de las lecturas de voltaje con un multímetro y observación de los cambios de corriente al activar diferentes componentes del sistema. |
-| RF-06 | El sistema deberá obtener información inercial del movimiento del dispositivo mediante una unidad de medición inercial (IMU). | Propuesta original del equipo. | Verificación de los cambios en las lecturas de aceleración y velocidad angular al mover y rotar el dispositivo. |
-| RF-07 | El sistema deberá mantener un registro actualizado de la fecha y hora de manera autónoma mediante un módulo RTC. | Propuesta original del equipo. | Comparación de la fecha y hora del dispositivo con las de un celular, antes y después de reiniciar el sistema. |
-| RF-08 | El sistema deberá medir la temperatura superficial del usuario mediante un sensor infrarrojo sin contacto. | Adición de diseño (Iteración 2). | Verificación de que el sensor proporciona lecturas de temperatura y que estas cambian al medir superficies con diferentes temperaturas. |
-| RF-09 | El sistema deberá mostrar en la pantalla TFT las mediciones obtenidas por los diferentes sensores integrados. | Propuesta original del equipo. | Verificación visual de que las mediciones de los sensores se muestran correctamente en la pantalla TFT. |
-| RF-10 | El sistema deberá generar señales sonoras mediante un buzzer para indicar eventos y alertas previamente definidos. | Propuesta original del equipo. | Comprobación auditiva de la activación del buzzer al ejecutar los eventos programados. |
-| RF-11 | El sistema deberá generar señales hápticas mediante un motor de vibración para notificar eventos y alertas previamente definidos. | Definición de diseño (Iteración 2). | Comprobación de la activación del motor de vibración al ejecutar los eventos programados. |
-| RF-12 | El sistema deberá permitir establecer y restablecer una conexión inalámbrica Bluetooth BLE con un dispositivo compatible. | Retroalimentación del profesor (Iteración 1). | Prueba de conexión, desconexión y reconexión del dispositivo mediante una aplicación Bluetooth BLE en un celular. |
-| RF-13 | El sistema deberá permitir consultar la fecha y hora actuales mediante la interfaz gráfica. | Propuesta original del equipo. | Comparación de la fecha y hora mostradas en pantalla con las de un celular. |
-| RF-14 | El sistema deberá identificar cuando las lecturas de los sensores no estén disponibles y notificarlo al usuario. | Buenas prácticas de ingeniería de software. | Desconexión controlada de un sensor y verificación de que el sistema indique que la lectura no está disponible. |
+| ID | Descripción | Fuente | Criterio de verificabilidad | Estado |
+| --- | --- | --- | --- | --- |
+| RF-01 | El sistema deberá estimar periódicamente la frecuencia cardíaca y la saturación periférica de oxígeno del usuario durante el monitoreo, cuando las señales adquiridas sean válidas. | Propuesta original. | Obtener ambas estimaciones con contacto adecuado y compararlas con un instrumento de referencia. | Parcial: SpO₂ sin calibración del montaje. |
+| RF-02 | El sistema deberá permitir al usuario navegar por las opciones de la interfaz gráfica, seleccionarlas y regresar a la vista correspondiente. | Propuesta original e iteración 2. | Recorrer todas las opciones y comprobar las transiciones. | Implementado. |
+| RF-03 | El sistema deberá transmitir inalámbricamente las mediciones fisiológicas y los demás datos de telemetría definidos a un dispositivo externo compatible. | Retroalimentación del profesor, iteración 1; ampliación de telemetría. | Recibir e interpretar tramas y contrastarlas con los datos transmitidos. | Implementado. |
+| RF-04 | El sistema deberá adquirir la respuesta galvánica de la piel y estimar su conductancia eléctrica. | Propuesta original. | Comprobar la respuesta del sistema ante resistencias conocidas y ante colocación y retiro de los electrodos. | Parcial: conversión pendiente de calibración. |
+| RF-05 | El sistema deberá medir el voltaje de la fuente de alimentación y la corriente consumida, y calcular la potencia eléctrica correspondiente. | Propuesta original; ampliación de monitoreo eléctrico. | Contrastar voltaje y corriente con instrumentos de referencia y verificar el cálculo de potencia. | Implementado. |
+| RF-06 | El sistema deberá obtener la aceleración y la velocidad angular del dispositivo en sus tres ejes. | Propuesta original. | Comprobar la respuesta a cambios de orientación y rotación en cada eje. | Implementado. |
+| RF-07 | El sistema deberá mantener actualizadas de manera autónoma la fecha y la hora, incluso cuando se interrumpa la alimentación principal. | Propuesta original y prueba original de respaldo temporal. | Comprobar la conservación de fecha y hora tras desconectar y restablecer la alimentación principal. | Implementado; respaldo físico pendiente de prueba. |
+| RF-08 | El sistema deberá medir la temperatura superficial del usuario sin contacto directo. | Cambios de la segunda iteración. | Medir superficies a diferentes temperaturas y contrastarlas con una referencia superficial. | Implementado. |
+| RF-09 | El sistema deberá presentar localmente las mediciones, estimaciones y estados definidos para el monitoreo. | Propuesta original y ampliación del alcance. | Comprobar que las variables y sus estados de disponibilidad se presentan en las vistas correspondientes. | Parcial: la vista inicial no distingue todos los estados del clasificador. |
+| RF-10 | El sistema deberá generar notificaciones sonoras ante los eventos y alertas definidos para su operación. | Propuesta original. | Provocar los eventos con notificaciones sonoras habilitadas y comprobar su emisión. | Implementado. |
+| RF-11 | El sistema deberá generar notificaciones hápticas ante los eventos y alertas definidos para su operación. | Cambios de la segunda iteración. | Provocar los eventos con notificaciones hápticas habilitadas y comprobar su emisión. | Implementado. |
+| RF-12 | El sistema deberá permitir establecer y restablecer la comunicación inalámbrica con un dispositivo compatible y reanudar la transmisión de datos después de una desconexión. | Retroalimentación del profesor, iteración 1. | Conectar, desconectar y reconectar el receptor sin reiniciar manualmente el dispositivo. | Implementado. |
+| RF-13 | El sistema deberá permitir consultar y modificar la fecha y hora mediante la interfaz gráfica. | Propuesta original (consulta); ampliación (ajuste). | Consultar, modificar y volver a consultar la fecha y hora. | Implementado. |
+| RF-14 | El sistema deberá detectar la indisponibilidad de mediciones y los fallos de comunicación con los sensores, e indicarlos al usuario. | Propuesta original; manejo de fallos. | Desconectar cada sensor antes del arranque y durante la operación, y comprobar que no se presenten datos obsoletos como válidos. | Parcial: detección al arranque y datos antiguos por verificar/corregir. |
+| RF-15 | El sistema deberá advertir al usuario durante el encendido que las mediciones no constituyen un diagnóstico médico ni sustituyen la evaluación de un profesional de la salud. | Anterior RNE-01; delimitación del uso. | Comprobar la aparición de una advertencia visible antes o durante el acceso a las mediciones. | Pendiente: no hemos encontrado la advertencia de arranque. |
+| RF-16 | El sistema deberá estimar el estado de estrés del usuario a partir de señales fisiológicas válidas e indicar cuando no disponga de información suficiente para clasificar. | Descripción original; definición del requisito de estrés. | Obtener las clases estrés y no estrés con entradas de referencia y distinguir el estado sin clasificación. | Parcial: clasificación integrada; calibración, validación y distinción visual pendientes. |
+| RF-17 | El sistema deberá detectar y contabilizar los pasos realizados por el usuario. | Función añadida durante el desarrollo. | Comparar el conteo con una caminata de pasos contabilizados manualmente. | Implementado. |
+| RF-18 | El sistema deberá estimar el porcentaje de carga restante de la fuente de alimentación. | Función añadida durante el desarrollo. | Comprobar la evolución de la estimación durante una descarga y contrastarla con una referencia de carga. | Implementado; exactitud pendiente. |
+| RF-19 | El sistema deberá detectar movimientos que comprometan las mediciones fisiológicas e invalidar las estimaciones afectadas. | Función añadida durante el desarrollo; calidad de datos. | Introducir movimiento durante la adquisición y verificar la indicación de invalidez y recuperación. | Implementado. |
+| RF-20 | El sistema deberá permitir habilitar y deshabilitar la transmisión inalámbrica y las notificaciones sonoras y hápticas de forma independiente. | Función añadida durante el desarrollo. | Cambiar cada ajuste y verificar su efecto sin atribuir al ajuste BLE un apagado físico de la radio. | Implementado. |
+| RF-21 | El sistema deberá permitir modificar el brillo de la interfaz visual. | Función añadida durante el desarrollo. | Seleccionar los niveles disponibles y comprobar el cambio de brillo. | Implementado. |
+| RF-22 | El sistema deberá permitir consultar el estado operativo de los sensores y actuadores contemplados en el panel de validación. | Función añadida durante el desarrollo; diagnóstico. | Comparar los estados mostrados con estados conocidos de los elementos evaluados. | Implementado. |
+| RF-23 | El sistema deberá suspender la visualización tras un periodo de inactividad y reactivarla ante una interacción del usuario cuando la alimentación lo permita. | Modo de espera original; definición del requisito. | Comprobar la suspensión y la reactivación en condiciones normales de alimentación. | Implementado. |
+| RF-24 | El sistema deberá detectar la condición de batería agotada, reducir su actividad y recuperar la operación cuando se restablezcan las condiciones de alimentación definidas. | Función añadida durante el desarrollo; gestión energética. | Simular descarga y recuperación con una fuente regulable y comprobar las transiciones. | Implementado. |
+| RF-25 | El sistema deberá recuperar automáticamente la operación ante un bloqueo del procesamiento principal. | Función añadida durante el desarrollo; confiabilidad. | Provocar un bloqueo controlado y comprobar el reinicio y recuperación. | Implementado. |
 
 ### Requisitos No Funcionales
 
-| **ID** | **Descripción** | **Fuente** | **Criterio de Verificabilidad** |
-| --- | --- | --- | --- |
-| RNF-01 | El sistema deberá actualizar la interfaz de la pantalla TFT en un tiempo no mayor a 200 ms tras interactuar con el codificador. | Criterio de usabilidad e interacción humano-máquina. | Medición del tiempo entre la interacción con el codificador y la actualización de pantalla mediante registros de tiempo en el programa. |
-| RNF-02 | Las señales sonoras y hápticas del sistema deberán presentar patrones diferenciables para los estados de espera, operación normal y alerta. | Criterio de diseño de interfaces de usuario (UI/UX). | Activación de cada estado del sistema y comprobación de que los patrones de sonido y vibración sean diferentes. |
-| RNF-03 | La interfaz gráfica de usuario deberá implementar una temática visual y funcional basada en el diseño del Pip-Boy de Fallout. | Concepto estético original del equipo. | Comparación visual de la interfaz desarrollada con imágenes de referencia del Pip-Boy de Fallout encontradas en internet. |
-| RNF-04 | El ensamble físico del sistema deberá tener el formato de un brazalete para ser portado en el brazo del usuario. | Restricción física del proyecto. | Prueba de colocación del brazalete en el brazo y verificación de que permanezca sujeto durante movimientos habituales. |
-| RNF-05 | El sistema deberá mantener una comunicación Bluetooth BLE estable dentro del alcance de funcionamiento establecido para el proyecto. | Limitaciones técnicas del módulo HM-10. | Prueba de transmisión de datos hacia un celular a diferentes distancias, comprobando que la conexión se mantenga dentro del alcance establecido. |
-| RNF-06 | El sistema deberá actualizar las mediciones mostradas en pantalla dentro de los intervalos establecidos para cada variable. | Capacidades de muestreo (Datasheets) de los sensores. | Medición del tiempo entre actualizaciones mediante registros de tiempo en el programa y comparación con los intervalos establecidos. |
-| RNF-07 | El sistema deberá proporcionar una autonomía mínima de funcionamiento de acuerdo con la capacidad de la fuente de alimentación seleccionada. | Restricción de hardware (Batería 18650). | Medición del tiempo de funcionamiento del dispositivo desde una carga completa hasta alcanzar el nivel mínimo de carga establecido. |
-| RNF-08 | El sistema deberá proporcionar lecturas coherentes y repetibles de los sensores bajo condiciones de medición constantes. | Requisito de instrumentación electrónica. | Registro de varias lecturas consecutivas bajo condiciones similares y comparación de los valores obtenidos para identificar variaciones inesperadas. |
-| RNF-09 | La interfaz gráfica deberá presentar los datos y opciones de navegación de forma legible, sin superposición de elementos. | Resolución física de la pantalla TFT ILI9488. | Inspección visual de los diferentes menús para comprobar que los textos, valores e iconos se visualicen completamente y sin superposiciones. |
-| RNF-10 | El sistema deberá mantener su funcionamiento durante la operación simultánea de los sensores, la pantalla y la comunicación inalámbrica, sin presentar bloqueos durante el periodo de prueba establecido. | Requisito de arquitectura de software embebido. | Prueba de funcionamiento continuo durante un periodo establecido, verificando que los sensores, la pantalla y el Bluetooth funcionen sin bloqueos ni reinicios inesperados. |
-| RNF-11 | El sistema deberá impedir el acceso no autorizado a los datos transmitidos mediante Bluetooth BLE. | Estándar de seguridad de datos personales. | Intento de acceso a los datos desde un segundo celular no autorizado, verificando que el mecanismo de protección implementado impida su lectura. |
-| RNF-12 | El ensamblaje físico deberá impedir el contacto accidental del usuario con las conexiones eléctricas durante su utilización normal. | Normativa básica de seguridad eléctrica para wearables. | Inspección visual del ensamblaje y prueba de uso para comprobar que las conexiones eléctricas no queden expuestas al contacto accidental. |
+| ID | Descripción | Fuente | Criterio de verificabilidad | Estado |
+| --- | --- | --- | --- | --- |
+| RNF-01 | El sistema deberá reflejar las interacciones de navegación en la interfaz gráfica en un tiempo no superior a 200 ms durante la operación normal. | Criterio de usabilidad original. | Ninguna de 30 interacciones de prueba supera 200 ms (P: número de repeticiones). | Pendiente de medición. |
+| RNF-02 | El sistema deberá presentar patrones sonoros y hápticos diferenciables para los estados de espera, operación normal y alerta, mediante diferencias observables de duración, número de pulsos o modalidad. | Criterio original de interacción. | Registrar ambos canales en los tres estados y comprobar patrones distintos; registrar además los eventos de alerta definidos. | Parcial: existen patrones por eventos, no hemos comprobado un patrón diferenciado para cada uno de los tres estados originales. |
+| RNF-04 | El sistema deberá permanecer sujeto al brazo durante 5 minutos de caminata y movimientos habituales, sin desprendimiento ni ajuste manual adicional (P). | Parte verificable del RNF-04 original; el formato físico se traslada a R-01. | Realizar prueba de sujeción durante los movimientos especificados. | Pendiente de prueba física. |
+| RNF-05 | El sistema deberá mantener la conexión inalámbrica sin desconexiones involuntarias y entregar al menos el 95 % de las tramas emitidas durante 5 minutos a una distancia de 5 m sin obstáculos (P). | Estabilidad de comunicación original; alcance y tasa propuestos. | Contabilizar tramas emitidas y recibidas y registrar desconexiones. | Pendiente de prueba. |
+| RNF-06 | El sistema deberá actualizar los datos periódicos disponibles en la interfaz con un intervalo nominal de 1 s y una desviación inferior al 10 %, exceptuando las estimaciones con ventanas propias especificadas en RNF-13. | Periodicidad original; intervalo identificado en firmware como referencia propuesta. | Medir intervalos entre actualizaciones de datos válidos, distinguiendo actualización de interfaz de adquisición. | Pendiente de medición. |
+| RNF-07 | El sistema deberá proporcionar una autonomía mínima de 2 h desde carga completa, con monitoreo activo, brillo al 50 % y comunicación inalámbrica habilitada y conectada (P). | Autonomía original; límite propuesto. | Medir el tiempo hasta alcanzar el estado de batería agotada. | Pendiente de prueba. |
+| RNF-08 | El sistema deberá proporcionar mediciones repetibles bajo condiciones constantes, con dispersión no superior al límite de repetibilidad definido para cada variable en su protocolo de calibración. | Instrumentación electrónica, requisito original. | Realizar al menos 10 lecturas por punto estable y comparar su desviación estándar con los límites previamente aprobados (P: número de lecturas). | Pendiente de especificación de límites por variable y de prueba. |
+| RNF-09 | El sistema deberá presentar textos, valores, unidades, iconos y opciones completos y legibles, sin recortes ni superposiciones en las vistas y estados previstos. | Usabilidad original. | Inspeccionar todas las vistas con valores normales, extremos admitidos y datos no disponibles. | Pendiente de inspección completa. |
+| RNF-10 | El sistema deberá operar durante 30 minutos con sensores, interfaz y comunicación inalámbrica activos simultáneamente, sin bloqueos ni reinicios inesperados (P). | Confiabilidad original; duración propuesta. | Registrar reinicios, bloqueos y continuidad de adquisición durante la prueba. | Pendiente de prueba. |
+| RNF-11 | El sistema deberá impedir la lectura de las mediciones transmitidas a través de la conexión inalámbrica por dispositivos externos no autorizados. | Seguridad de datos, requisito original; sin norma específica identificada. | Comprobar que un receptor autorizado puede leer los datos y que un segundo receptor no autorizado no puede obtenerlos. | Pendiente: no hemos comprobado autenticación ni control de acceso; checksum no equivale a seguridad. |
+| RNF-12 | El sistema deberá impedir el contacto accidental del usuario con conexiones eléctricas y conductores internos durante el uso normal, exceptuando los electrodos previstos para la medición. | Seguridad física original; sin norma específica identificada. | Inspección del ensamblaje y prueba de uso normal sin conductores internos accesibles. | Pendiente de inspección física. |
+| RNF-13 | El sistema deberá intentar actualizar la estimación de estrés cada 15 s una vez adquiridos 30 s de señales válidas; si no hay datos suficientes, deberá indicar que no hay clasificación disponible. | Periodicidad identificada en el firmware, tomada como referencia para las pruebas (P). | Registrar el tiempo de la primera clasificación y la separación entre intentos consecutivos con entradas válidas. | Pendiente de medición y validación. |
+| RNF-14 | El sistema deberá transmitir la telemetría con un periodo nominal de 1 s y desviación inferior al 10 % mientras se encuentre habilitada y conectada (P). | Periodicidad de firmware y criterio propuesto de tolerancia. | Registrar los intervalos entre tramas emitidas durante una conexión estable. | Pendiente de medición. |
+| RNF-15 | El sistema deberá iniciar la recuperación automática ante un bloqueo del procesamiento principal en un máximo de 8 s desde la última confirmación de funcionamiento (P). | Plazo configurado en el firmware. | Provocar un bloqueo y medir el intervalo hasta el inicio del reinicio. | Pendiente de medición. |
+| RNF-16 | El sistema deberá estimar el voltaje de alimentación con un error relativo inferior al 5 % respecto a un instrumento de referencia. | Criterio de aceptación original PR-08. | Comparar mediciones en varios puntos del rango de alimentación del prototipo. | Pendiente de medición. |
+| RNF-17 | El sistema deberá conservar la fecha y hora con una desviación inferior a 60 s tras una interrupción de 10 minutos de la alimentación principal (P: duración de la interrupción). | Criterio de aceptación original PR-10. | Comparar fecha y hora con una referencia antes y después de la interrupción. | Pendiente de medición. |
+| RNF-18 | El sistema deberá reducir su consumo eléctrico en el estado de batería agotada respecto a la operación normal bajo la misma tensión de alimentación. | Gestión energética; modo de bajo consumo. | Medir corriente media en ambos estados en condiciones comparables y comprobar una reducción superior a la incertidumbre de medición. | Pendiente de medición. |
+| RNF-19 | El sistema deberá indicar la pérdida persistente de comunicación con un sensor previamente operativo después de tres comprobaciones consecutivas fallidas, con comprobaciones nominales cada segundo (P). | Parámetros identificados en el firmware. | Registrar las comprobaciones fallidas y la aparición de la indicación. | Pendiente de medición. |
 
 ### Requisitos Ambientales
 
-| **ID** | **Descripción** | **Fuente** | **Criterio de Verificabilidad** |
+| ID | Descripción | Fuente | Criterio de verificabilidad | Estado |
+| --- | --- | --- | --- | --- |
+| RA-01 | El sistema deberá operar en ambientes interiores secos a temperaturas ambientales de 15 °C a 35 °C (P), dentro de los límites de todos los componentes. | Condiciones de uso originales; intervalo propuesto. | Verificar límites de componentes y probar el sistema en los extremos y en un punto intermedio. | Pendiente de prueba. |
+| RA-02 | El sistema deberá mantener la continuidad de su funcionamiento durante 5 minutos de caminata, flexión, extensión y rotación habituales del brazo (P), sin desconexiones eléctricas ni reinicios. | Entorno mecánico original. | Ejecutar movimientos y registrar interrupciones o reinicios. | Pendiente de prueba física. |
+| RA-03 | El sistema deberá mantener sus componentes y conexiones sujetos durante movimientos habituales del brazo y 50 activaciones del motor háptico (P). | Vibraciones previstas en el diseño original. | Inspeccionar el montaje antes y después de las activaciones y comprobar continuidad. | Pendiente de prueba física. |
+| RA-04 | El sistema deberá permitir la lectura de valores e indicadores en condiciones de iluminación interior de 100 a 500 lux (P). | Iluminación ambiental original; intervalo propuesto. | Verificar la legibilidad con iluminación medida en ambos extremos y un punto intermedio. | Pendiente de prueba física. |
+
+### Requisitos normativos
+
+Por el momento no hemos identificado una norma específica de cumplimiento obligatorio para este prototipo. En la propuesta inicial incluimos la advertencia de que las mediciones no constituyen un diagnóstico médico como requisito normativo (RNE-01). Decidimos trasladarla a RF-15 porque lo que queremos es que el dispositivo realice la acción de informar al usuario al encenderse. Conservamos también los requisitos de seguridad de la comunicación y del montaje (RNF-11 y RNF-12), sin atribuirlos a una norma que todavía no hemos identificado.
+
+### Parámetros de aceptación pendientes
+
+Todavía nos falta determinar cuánto error y cuánta variación podemos aceptar en algunas de las mediciones. Para ello queremos comparar los resultados con instrumentos de referencia y realizar varias mediciones bajo las mismas condiciones. En la siguiente tabla dejamos las métricas que utilizaremos como punto de partida. En particular, los resultados obtenidos al entrenar el modelo con WESAD no nos permiten asegurar que el prototipo tenga el mismo desempeño al utilizar sus propios sensores.
+
+| Variable | Métrica por definir | Referencia prevista |
+| --- | --- | --- |
+| Frecuencia cardíaca | Error absoluto en latidos/min y desviación estándar en condiciones estables. | Monitor de frecuencia cardíaca de referencia. |
+| SpO₂ | Error en puntos porcentuales y repetibilidad. | Oxímetro de referencia; validación orientativa, no clínica. |
+| Temperatura superficial | Error absoluto y repetibilidad en °C. | Superficie de temperatura conocida y termómetro de referencia. |
+| Conductancia | Error en µS o error relativo y repetibilidad. | Resistencias conocidas. |
+| Corriente y potencia | Error absoluto/relativo y repetibilidad. | Multímetro e instrumentos de referencia. |
+| Aceleración y velocidad angular | Error por eje y dispersión en condiciones de referencia. | Orientaciones estáticas y movimiento controlado. |
+| Pasos | Error relativo del conteo. | Conteo manual. |
+| Carga restante | Error en puntos porcentuales bajo perfil de descarga definido. | Capacidad de referencia y medición de carga. |
+| Estrés | F1-score macro, sensibilidad y especificidad. | Señales adquiridas con el prototipo y etiquetas de referencia independientes. |
+
+## Restricciones
+
+| ID | Restricción | Origen | Verificación |
 | --- | --- | --- | --- |
-| RA-01 | El sistema deberá operar dentro del rango de temperatura ambiente establecido para los componentes electrónicos integrados. | Especificaciones técnicas (Datasheets) de los componentes electrónicos. | Consulta de los rangos de temperatura de operación en las hojas de datos de los componentes y prueba de funcionamiento a temperatura ambiente. |
-| RA-02 | El sistema deberá mantener su funcionamiento durante los movimientos habituales del brazo del usuario, sin presentar desconexiones eléctricas ni interrupciones inesperadas. | Restricción mecánica por tratarse de un dispositivo portable (wearable). | Prueba de uso realizando movimientos de flexión, extensión y rotación del brazo, verificando que el dispositivo continúe funcionando. |
-| RA-03 | El sistema deberá mantener sus conexiones y componentes sujetos durante las vibraciones producidas por el movimiento habitual del usuario y el accionamiento del motor háptico. | Consideración de diseño mecánico. | Activación del motor de vibración y realización de movimientos habituales del brazo, comprobando que los componentes y conexiones permanezcan sujetos. |
-| RA-04 | El sistema deberá permitir la lectura de la pantalla TFT bajo las condiciones de iluminación ambiental definidas para su utilización. | Limitaciones de retroiluminación de la pantalla TFT. | Prueba de lectura de la pantalla en un ambiente interior iluminado y en otro con menor iluminación, verificando que la información sea legible. |
+| R-01 | El prototipo se desarrollará en formato de brazalete portable en el brazo. | RNF-04 original, concepto del proyecto. | Inspección del montaje y PR-16. |
+| R-02 | El uso del prototipo se limita al monitoreo orientativo; se excluyen diagnóstico médico y certificación clínica. | Delimitación original. | Revisión documental y PR-26. |
+| R-03 | No se contempla protección contra ingreso de agua o polvo ni uso en condiciones climáticas extremas. | Alcance original. | Revisión del alcance; no afirmar clasificación IP. |
+| R-04 | No se desarrollará una aplicación móvil dedicada ni una función de geolocalización. | Supuestos e iteración 2. | Revisión del alcance. |
+| R-05 | La solución no dependerá de un computador o teléfono conectado permanentemente para el monitoreo local. | Concepto de dispositivo portable. | Demostración de operación local sin conexión. |
+| R-06 | Los componentes deberán operar dentro de sus límites de alimentación, corriente, temperatura y niveles lógicos. | Hojas de datos de los componentes seleccionados. | Revisión eléctrica, hojas de datos y mediciones. |
 
-### Requisitos Normativos
+Nos falta contrastar con la guía del proyecto final si el uso del RP2040, el lenguaje de programación, las interrupciones, el DMA o los temporizadores son condiciones obligatorias de la práctica. Por ahora los incluimos como decisiones de diseño.
 
-| **ID** | **Descripción** | **Fuente** | **Criterio de Verificabilidad** |
+## Decisiones de diseño
+
+### Evolución de la propuesta
+
+Durante esta segunda iteración de la idea hemos realizado algunos cambios, buscando dejar más claro el alcance y el propósito del dispositivo, simplificar la implementación y concentrarnos en las funciones más importantes para este proyecto.
+
+1.  **Selección de la pantalla TFT:** Inicialmente contemplábamos utilizar una pantalla TFT u OLED. Finalmente, decidimos utilizar una pantalla TFT, ya que nos permite desarrollar la interfaz gráfica a color que queremos implementar y se ajustaba al tamaño y presupuesto que teníamos contemplados.
+
+2.  **Selección del codificador rotativo:** En la propuesta inicial considerábamos utilizar una perilla o, si era posible, implementar una pantalla táctil. Decidimos utilizar un codificador rotativo KY-040 porque permite navegar por los menús y seleccionar opciones mediante su pulsador. Además, nos permite simplificar la interacción con el dispositivo.
+
+3.  **Eliminación del módulo GPS:** Inicialmente queríamos incorporar un GPS para obtener información sobre la ubicación del usuario. Sin embargo, decidimos retirar esta funcionalidad para concentrarnos en el monitoreo de variables fisiológicas y reducir la cantidad de componentes que debemos integrar. Con esto también buscamos disminuir el consumo energético, la complejidad y los costos.
+
+4.  **Incorporación del módulo Bluetooth BLE:** Agregamos un módulo Bluetooth para permitir que el dispositivo transmita de forma inalámbrica la información obtenida por los sensores. Consideramos que esta funcionalidad complementa la visualización de los datos en la pantalla, ya que permite consultarlos desde otro dispositivo compatible y responde a la retroalimentación realizada por el docente.
+
+5.  **Incorporación del sensor de temperatura infrarrojo:** Decidimos agregar el sensor MLX90614 para incluir la medición de temperatura superficial sin contacto. Con esto ampliamos las variables fisiológicas que podemos consultar.
+
+6.  **Definición del sistema de vibración háptica:** Desde la idea inicial contemplábamos utilizar un motor de vibración. En esta iteración definimos su función como un sistema de notificaciones hápticas, de manera que pueda complementar los sonidos emitidos por el buzzer permitiendo que el usuario reciba notificaciones mediante vibraciones.
+
+Durante el desarrollo también cambiamos algunos de los componentes que habíamos contemplado al inicio, como la IMU, el monitor de corriente y voltaje, el RTC, el módulo Bluetooth y la fuente de alimentación. En las siguientes tablas dejamos las referencias que aparecen en la configuración actual del firmware. La temática de Fallout se mantiene como parte del concepto de diseño que escogimos para el dispositivo.
+
+### Hardware seleccionado
+
+Estos son los componentes que seleccionamos según la configuración del firmware. Aún debemos contrastar esta lista con los componentes del montaje final.
+
+| ID | Decisión | Trazabilidad | Justificación |
 | --- | --- | --- | --- |
-| RNE-01 | El sistema deberá advertir al usuario que los datos obtenidos no constituyen un diagnóstico médico ni sustituyen la evaluación de un profesional de la salud. | Normativa ética y legal sobre dispositivos médicos no certificados. | Encendido del dispositivo y verificación visual de que aparezca una advertencia indicando que las mediciones no constituyen un diagnóstico médico. |
+| DD-01 | Estética y organización de interfaz inspiradas en el Pip-Boy de Fallout. | RF-02, RF-09, RNF-09 | Anterior RNF-03; referencia visual. PR-15. |
+| DD-02 | RP2040 como unidad de procesamiento. | RF-01–RF-25 | Recursos de procesamiento y periféricos. |
+| DD-03 | Pantalla TFT ILI9488 mediante SPI. | RF-09, RF-21, RF-23 | Presentación de datos y configuración. |
+| DD-04 | Codificador rotativo KY-040 con pulsador. | RF-02 | Navegación y selección sin pantalla táctil. |
+| DD-05 | MAX30102 para la adquisición óptica de señales PPG. | RF-01, RF-16 | Adquisición de componentes roja e infrarroja. |
+| DD-06 | CJMCU-6701 y ADC MCP3201 para la adquisición GSR. | RF-04, RF-16 | Adquisición y digitalización de la señal electrodérmica. |
+| DD-07 | MLX90614 para temperatura superficial. | RF-08 | Medición infrarroja sin contacto. |
+| DD-08 | BMI160, en sustitución del MPU6050/GY-521. | RF-06, RF-17, RF-19 | Adquisición inercial y apoyo a la calidad de datos. |
+| DD-09 | INA226, en sustitución del INA219. | RF-05, RF-18, RF-24 | Monitoreo eléctrico. |
+| DD-10 | DS3231, en sustitución del DS1307. | RF-07, RF-13 | Referencia temporal y conservación con respaldo. |
+| DD-11 | HC-08 para BLE, en sustitución del HM-10. | RF-03, RF-12, RF-20, RNF-11 | Telemetría compatible con BLE; seguridad pendiente de confirmar. |
+| DD-12 | Buzzer pasivo y motor vibrador controlados mediante PWM; indicadores visuales. | RF-10, RF-11, RF-20 | Notificaciones y retroalimentación. |
+| DD-13 | Tres celdas NiMH en serie como alimentación principal, en sustitución de la propuesta de batería 18650. | RF-05, RF-18, RF-24, RNF-07 | Configuración energética del firmware; verificar circuito de alimentación y carga real. |
 
-## Planificación de la Verificación
+### Firmware y procesamiento de señales
+
+| ID | Decisión | Requisitos asociados |
+| --- | --- | --- |
+| DD-14 | Desarrollar en C con Pico SDK y arquitectura orientada a eventos. | RF-01–RF-25, RNF-10 |
+| DD-15 | Publicar eventos desde interrupciones y alarmas; atender su procesamiento en el ciclo principal. | RNF-01, RNF-06, RNF-10 |
+| DD-16 | Utilizar temporizadores, máquinas de estados y operaciones asíncronas. | RNF-01, RNF-06, RNF-10 |
+| DD-17 | Separar los buses I2C y SPI según las necesidades de los dispositivos; emplear DMA en transferencias contempladas por el firmware. | RF-03, RF-04, RF-09, RNF-01 |
+| DD-18 | Implementar antirrebote del pulsador mediante temporización y una cola circular para eventos del codificador. | RF-02, RNF-01 |
+| DD-19 | Actualizar regiones gráficas modificadas para reducir transferencias de pantalla. | RF-09, RNF-01 |
+| DD-20 | Utilizar watchdog de hardware con plazo configurado de 8 s. | RF-25, RNF-15 |
+| DD-21 | Adquirir PPG a 100 Hz, filtrar y detectar picos; estimar SpO₂ mediante razón de razones. | RF-01, RF-16 |
+| DD-22 | Adquirir GSR a 60 Hz y aplicar media móvil de 12 muestras y diezmado para entregar EDA a 4 Hz al procesamiento fisiológico. | RF-04, RF-16 |
+| DD-23 | Utilizar SVM lineal binaria entrenada con WESAD; incorporar la estandarización en los coeficientes exportados. | RF-16 |
+| DD-24 | Extraer conteo de picos BVP, rango EDA y media EDA en ventanas de 30 s desplazadas 15 s. | RF-16, RNF-13 |
+| DD-25 | Usar información inercial para detectar movimiento que degrade las señales y estimar pasos mediante filtrado y umbrales. | RF-17, RF-19 |
+| DD-26 | Estimar carga mediante relación tensión-estado de carga, compensación y filtrado. | RF-18, RF-24 |
+| DD-27 | Organizar la interfaz en seis pestañas: VITAL, MOV, PWR, HORA, CONF y SENS. | RF-02, RF-09, RF-13, RF-20–RF-22 |
+| DD-28 | Definir temporizaciones de inactividad, umbrales de batería y patrones de notificación en la configuración. | RF-10, RF-11, RF-23, RF-24 |
+
+## Implementación del firmware
+
+El código que desarrollamos se encuentra en la carpeta [`firmware/`](firmware/). Decidimos dividirlo en módulos para separar el manejo de los periféricos, el procesamiento de las señales, la interfaz gráfica, las notificaciones y la comunicación inalámbrica.
+
+Para coordinar las diferentes tareas utilizamos una arquitectura orientada a eventos. Aprovechamos las interrupciones y las alarmas de los temporizadores para indicar cuándo hay una tarea pendiente, y atendemos esas tareas en el ciclo principal. Con esto buscamos que las rutinas de interrupción realicen poco trabajo y que el microcontrolador pueda atender los distintos periféricos sin permanecer esperando durante periodos prolongados. Aun así, hay esperas cortas necesarias para cumplir la temporización de algunos componentes.
+
+### Clasificación experimental de estrés
+
+Para estimar el estado de estrés decidimos utilizar un modelo de aprendizaje automático. Entrenamos una SVM con kernel lineal utilizando el dataset WESAD y llevamos los coeficientes obtenidos al firmware. El procedimiento que sigue el dispositivo es el siguiente:
+
+1. Adquirimos la señal PPG del MAX30102 y la señal GSR.
+2. Filtramos las señales, detectamos los picos de pulso y convertimos la señal GSR a conductancia.
+3. Reunimos ventanas de datos de 30 segundos y descartamos aquellas que no cumplen las condiciones de calidad de las señales, por ejemplo, por movimiento excesivo.
+4. Obtenemos tres características: el conteo de picos de BVP, el rango de EDA y la media de EDA.
+5. Evaluamos la SVM utilizando los coeficientes exportados, en los que ya está incorporada la estandarización de las características.
+6. Clasificamos el resultado como estrés o no estrés. Cuando no hay suficientes datos válidos, no se genera una clasificación. Cada 15 segundos se intenta obtener una nueva estimación.
+
+Uno de los aspectos que todavía debemos comprobar es que las características calculadas por el RP2040 correspondan a las que utilizamos para entrenar el modelo, tanto en sus unidades como en el procesamiento de las señales. También debemos evaluar el modelo con mediciones adquiridas directamente por el Pipboy, ya que verificar que la SVM se implementó correctamente no es lo mismo que verificar que clasifica bien las señales del usuario.
+
+### Limitaciones identificadas y requisitos pendientes
+
+| Aspecto | Aspecto por mejorar o comprobar | Requisitos relacionados |
+| --- | --- | --- |
+| GSR y estrés | Conversión de GSR provisional y diferencias entre procesamiento de entrenamiento y procesamiento causal del dispositivo. | RF-04, RF-16, RNF-08, RNF-13 |
+| SpO₂ | Relación de estimación sin calibración específica para el montaje. | RF-01, RNF-08 |
+| Clasificación no disponible | La figura de inicio no permite distinguir claramente entre no estrés y falta de datos para clasificar. | RF-09, RF-16 |
+| Comunicación y privacidad | No se acredita un mecanismo de control de acceso; la integridad por checksum no sustituye autenticación o confidencialidad. Desactivar telemetría no equivale a apagar el módulo. | RF-20, RNF-11 |
+| Fallos de sensores | Debemos comprobar qué ocurre si un sensor está desconectado desde el encendido y evitar mostrar lecturas anteriores como si fueran actuales. | RF-14, RNF-19 |
+| Patrones de notificación | Existen patrones por eventos, pero no hemos comprobado la diferenciación de los tres estados originalmente exigidos. | RNF-02 |
+| Advertencia inicial | No se identificó su implementación en la revisión previa. | RF-15 |
+| Autonomía y tiempos | Todavía debemos medir el consumo, la autonomía, los tiempos de respuesta y la estabilidad del dispositivo. | RNF-01, RNF-05–RNF-07, RNF-10, RNF-18 |
+
+Aunque algunos de estos aspectos todavía no están resueltos, decidimos mantener los requisitos correspondientes. Así podemos identificar qué nos falta por completar o comprobar en las pruebas del prototipo.
+
+## Planificación de la verificación
+
+Para comprobar los requisitos definimos las siguientes pruebas. Mantuvimos las pruebas de la propuesta original, completamos las que faltaban y añadimos otras para las funciones que incorporamos durante el desarrollo. Antes de realizar las pruebas debemos acordar los criterios marcados con (P) y registrar los resultados que obtengamos.
 
 ### Especificación de pruebas
 
-| **ID Prueba** | **Requisito(s)** | **Objetivo y procedimiento** | **Criterio de aceptación** |
-| --- | --- | --- | --- |
-| PR-01 | RF-01 | Colocar el sensor de ritmo cardiaco y SpO2 sobre una persona y registrar 5 lecturas consecutivas en reposo. Comparar los valores contra rangos fisiológicos de referencia (60-100 lpm, SpO2 > 95%) reportados en fuentes médicas confiables. | Las lecturas se ubican dentro de los rangos fisiológicos de referencia en al menos 4 de las 5 mediciones. |
-| PR-02 | RF-02 | Girar el codificador en ambos sentidos y presionar su pulsador dentro de cada menú, observando el cambio de opción resaltada y la entrada a submentús. | El cursor de selección se desplaza en la dirección correspondiente al giro y el pulsador confirma la opción resaltada. |
-| PR-03 | RNF-01 | Registrar mediante temporizador por software (`millis()`) el intervalo entre la interacción con el codificador (giro o pulsación) y la actualización visible en pantalla, repitiendo la medición 10 veces. | El tiempo de actualización es inferior a 200 ms en el 100% de las repeticiones. |
-| PR-04 | RF-03 | Emparejar el módulo BLE con una aplicación de escaneo BLE (por ejemplo nRF Connect) instalada en un celular y verificar la recepción de los paquetes con los datos fisiológicos transmitidos por el dispositivo. | Los valores recibidos en la aplicación coinciden con los mostrados en la pantalla del dispositivo, con una diferencia despreciable atribuible a la latencia de transmisión. |
-| PR-05 | RF-12 / RNF-05 | Con el dispositivo encendido, establecer la conexión BLE desde el celular, desconectarla manualmente y volver a conectarla. Repetir la prueba a distancias de 1 m, 5 m y en el límite de alcance declarado. | El dispositivo permite conectar, desconectar y reconectar sin reinicios, manteniendo la conexión estable dentro del alcance establecido para el proyecto. |
-| PR-08 | RF-05 | Medir con un multímetro el voltaje de la fuente de alimentación y contrastarlo con la lectura reportada por el INA-219. Activar y desactivar distintos componentes (pantalla, BLE, motor) y observar el cambio en la corriente reportada. | La lectura de voltaje del sistema difiere en menos de 5% respecto al multímetro, y la corriente reportada aumenta de forma coherente al activar cada componente. |
-| PR-09 | RF-06 | Mover y rotar el dispositivo en los tres ejes mientras se observan en pantalla o por BLE las lecturas de aceleración y velocidad angular entregadas por el GY-521. | Las lecturas cambian de forma coherente con el movimiento aplicado (aumentan al mover/rotar y se estabilizan en reposo). |
-| PR-10 | RF-07 / RF-13 | Configurar la fecha y hora del RTC, consultarlas en la interfaz gráfica y compararlas con las de un celular. Reiniciar el sistema (desconectando la alimentación principal) y verificar que la fecha y hora se conserven gracias a la batería de respaldo. | La fecha y hora mostradas coinciden con las del celular antes y después del reinicio, con una desviación menor a 1 minuto. |
-| PR-11 | RF-08 | Apuntar el sensor MLX90614 hacia superficies con temperaturas conocidas y distintas (por ejemplo, piel y un objeto frío) y registrar las lecturas obtenidas. | El sensor reporta lecturas de temperatura que cambian de forma coherente según la superficie medida, dentro de la precisión indicada en su hoja de datos. |
-| PR-12 | RF-09 / RNF-09 | Recorrer cada pantalla del menú verificando que las mediciones de todos los sensores se muestren correctamente, con textos, valores e íconos completos y sin superposición de elementos. | Todas las mediciones se visualizan de forma legible y correcta en su pantalla correspondiente, sin elementos superpuestos o cortados. |
-| PR-13 | RF-10 / RF-11 / RNF-02 | Provocar de forma controlada los distintos estados del sistema (espera, operación normal y alerta) y verificar de forma auditiva y sensorial la activación del buzzer y el motor de vibración, comparando los patrones entre estados. | El buzzer y el motor de vibración se activan en cada evento programado y los patrones sonoros y hápticos son claramente distinguibles entre los tres estados. |
-| PR-15 | RNF-03 | Comparar visualmente la interfaz gráfica desarrollada (colores, tipografía y disposición de menús) contra imágenes de referencia del Pip-Boy de la franquicia Fallout. | La interfaz conserva los elementos visuales característicos de referencia (paleta de color, tipografía y disposición general), a criterio del equipo evaluador. |
-| PR-16 | RNF-04 | Colocar el brazalete en el brazo de un integrante y realizar movimientos habituales (caminar, mover el brazo, flexionar la muñeca) durante varios minutos. | El brazalete permanece sujeto al brazo durante los movimientos habituales, sin desprenderse ni desajustarse de forma notoria. |
-| PR-17 | RNF-06 | Registrar mediante temporizador por software el intervalo entre actualizaciones sucesivas de cada variable mostrada en pantalla y compararlo con el intervalo definido para esa variable. | El intervalo medido entre actualizaciones coincide con el intervalo establecido, con una tolerancia menor al 10%. |
-| PR-19 | RNF-08 | Registrar varias lecturas consecutivas de cada sensor bajo condiciones de medición constantes (mismo usuario, misma posición, mismo ambiente) y comparar los valores obtenidos entre sí. | Las lecturas consecutivas no presentan variaciones mayores a las esperadas por la resolución y el ruido propio de cada sensor, según su hoja de datos. |
-| PR-20 | RNF-10 | Operar el sistema de forma simultánea con todos los sensores activos, la pantalla actualizándose y la comunicación BLE conectada, durante un periodo de prueba prolongado. | El sistema funciona durante todo el periodo de prueba sin bloqueos, reinicios inesperados ni pérdida de comunicación. |
-| PR-21 | RNF-12 | Inspeccionar visualmente el ensamblaje físico del brazalete y manipularlo durante un uso normal simulado, verificando que ninguna conexión eléctrica quede expuesta al contacto del usuario. | Ninguna conexión eléctrica queda expuesta o accesible al contacto accidental durante la inspección y el uso simulado. |
-| PR-22 | RA-01 | Consultar en las hojas de datos de cada componente el rango de temperatura de operación y realizar una prueba de funcionamiento del sistema completo a temperatura ambiente. | El sistema opera correctamente a la temperatura ambiente de prueba, la cual se encuentra dentro del rango soportado por todos los componentes. |
-| PR-24 | RA-03 | Activar el motor de vibración de forma sostenida mientras se realizan movimientos habituales del brazo, inspeccionando visualmente las conexiones y componentes internos al finalizar. | Los componentes y conexiones internas permanecen sujetos y en su posición original después de la prueba, sin señales de aflojamiento. |
-| PR-26 | RNE-01 | Encender el dispositivo desde apagado y verificar la aparición de un mensaje de advertencia indicando que las mediciones no constituyen un diagnóstico médico. | El mensaje de advertencia aparece de forma visible durante el encendido, antes o durante el acceso a las mediciones. |
+| ID prueba | Requisito(s) o decisión | Objetivo y procedimiento | Criterio de aceptación | Método |
+| --- | --- | --- | --- | --- |
+| PR-01 | RF-01 | Registrar estimaciones simultáneas del Pipboy y un instrumento de referencia durante reposo con contacto adecuado; repetir con pérdida de contacto. | Las estimaciones responden a la referencia y los datos inválidos se identifican. El error debe compararse con los límites que definamos para cada variable; no basta con obtener valores dentro de rangos fisiológicos normales. | Prueba |
+| PR-02 | RF-02 | Recorrer menús y ajustes, girar en ambos sentidos y pulsar para seleccionar y regresar según la interfaz. | Cada acción produce la transición correspondiente. | Demostración |
+| PR-03 | RNF-01 | Medir el intervalo desde el evento físico hasta el cambio visible mediante video de alta velocidad o instrumentación de señal y pantalla, en 30 interacciones (P). | Todas las mediciones son ≤ 200 ms. | Prueba |
+| PR-04 | RF-03 | Conectar un receptor BLE, capturar tramas y compararlas con la información de origen sincronizada temporalmente. | Los campos recibidos se interpretan y coinciden con los enviados, considerando únicamente formato y resolución. | Prueba |
+| PR-05 | RF-12, RNF-05 | Conectar, desconectar y reconectar cinco veces (P); realizar ensayo de 5 min a 5 m sin obstáculos, registrando tramas emitidas/recibidas y desconexiones. | Reanudación sin reinicio manual; durante el ensayo estable se recibe ≥ 95 % de tramas sin desconexiones involuntarias (P). | Prueba |
+| PR-06 | RNF-11 | Utilizar un receptor autorizado y un segundo receptor no autorizado. Intentar leer telemetría con el segundo, también tras desconectar el primero. Revisar los mecanismos de acceso del módulo. | El autorizado recibe datos y el no autorizado no logra leerlos. | Prueba / análisis |
+| PR-07 | RF-04 | Sustituir los electrodos por resistencias conocidas dentro del rango de operación; calcular G = 1/R y comparar en unidades consistentes. Comprobar colocación y retiro de electrodos. | Respuesta de conductancia coherente con la referencia e indicación de pérdida de contacto según el alcance; tolerancia pendiente de aprobación. | Prueba |
+| PR-08 | RF-05, RNF-16 | Medir voltaje y corriente con instrumentos de referencia en varios puntos del rango de operación y bajo diferentes cargas. Verificar P = V × I. | Error relativo de voltaje < 5 %; variación coherente de corriente y potencia calculada consistente con las lecturas. Tolerancia de corriente pendiente. | Prueba |
+| PR-09 | RF-06 | Cambiar la orientación respecto a la gravedad y rotar controladamente alrededor de cada eje. | Respuesta por eje correspondiente al movimiento; en reposo el acelerómetro conserva la componente de gravedad y el giroscopio se aproxima a cero. | Prueba |
+| PR-10 | RF-07, RF-13, RNF-17 | Ajustar el reloj con una referencia, consultar la fecha/hora, desconectar la alimentación principal durante 10 min (P) y volver a consultar. | Conservación de fecha/hora con desviación < 60 s respecto a la referencia. | Prueba |
+| PR-11 | RF-08 | Medir superficies con temperaturas de referencia diferentes, controlando distancia y condiciones de medición. | Respuesta coherente con la temperatura superficial de referencia; límite de error del montaje pendiente de aprobación. | Prueba |
+| PR-12 | RF-09, RNF-09 | Recorrer las vistas con valores representativos, extremos admitidos y condiciones de indisponibilidad. | Datos, unidades, estados, textos e iconos completos, sin recortes ni superposición. | Inspección |
+| PR-13 | RF-10, RF-11, RNF-02 | Habilitar los canales sonoro y háptico; activar los eventos definidos y ensayar espera, operación normal y alerta. Registrar duración, pulsos y canal. | Cada evento genera su notificación definida y los patrones de los tres estados originales se distinguen. Si no existe un patrón en alguno, registrar incumplimiento de RNF-02. | Demostración / prueba |
+| PR-14 | RF-14, RNF-19 | Desconectar cada sensor antes de encender y durante el funcionamiento; registrar disponibilidad, datos retenidos y comprobaciones fallidas. | Indicación de datos no disponibles sin presentarlos como vigentes; aviso tras tres comprobaciones consecutivas fallidas de un sensor previamente operativo (P). | Prueba |
+| PR-15 | DD-01 | Comparar la interfaz con referencias visuales del Pip-Boy de Fallout. | La interfaz conserva los elementos visuales que escogimos como referencia. | Inspección |
+| PR-16 | R-01, RNF-04 | Colocar el brazalete y realizar caminata, flexión, extensión y rotación durante 5 min (P). | Formato de brazalete y sujeción sin desprendimiento ni reajuste manual. | Prueba |
+| PR-17 | RNF-06 | Registrar marcas temporales de actualizaciones periódicas de datos disponibles; separar la adquisición y el refresco visual de las estimaciones por ventana. | Periodo nominal de 1 s, desviación < 10 %, salvo las estimaciones contempladas en RNF-13. | Prueba |
+| PR-18 | RNF-07 | Operar desde carga completa hasta batería agotada con brillo al 50 %, monitoreo activo y BLE conectado. | Autonomía ≥ 2 h (P). | Prueba |
+| PR-19 | RNF-08 | Para cada variable y punto estable, registrar al menos 10 lecturas (P) y calcular su desviación estándar; documentar referencia, resolución y condiciones. | Dispersión dentro del límite aprobado por variable. Si aún no definimos los límites, la prueba queda sin un resultado concluyente. | Prueba |
+| PR-20 | RNF-10 | Operar los sensores, interfaz y comunicación simultáneamente durante 30 min (P), registrando eventos y reinicios. | Sin bloqueos ni reinicios inesperados; adquisición y comunicación operativas. | Prueba |
+| PR-21 | RNF-12 | Inspeccionar montaje y simular uso normal, verificando accesibilidad de conductores. | Sin conductores internos ni conexiones expuestas al contacto accidental; se exceptúan electrodos de medición previstos. | Inspección / prueba |
+| PR-22 | RA-01 | Comprobar límites ambientales de los componentes y realizar ensayos en ambiente seco a 15, 25 y 35 °C (P). | Operación sin fallos en los tres puntos de ensayo dentro de los límites de componentes. | Análisis / prueba |
+| PR-23 | RA-02 | Realizar los movimientos de brazo y caminata definidos durante 5 min (P) con monitoreo activo. | Sin reinicios, pérdida de alimentación ni desconexiones eléctricas. | Prueba |
+| PR-24 | RA-03 | Realizar movimientos habituales y 50 activaciones hápticas (P); inspeccionar el ensamblaje y continuidad eléctrica antes y después. | Sin aflojamiento, desplazamiento ni pérdida de continuidad. | Inspección / prueba |
+| PR-25 | RA-04 | Medir iluminación ambiental a 100, 300 y 500 lux (P) y comprobar la lectura de los indicadores y valores. | Información legible en los tres puntos de prueba con el brillo seleccionado para el ensayo documentado. | Prueba |
+| PR-26 | RF-15, R-02 | Encender el prototipo desde apagado e inspeccionar la advertencia. | Advertencia visible de que no constituye diagnóstico ni sustituye evaluación profesional antes o durante el acceso a las mediciones. | Inspección |
+| PR-27 | RF-09, RF-16 | Inyectar vectores de características de ambas clases y simular una ventana insuficiente; comparar puntaje y clase con el modelo de referencia y revisar la interfaz. | Clases coincidentes con la referencia y estado sin clasificación distinguible. Definir la tolerancia del puntaje y revisar los casos cercanos al umbral. | Prueba |
+| PR-28 | RF-13 | Modificar fecha y hora desde la interfaz y comprobar la lectura posterior y avance temporal. | Los cambios seleccionados se aplican y el reloj continúa actualizándose. | Demostración |
+| PR-29 | RF-16, RNF-13 | Adquirir ventanas consecutivas válidas e inválidas; comparar las tres características y el puntaje con el pipeline de referencia. Registrar tiempos. Realizar además una validación independiente con señales reales etiquetadas. | Primera clasificación tras 30 s válidos e intentos cada 15 s; equivalencia de clase y ausencia de clasificación con entradas inválidas. Desempeño real pendiente de protocolo y límites aprobados. | Prueba / análisis |
+| PR-30 | RF-17 | Realizar una caminata de 100 pasos (P) contabilizados manualmente y una prueba en reposo. | Conteo responde a la marcha; registrar error y falsos pasos. Límite cuantitativo pendiente de aprobación. | Prueba |
+| PR-31 | RF-18 | Registrar porcentaje estimado durante una descarga controlada y comparar con una referencia de capacidad o carga. | Evolución consistente y registro del error; tolerancia pendiente de aprobación. | Prueba |
+| PR-32 | RF-19 | Adquirir datos con contacto adecuado, introducir movimiento excesivo y volver al reposo. | Los datos afectados se invalidan y el monitoreo recupera resultados válidos cuando se restablecen las condiciones. | Prueba |
+| PR-33 | RF-20, RF-21 | Habilitar/deshabilitar cada canal y la telemetría, y seleccionar cada nivel de brillo. | Cada ajuste tiene el efecto previsto; la opción de Bluetooth controla el envío de datos, no necesariamente la alimentación del módulo. | Demostración |
+| PR-34 | RF-22 | Consultar panel de validación y comparar indicaciones con condiciones conocidas de sensores y actuadores. | Los elementos contemplados presentan su estado correspondiente. | Demostración / prueba |
+| PR-35 | RF-23 | Dejar el dispositivo inactivo en operación normal y después interactuar con él. Registrar temporizaciones. | La visualización se suspende y se reactiva ante una interacción cuando la alimentación lo permite. | Prueba |
+| PR-36 | RF-24, RNF-18 | Simular descarga y recuperación con fuente regulable apropiada, sin conectar simultáneamente baterías no diseñadas para ello; medir consumo en ambos estados a tensión comparable. | Transiciones de actividad correspondientes y reducción de corriente media superior a la incertidumbre de medición. | Prueba |
+| PR-37 | RF-25, RNF-15 | Inducir un bloqueo controlado del procesamiento principal en una versión de prueba y registrar la última confirmación de funcionamiento y el reinicio. | Inicio del reinicio en ≤ 8 s (P) y recuperación de operación normal. | Prueba |
+| PR-38 | RNF-14 | Registrar marcas temporales de tramas emitidas mientras la comunicación está habilitada y conectada. | Periodo nominal de 1 s y desviación < 10 % (P). | Prueba |
+| PR-39 | R-05 | Desconectar el receptor y operar las funciones locales con la alimentación propia. | Monitoreo e interfaz operativos sin conexión permanente a equipo externo. | Demostración |
+| PR-40 | R-06 | Revisar hojas de datos y esquema; medir alimentación y niveles lógicos en las condiciones previstas. | Tensiones, corrientes y niveles dentro de límites aplicables; condiciones térmicas compatibles. | Análisis / prueba |
 
 ### Matriz de trazabilidad requisito-prueba
 
-| **Requisito** | **Tipo** | **Prueba(s)** | **Método de verificación** |
+En esta matriz relacionamos los requisitos con las pruebas que utilizaremos para verificarlos. Conservamos los identificadores originales siempre que fue posible. El antiguo RNF-03 corresponde ahora a DD-01, el formato del brazalete de RNF-04 pasa a R-01 (la sujeción continúa como RNF-04) y RNE-01 pasa a RF-15. Las pruebas PR-15 y PR-26 se mantienen para revisar la estética y la advertencia de arranque, respectivamente.
+
+| Requisito / decisión | Tipo | Prueba(s) | Método de verificación |
 | --- | --- | --- | --- |
 | RF-01 | Funcional | PR-01 | Prueba |
 | RF-02 | Funcional | PR-02 | Demostración |
@@ -248,15 +391,25 @@ El proyecto abarca el diseño (circuitería, modelado 3D de la carcasa), constru
 | RF-06 | Funcional | PR-09 | Prueba |
 | RF-07 | Funcional | PR-10 | Prueba |
 | RF-08 | Funcional | PR-11 | Prueba |
-| RF-09 | Funcional | PR-12 | Inspección |
-| RF-10 | Funcional | PR-13 | Demostración |
-| RF-11 | Funcional | PR-13 | Demostración |
+| RF-09 | Funcional | PR-12, PR-27 | Inspección; Prueba |
+| RF-10 | Funcional | PR-13 | Demostración / prueba |
+| RF-11 | Funcional | PR-13 | Demostración / prueba |
 | RF-12 | Funcional | PR-05 | Prueba |
-| RF-13 | Funcional | PR-10 | Prueba |
+| RF-13 | Funcional | PR-10, PR-28 | Prueba; Demostración |
 | RF-14 | Funcional | PR-14 | Prueba |
+| RF-15 | Funcional | PR-26 | Inspección |
+| RF-16 | Funcional | PR-27, PR-29 | Prueba; Prueba / análisis |
+| RF-17 | Funcional | PR-30 | Prueba |
+| RF-18 | Funcional | PR-31 | Prueba |
+| RF-19 | Funcional | PR-32 | Prueba |
+| RF-20 | Funcional | PR-33 | Demostración |
+| RF-21 | Funcional | PR-33 | Demostración |
+| RF-22 | Funcional | PR-34 | Demostración / prueba |
+| RF-23 | Funcional | PR-35 | Prueba |
+| RF-24 | Funcional | PR-36 | Prueba |
+| RF-25 | Funcional | PR-37 | Prueba |
 | RNF-01 | No funcional | PR-03 | Prueba |
-| RNF-02 | No funcional | PR-13 | Demostración |
-| RNF-03 | No funcional | PR-15 | Inspección |
+| RNF-02 | No funcional | PR-13 | Demostración / prueba |
 | RNF-04 | No funcional | PR-16 | Prueba |
 | RNF-05 | No funcional | PR-05 | Prueba |
 | RNF-06 | No funcional | PR-17 | Prueba |
@@ -264,54 +417,64 @@ El proyecto abarca el diseño (circuitería, modelado 3D de la carcasa), constru
 | RNF-08 | No funcional | PR-19 | Prueba |
 | RNF-09 | No funcional | PR-12 | Inspección |
 | RNF-10 | No funcional | PR-20 | Prueba |
-| RNF-11 | No funcional | PR-06 | Prueba |
-| RNF-12 | No funcional | PR-21 | Inspección |
-| RA-01 | Ambiental | PR-22 | Análisis / Prueba |
+| RNF-11 | No funcional | PR-06 | Prueba / análisis |
+| RNF-12 | No funcional | PR-21 | Inspección / prueba |
+| RNF-13 | No funcional | PR-29 | Prueba / análisis |
+| RNF-14 | No funcional | PR-38 | Prueba |
+| RNF-15 | No funcional | PR-37 | Prueba |
+| RNF-16 | No funcional | PR-08 | Prueba |
+| RNF-17 | No funcional | PR-10 | Prueba |
+| RNF-18 | No funcional | PR-36 | Prueba |
+| RNF-19 | No funcional | PR-14 | Prueba |
+| RA-01 | Ambiental | PR-22 | Análisis / prueba |
 | RA-02 | Ambiental | PR-23 | Prueba |
-| RA-03 | Ambiental | PR-24 | Prueba |
+| RA-03 | Ambiental | PR-24 | Inspección / prueba |
 | RA-04 | Ambiental | PR-25 | Prueba |
-| RNE-01 | Normativo | PR-26 | Inspección |
+| R-01 | Restricción | PR-16 | Prueba |
+| R-02 | Restricción | PR-26 y revisión documental | Inspección |
+| R-03 | Restricción | Revisión de alcance | Análisis |
+| R-04 | Restricción | Revisión de alcance | Análisis |
+| R-05 | Restricción | PR-39 | Demostración |
+| R-06 | Restricción | PR-40 | Análisis / prueba |
+| DD-01 | Decisión | PR-15 | Inspección |
 
-### Plan de demostración del sistema en la sustentación
+### Registro de resultados
 
-El día de la sustentación algún integrante del equipo tigre portará el brazalete y operará el codificador rotativo mientras el resto del equipo apoya con la instrumentación externa y la exposición. La demostración se estructura en las siguientes etapas:
+Para cada prueba registraremos la fecha, la versión del firmware, la configuración del dispositivo, los instrumentos utilizados, los datos obtenidos y el resultado (cumple, no cumple, no concluyente o no ejecutada). También guardaremos las evidencias y observaciones. Por ahora no incluimos resultados experimentales en esta sección.
 
-1.  **Encendido y advertencia inicial:** se enciende el dispositivo desde apagado y se muestra la advertencia de que las mediciones no constituyen un diagnóstico médico, junto con la pantalla principal con la temática visual del Pip-Boy.
+## Preguntas pendientes
 
-2.  **Navegación por el menú:** se recorre el menú principal utilizando el codificador rotativo, mostrando el cambio de opción resaltada al girarlo y la selección al presionarlo, evidenciando la fluidez de la actualización de pantalla.
+- ¿Cuál es la autonomía real del Pipboy con las celdas NiMH, teniendo en cuenta el consumo de la pantalla, la comunicación BLE y el procesamiento de las señales?
+- ¿Cuál fue el costo final del prototipo y qué componentes de alimentación utilizamos en el montaje definitivo?
+- ¿Cómo evitamos que el calor generado por la electrónica afecte las mediciones del sensor de temperatura infrarrojo?
+- ¿Qué errores y variaciones presentan las mediciones del prototipo y qué límites podemos aceptar para cada una?
+- ¿Cómo calibramos el GSR y verificamos que el procesamiento de PPG entregue las mismas características que utilizamos al entrenar el modelo? ¿Qué desempeño tiene con señales adquiridas por el Pipboy?
+- ¿Qué mecanismo de seguridad podemos utilizar para evitar el acceso no autorizado a las mediciones transmitidas mediante BLE y cómo comprobamos su funcionamiento?
+- ¿Qué restricciones de implementación establece la guía del proyecto final y cuáles de los criterios de prueba que proponemos debemos ajustar?
 
-3.  **Signos vitales:** se muestran en vivo las lecturas de ritmo cardiaco, saturación de oxígeno y temperatura infrarroja tomadas sobre un integrante del equipo, resaltando que los valores se actualizan dentro de los intervalos establecidos .
+## Plan de demostración del sistema en la sustentación
 
-4.  **Movimiento e inercia:** se mueve y rota el brazo con el dispositivo puesto para mostrar el cambio en las lecturas de la IMU, aprovechando el mismo movimiento para evidenciar que el brazalete permanece sujeto y el sistema no se interrumpe.
+El día de la sustentación uno de los integrantes portará el brazalete y utilizará el codificador rotativo, mientras los demás apoyamos con la instrumentación, la consulta de las mediciones desde el celular y la exposición. Planteamos realizar la demostración de la siguiente manera, teniendo en cuenta cuáles requisitos hayamos logrado verificar para ese momento:
 
-5.  **Alimentación del sistema:** se muestra en pantalla el voltaje de la batería y el consumo de corriente, activando y desactivando un componente para evidenciar el cambio de consumo.
+1. **Encendido:** encenderemos el dispositivo y presentaremos la pantalla principal. Si la advertencia de uso no médico aún no está implementada, la explicaremos verbalmente e indicaremos que RF-15 sigue pendiente.
+2. **Navegación por el menú:** recorreremos las diferentes vistas utilizando el codificador rotativo y mostraremos cómo se seleccionan las opciones. Si contamos con las mediciones de tiempo de respuesta, las presentaremos en este punto.
+3. **Signos vitales:** mostraremos las lecturas de ritmo cardíaco, saturación de oxígeno, temperatura superficial y conductancia de la piel de un integrante, aclarando cuáles son estimaciones que aún requieren calibración.
+4. **Clasificación de estrés:** explicaremos las características que obtenemos de las señales y cómo funciona el clasificador. Mostraremos el resultado cuando se complete una ventana válida y, si es posible, la condición en la que aún no hay una clasificación disponible. Presentaremos por separado la verificación del algoritmo y su validación con señales reales.
+5. **Movimiento e inercia:** moveremos y rotaremos el brazo para mostrar los cambios en las lecturas inerciales y realizaremos una caminata para mostrar el conteo de pasos. Aprovecharemos para comprobar la sujeción del brazalete.
+6. **Alimentación del sistema:** mostraremos el voltaje, la corriente, la potencia y el porcentaje estimado de batería. Si las condiciones lo permiten, activaremos y desactivaremos alguna función para observar los cambios en el consumo.
+7. **Fecha y hora:** consultaremos y ajustaremos el reloj desde la interfaz, comparándolo con el de un celular.
+8. **Comunicación inalámbrica:** conectaremos un celular mediante una aplicación BLE, consultaremos los datos y realizaremos una desconexión y reconexión. La seguridad del enlace se considerará pendiente mientras no se compruebe mediante PR-06.
+9. **Configuración y notificaciones:** mostraremos los ajustes de brillo, transmisión y notificaciones, provocaremos algunos eventos para observar los patrones sonoros y hápticos, y consultaremos el panel de sensores.
+10. **Cierre:** resumiremos los resultados de las pruebas, las limitaciones del prototipo y los requisitos que queden pendientes. Finalmente dejaremos el dispositivo disponible para que el profesor pueda inspeccionarlo.
 
-6.  **Fecha y hora:** se consulta la fecha y hora en la interfaz y se contrasta verbalmente con la de un celular del equipo.
-
-7.  **Comunicación inalámbrica:** se conecta un celular mediante una aplicación BLE previamente instalada, mostrando en pantalla del celular los mismos datos que aparecen en el dispositivo, y se realiza una desconexión y reconexión rápida para evidenciar la estabilidad del enlace.
-
-8.  **Alertas sonoras y hápticas:** se provoca un evento para mostrar la respuesta simultánea del buzzer, el motor de vibración y la notificación en pantalla.
-
-9.  **Cierre:** se resumen brevemente los requisitos verificados durante la demostración y se deja el dispositivo disponible para que el profe lo inspeccione y, si lo desea, lo pruebe directamente.
-
-Como respaldo ante cualquier falla durante la demostración en vivo trataremos de tener un video corto grabado previamente que muestre el funcionamiento completo del sistema.
+Como respaldo ante una posible falla durante la demostración en vivo, procuraremos tener un video grabado previamente en el que se pueda observar el funcionamiento del dispositivo e identificar la configuración utilizada.
 
 ### Logística necesaria para la sustentación
 
-Para garantizar que la demostración se realice de manera satisfactoria, se requiere la siguiente logística:
+Para realizar la demostración necesitamos contar con los siguientes elementos:
 
-- Dispositivo Pipboy con la batería completamente cargada, y una batería de respaldo adicional ya cargada como contingencia.
-
-- Cable USB y cargador disponibles en el lugar de la sustentación, en caso de requerir recargar el dispositivo antes o durante la presentación.
-
-- Un celular con la aplicación de comunicación BLE instalada, configurada y previamente probada con el dispositivo, para evitar demoras de emparejamiento durante la demostración.
-
-- Cronómetro o el registro de tiempos por software ya preparado, para poder mostrar de forma inmediata los tiempos de actualización de pantalla si el jurado lo solicita.
-
-- Video de respaldo con el funcionamiento completo del sistema, cargado en una table o celular, para utilizarlo en caso de falla durante la demostración en vivo.
-
-- Asignación previa de roles entre los integrantes del equipo: quién porta y opera el dispositivo, quién maneja el celular y la aplicación BLE, y quién conduce la exposición verbal, de modo que la demostración se desarrolle de forma coordinada.
-
-- Ensayo previo completo de la demostración, en las condiciones más cercanas posibles a las del día de la sustentación, para verificar tiempos y detectar posibles fallas con anticipación.
-
-
+- Pipboy con las celdas NiMH cargadas y una fuente de alimentación de respaldo compatible, además de un cargador adecuado para las celdas y un cable USB para programación o alimentación cuando corresponda.
+- Un celular con una aplicación BLE previamente instalada y probada. En caso de realizar la prueba de seguridad, necesitaremos un segundo receptor.
+- Instrumentos de referencia, resistencias para las pruebas de GSR y registros de tiempo que podamos consultar durante la sustentación.
+- Video de respaldo disponible sin conexión y evidencias de las pruebas realizadas, indicando la versión del firmware.
+- Asignación previa de roles entre los integrantes y un ensayo completo de la demostración para detectar posibles fallas y verificar los tiempos.
